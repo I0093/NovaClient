@@ -11,6 +11,7 @@ import com.v2ray.ang.R
 import com.v2ray.ang.dto.ConnectionTestResult
 import com.v2ray.ang.dto.RealPingResult
 import com.v2ray.ang.dto.TestServiceMessage
+import com.v2ray.ang.dto.TrafficStatsSnapshot
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.dto.entities.ServerAffiliationInfo
 import com.v2ray.ang.dto.entities.SubscriptionCache
@@ -20,6 +21,7 @@ import com.v2ray.ang.handler.AngConfigManager
 import com.v2ray.ang.handler.AppLocaleManager
 import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.handler.SettingsManager
+import com.v2ray.ang.handler.SpeedtestManager
 import com.v2ray.ang.handler.SubscriptionUpdater
 import com.v2ray.ang.helper.MessageHelper
 import com.v2ray.ang.ui.mobile.main.MainServiceEvent
@@ -57,8 +59,12 @@ class MainRepository(
                     safeIntent.getStringExtra("content")
                 )
                 AppConfig.MSG_STATE_CONNECTING -> MainServiceEvent.StateConnecting(safeIntent.getStringExtra("content").orEmpty())
+                AppConfig.MSG_STATE_DISCONNECTING -> MainServiceEvent.StateDisconnecting
 
                 AppConfig.MSG_STATE_STOP_SUCCESS -> MainServiceEvent.StateStopSuccess
+                AppConfig.MSG_TRAFFIC_STATS -> safeIntent
+                    .serializable<TrafficStatsSnapshot>("content")
+                    ?.let { MainServiceEvent.TrafficStats(it) }
                 AppConfig.MSG_MEASURE_DELAY_RESULT -> safeIntent
                     .serializable<ConnectionTestResult>("content")
                     ?.let { MainServiceEvent.MeasureDelayResult(it, requestId) }
@@ -222,6 +228,9 @@ class MainRepository(
             MainServiceEvent.forStateQuery(handled)?.let { mainServiceEventChannel.trySend(it) }
         }
     }
+
+    override fun fetchRemoteIpInfo(): SpeedtestManager.RemoteEndpointInfo? =
+        SpeedtestManager.getRemoteIPInfo()
 
     override fun syncSubscriptions() {
         SubscriptionUpdater.sync(app)

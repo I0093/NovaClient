@@ -16,6 +16,7 @@ object SpeedtestManager {
     data class RemoteEndpointInfo(
         val country: String?,
         val ipAddress: String?,
+        val city: String? = null,
     )
 
     /**
@@ -86,9 +87,12 @@ object SpeedtestManager {
             ipInfo.location?.country_code
         ).firstOrNull { !it.isNullOrBlank() }
 
+        val city = ipInfo.city?.takeIf { it.isNotBlank() }
+
         return RemoteEndpointInfo(
             country = country,
             ipAddress = ip,
+            city = city,
         )
     }
 }

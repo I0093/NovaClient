@@ -30,6 +30,8 @@ import com.v2ray.ang.ui.mobile.main.MainServiceEvent
 import com.v2ray.ang.ui.mobile.main.MainStatus
 import com.v2ray.ang.ui.mobile.main.MainTestRequests
 import com.v2ray.ang.ui.mobile.main.MainUiState
+import com.v2ray.ang.ui.mobile.main.RemoteEndpointUiState
+import com.v2ray.ang.ui.mobile.main.TrafficUiState
 import com.v2ray.ang.ui.mobile.main.component.ServerGroupUiState
 import com.v2ray.ang.ui.mobile.main.component.ServerRowUiModel
 import com.v2ray.ang.ui.mobile.main.component.aetherProtocolLabels
@@ -163,6 +165,8 @@ class MainViewModel(
 
     private val testRequests = MainTestRequests()
     private var bulkTestJob: Job? = null
+    private var remoteIpJob: Job? = null
+    private var selectedProfileJob: Job? = null
 
     private val initialPageReady = CompletableDeferred<Unit>()
 
@@ -195,11 +199,18 @@ class MainViewModel(
 
     private fun handleServiceEvent(event: MainServiceEvent) {
         when (event) {
-            MainServiceEvent.StateRunning -> updateRunningState(true, clearTestingText = false)
-            MainServiceEvent.StateNotRunning -> updateRunningState(false, clearTestingText = false)
+            MainServiceEvent.StateRunning -> {
+                updateRunningState(true, clearTestingText = false)
+                refreshRemoteEndpointIfConnected()
+            }
+            MainServiceEvent.StateNotRunning -> {
+                updateRunningState(false, clearTestingText = false)
+                clearLiveConnectionTelemetry()
+            }
             MainServiceEvent.StateStartSuccess -> {
                 toastSuccess(R.string.toast_services_success)
                 updateRunningState(true)
+                refreshRemoteEndpointIfConnected()
             }
 
             is MainServiceEvent.StateStartFailure -> {
@@ -211,19 +222,68 @@ class MainViewModel(
                     toastError(R.string.toast_services_failure)
                 }
                 updateRunningState(false)
+                clearLiveConnectionTelemetry()
             }
 
             is MainServiceEvent.StateConnecting -> {
-                if (uiState.value.isRunning) {
-                    _uiState.update { it.copy(status = MainStatus.Connecting(event.message)) }
+                _uiState.update { it.copy(status = MainStatus.Connecting(event.message)) }
+            }
+
+            MainServiceEvent.StateDisconnecting -> {
+                remoteIpJob?.cancel()
+                _uiState.update { it.copy(status = MainStatus.Disconnecting) }
+            }
+
+            MainServiceEvent.StateStopSuccess -> {
+                updateRunningState(false)
+                clearLiveConnectionTelemetry()
+            }
+
+            is MainServiceEvent.TrafficStats -> {
+                val state = _uiState.value
+                if (!state.isRunning || state.status is MainStatus.Disconnecting) return
+                val snapshot = event.snapshot
+                _uiState.update { current ->
+                    current.copy(
+                        traffic = TrafficUiState(
+                            downloadBps = snapshot.downloadSpeedBytesPerSec,
+                            uploadBps = snapshot.uploadSpeedBytesPerSec,
+                            totalDownloadBytes = snapshot.totalDownloadBytes,
+                            totalUploadBytes = snapshot.totalUploadBytes,
+                            downloadHistory = (current.traffic.downloadHistory + snapshot.downloadSpeedBytesPerSec)
+                                .takeLast(TRAFFIC_HISTORY_LIMIT),
+                            uploadHistory = (current.traffic.uploadHistory + snapshot.uploadSpeedBytesPerSec)
+                                .takeLast(TRAFFIC_HISTORY_LIMIT),
+                        )
+                    )
                 }
             }
 
-            MainServiceEvent.StateStopSuccess -> updateRunningState(false)
             is MainServiceEvent.MeasureDelayResult -> {
                 // PattNG: the delay, then the IP lookup, of this request only; a late reply to an older one changes nothing.
                 if (!uiState.value.isRunning || !testRequests.answerCurrent(event.requestId)) return
-                _uiState.update { it.copy(isTesting = testRequests.isTesting, status = MainStatus.ConnectionTest(event.result)) }
+                _uiState.update { current ->
+                    val updatedEndpoint = if (
+                        event.result.country != null ||
+                        event.result.city != null ||
+                        event.result.ipAddress != null
+                    ) {
+                        RemoteEndpointUiState(
+                            country = event.result.country ?: current.endpoint.country,
+                            city = event.result.city ?: current.endpoint.city,
+                            ipAddress = event.result.ipAddress ?: current.endpoint.ipAddress,
+                        )
+                    } else {
+                        current.endpoint
+                    }
+                    current.copy(
+                        isTesting = testRequests.isTesting,
+                        status = MainStatus.ConnectionTest(event.result),
+                        lastPingMillis = event.result.delayMillis,
+                        lastPingError = event.result.errorMessage.takeIf { it.isNotBlank() },
+                        endpoint = updatedEndpoint,
+                    )
+                }
             }
 
             is MainServiceEvent.MeasureConfigSuccess -> {
@@ -301,7 +361,8 @@ class MainViewModel(
     internal fun formatStatus(status: MainStatus): String = when (status) {
         MainStatus.Disconnected -> getString(R.string.connection_not_connected)
         MainStatus.Connected -> getString(R.string.connection_connected)
-        is MainStatus.Connecting -> status.message
+        is MainStatus.Connecting -> status.message.ifBlank { getString(R.string.connection_connecting) }
+        MainStatus.Disconnecting -> getString(R.string.connection_disconnecting)
         MainStatus.Testing -> getString(R.string.connection_test_testing)
         is MainStatus.TestProgress -> getString(
             R.string.connection_running_task_left,
@@ -600,11 +661,14 @@ class MainViewModel(
                 groupServerFlows.keys.removeAll { it !in validIds }
                 groupLoadMutexes.keys.removeAll { it !in validIds }
 
+                val selectedGuid = getSelectServer()
+                val selectedProfile = selectedGuid?.let { decodeServerConfig(it)?.copy() }
                 _uiState.update {
                     it.copy(
                         groups = groups,
                         selectedGroupId = selectedGroup,
-                        selectedGuid = getSelectServer(),
+                        selectedGuid = selectedGuid,
+                        selectedProfile = selectedProfile,
                     )
                 }
                 groups.forEach { mutableServerGroupState(it.id) }
@@ -904,11 +968,38 @@ class MainViewModel(
 
     fun updateSelectedGuid(guid: String) {
         setSelectServer(guid)
-        _uiState.update { it.copy(selectedGuid = guid) }
+        val changed = _uiState.value.selectedGuid != guid
+        _uiState.update {
+            if (changed) {
+                it.copy(
+                    selectedGuid = guid,
+                    endpoint = RemoteEndpointUiState(),
+                    lastPingMillis = null,
+                    lastPingError = null,
+                )
+            } else {
+                it.copy(selectedGuid = guid)
+            }
+        }
+        selectedProfileJob?.cancel()
+        selectedProfileJob = viewModelScope.launch(ioDispatcher) {
+            val profile = decodeServerConfig(guid)?.copy()
+            _uiState.update { state ->
+                if (state.selectedGuid == guid) state.copy(selectedProfile = profile) else state
+            }
+        }
     }
 
     fun refreshSelectedGuid() {
-        _uiState.update { it.copy(selectedGuid = getSelectServer()) }
+        val selected = getSelectServer()
+        _uiState.update { it.copy(selectedGuid = selected) }
+        selectedProfileJob?.cancel()
+        selectedProfileJob = viewModelScope.launch(ioDispatcher) {
+            val profile = selected?.let { decodeServerConfig(it)?.copy() }
+            _uiState.update { state ->
+                if (state.selectedGuid == selected) state.copy(selectedProfile = profile) else state
+            }
+        }
     }
 
     fun removeServerAndRefresh(guid: String) {
@@ -1113,6 +1204,42 @@ class MainViewModel(
         }
     }
 
+    private fun refreshRemoteEndpointIfConnected() {
+        val state = _uiState.value
+        if (!state.isRunning || state.status is MainStatus.Connecting || state.status is MainStatus.Disconnecting) return
+        if (state.endpoint.ipAddress != null || state.endpoint.country != null) return
+        remoteIpJob?.cancel()
+        remoteIpJob = viewModelScope.launch(ioDispatcher) {
+            val info = runCatching { dataSource.fetchRemoteIpInfo() }.getOrNull() ?: return@launch
+            _uiState.update { current ->
+                if (!current.isRunning || current.status is MainStatus.Disconnecting) {
+                    current
+                } else {
+                    current.copy(
+                        endpoint = RemoteEndpointUiState(
+                            country = info.country,
+                            city = info.city,
+                            ipAddress = info.ipAddress,
+                        )
+                    )
+                }
+            }
+        }
+    }
+
+    private fun clearLiveConnectionTelemetry() {
+        remoteIpJob?.cancel()
+        remoteIpJob = null
+        _uiState.update {
+            it.copy(
+                endpoint = RemoteEndpointUiState(),
+                lastPingMillis = null,
+                lastPingError = null,
+                traffic = TrafficUiState(),
+            )
+        }
+    }
+
     // ---------- Running state ----------
     private fun updateRunningState(running: Boolean, clearTestingText: Boolean = true) {
         if (!running || clearTestingText) testRequests.invalidateCurrent()
@@ -1131,6 +1258,8 @@ class MainViewModel(
         selectedGroupLoadJob?.cancel()
         reloadJob?.cancel()
         filterJob?.cancel()
+        remoteIpJob?.cancel()
+        selectedProfileJob?.cancel()
         cancelAllPing()
         dataSource.close()
         super.onCleared()
@@ -1264,6 +1393,7 @@ class MainViewModel(
     companion object {
         private const val SEARCH_QUERY_KEY = "main_search_query"
         private const val TEST_RESULT_FLUSH_INTERVAL_MS = 500L
+        internal const val TRAFFIC_HISTORY_LIMIT = 30
 
         /**
          * PattNG: what becomes of a reading of a group numbered [number] when the one shown last is [lastShown], taken
@@ -1299,7 +1429,7 @@ class MainViewModel(
             running: Boolean,
             clearTestingText: Boolean,
         ): MainStatus =
-            if (!clearTestingText && wasRunning == running && current !is MainStatus.Connecting) current
+            if (!clearTestingText && wasRunning == running && current !is MainStatus.Connecting && current !is MainStatus.Disconnecting) current
             else if (running) MainStatus.Connected else MainStatus.Disconnected
     }
 }

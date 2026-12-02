@@ -5,6 +5,7 @@ import com.v2ray.ang.dto.ConnectionTestResult
 import com.v2ray.ang.dto.GroupMapItem
 import com.v2ray.ang.dto.LocateTarget
 import com.v2ray.ang.dto.RealPingResult
+import com.v2ray.ang.dto.TrafficStatsSnapshot
 import com.v2ray.ang.dto.entities.ProfileItem
 import java.util.UUID
 
@@ -15,10 +16,26 @@ sealed interface MainStatus {
 
     /** Running, but the profile is still bringing its tunnel up; the daemon supplies the text. */
     data class Connecting(val message: String) : MainStatus
+    data object Disconnecting : MainStatus
     data object Testing : MainStatus
     data class TestProgress(val progress: String) : MainStatus
     data class ConnectionTest(val result: ConnectionTestResult) : MainStatus
 }
+
+data class RemoteEndpointUiState(
+    val country: String? = null,
+    val city: String? = null,
+    val ipAddress: String? = null,
+)
+
+data class TrafficUiState(
+    val downloadBps: Long = 0L,
+    val uploadBps: Long = 0L,
+    val totalDownloadBytes: Long = 0L,
+    val totalUploadBytes: Long = 0L,
+    val downloadHistory: List<Long> = emptyList(),
+    val uploadHistory: List<Long> = emptyList(),
+)
 
 /**
  * Main UI state
@@ -27,9 +44,14 @@ data class MainUiState(
     val groups: List<GroupMapItem> = emptyList(),
     val selectedGroupId: String = "",
     val selectedGuid: String? = null,
+    val selectedProfile: ProfileItem? = null,
     val isRunning: Boolean = false,
     val isTesting: Boolean = false,
     val status: MainStatus = MainStatus.Disconnected,
+    val endpoint: RemoteEndpointUiState = RemoteEndpointUiState(),
+    val lastPingMillis: Long? = null,
+    val lastPingError: String? = null,
+    val traffic: TrafficUiState = TrafficUiState(),
     val searchQuery: String = "",
     val locateTarget: LocateTarget? = null,
     val confirmRemove: Boolean = false,
@@ -108,7 +130,9 @@ sealed class MainServiceEvent {
     data object StateStartSuccess : MainServiceEvent()
     data class StateStartFailure(val message: String? = null) : MainServiceEvent()
     data class StateConnecting(val message: String) : MainServiceEvent()
+    data object StateDisconnecting : MainServiceEvent()
     data object StateStopSuccess : MainServiceEvent()
+    data class TrafficStats(val snapshot: TrafficStatsSnapshot) : MainServiceEvent()
     data class MeasureDelayResult(val result: ConnectionTestResult, val requestId: String) : MainServiceEvent()
     data class MeasureDelayCancelled(val requestId: String) : MainServiceEvent()
     data class MeasureConfigSuccess(val result: RealPingResult, val requestId: String) : MainServiceEvent()

@@ -259,6 +259,8 @@ object AppConfig {
     const val MSG_STATE_CONNECTING = 33
     const val MSG_STATE_STOP = 4
     const val MSG_STATE_STOP_SUCCESS = 41
+    const val MSG_STATE_DISCONNECTING = 42
+    const val MSG_TRAFFIC_STATS = 43
     const val MSG_STATE_RESTART = 5
     const val MSG_MEASURE_DELAY = 6
     const val MSG_MEASURE_DELAY_RESULT = 61

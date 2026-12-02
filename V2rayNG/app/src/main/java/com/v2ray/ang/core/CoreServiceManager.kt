@@ -18,6 +18,7 @@ import com.v2ray.ang.dto.ConnectionTestResult
 import com.v2ray.ang.dto.OutboundTrafficStat
 import com.v2ray.ang.dto.SubscriptionUpdateMessage
 import com.v2ray.ang.dto.TestServiceMessage
+import com.v2ray.ang.dto.TrafficStatsSnapshot
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.BrowserDialerMode
 import com.v2ray.ang.extension.delay
@@ -77,6 +78,25 @@ object CoreServiceManager {
     @Volatile
     private var isReloading = false
 
+    @Volatile
+    private var isStarting = false
+
+    @Volatile
+    private var isStopping = false
+
+    @Volatile
+    private var uiClientRegistered = false
+
+    private val statsScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var uiStatsJob: Job? = null
+    private val statsLock = Any()
+    private val notificationPendingStats = linkedMapOf<Pair<String, String>, Long>()
+    private var uiPendingDownlink = 0L
+    private var uiPendingUplink = 0L
+    private var sessionDownloadBytes = 0L
+    private var sessionUploadBytes = 0L
+    private var lastUiStatsSampleMs = 0L
+
     /** Tun descriptor the core was started with, null in the proxy only and root run modes. */
     private var currentVpnInterface: ParcelFileDescriptor? = null
 
@@ -131,6 +151,9 @@ object CoreServiceManager {
             return false
         }
 
+        isStarting = true
+        isStopping = false
+        MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_CONNECTING, "")
         try {
             doStartCoreLoop(service, vpnInterface)
             return true
@@ -140,6 +163,8 @@ object CoreServiceManager {
             MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_FAILURE, userFacingReason(e))
             NotificationManager.cancelNotification()
             return false
+        } finally {
+            isStarting = false
         }
     }
 
@@ -161,6 +186,7 @@ object CoreServiceManager {
         ContextCompat.registerReceiver(service, mMsgReceive, mFilter, Utils.receiverFlags())
 
         currentVpnInterface = vpnInterface
+        resetUiTrafficStats()
         launchCore(service, vpnInterface)
         startNetworkMonitor(service)
     }
@@ -358,6 +384,9 @@ object CoreServiceManager {
             MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_SUCCESS, "")
         }
         NotificationManager.startSpeedNotification()
+        if (uiClientRegistered) {
+            startUiTrafficStatsLoop(service)
+        }
         LogUtil.i(AppConfig.TAG, "StartCore-Manager: Core started successfully")
     }
 
@@ -425,42 +454,50 @@ object CoreServiceManager {
     fun stopCoreLoop(): Boolean {
         connectionTestScope.coroutineContext.cancelChildren()
         val service = getService() ?: return false
-
-        networkMonitor?.unregister()
-        networkMonitor = null
-        currentVpnInterface = null
-        // First, so that nothing further down posts the notification again: the proxy-only and the
-        // root service tear down in onDestroy, out of the foreground already, where a post outlives them.
-        NotificationManager.cancelNotification()
-        cancelAetherWarmUp()
-        AetherCoreManager.stop()
-
-        if (isRunning()) {
-            CoroutineScope(Dispatchers.IO).launch {
-                try {
-                    coreController.stopLoop()
-                } catch (e: Exception) {
-                    LogUtil.e(AppConfig.TAG, "StartCore-Manager: Failed to stop V2Ray loop", e)
-                }
-            }
-        }
-
-        // Close existing browser dialer
-        CoreNativeManager.reconcileBrowserDialer("")
-        if (browserDialer != null) {
-            browserDialer!!.stop()
-            browserDialer = null
-        }
-
-        MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_STOP_SUCCESS, "")
+        isStopping = true
+        MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_DISCONNECTING, "")
+        stopUiTrafficStatsLoop()
 
         try {
-            service.unregisterReceiver(mMsgReceive)
-        } catch (e: Exception) {
-            LogUtil.e(AppConfig.TAG, "StartCore-Manager: Failed to unregister receiver", e)
-        }
+            networkMonitor?.unregister()
+            networkMonitor = null
+            currentVpnInterface = null
+            // First, so that nothing further down posts the notification again: the proxy-only and the
+            // root service tear down in onDestroy, out of the foreground already, where a post outlives them.
+            NotificationManager.cancelNotification()
+            cancelAetherWarmUp()
+            AetherCoreManager.stop()
 
-        return true
+            if (isRunning()) {
+                CoroutineScope(Dispatchers.IO).launch {
+                    try {
+                        coreController.stopLoop()
+                    } catch (e: Exception) {
+                        LogUtil.e(AppConfig.TAG, "StartCore-Manager: Failed to stop V2Ray loop", e)
+                    }
+                }
+            }
+
+            // Close existing browser dialer
+            CoreNativeManager.reconcileBrowserDialer("")
+            if (browserDialer != null) {
+                browserDialer!!.stop()
+                browserDialer = null
+            }
+
+            resetUiTrafficStats()
+            MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_STOP_SUCCESS, "")
+
+            try {
+                service.unregisterReceiver(mMsgReceive)
+            } catch (e: Exception) {
+                LogUtil.e(AppConfig.TAG, "StartCore-Manager: Failed to unregister receiver", e)
+            }
+
+            return true
+        } finally {
+            isStopping = false
+        }
     }
 
     /**
@@ -612,10 +649,23 @@ object CoreServiceManager {
         // The stats manager is gone once the core stops, querying it then reaches into freed state.
         if (!isRunning()) return emptyList()
 
+        return synchronized(statsLock) {
+            pollCoreStatsLocked()
+            val result = notificationPendingStats.map { (key, value) ->
+                OutboundTrafficStat(
+                    tag = key.first,
+                    direction = key.second,
+                    value = value,
+                )
+            }
+            notificationPendingStats.clear()
+            result
+        }
+    }
+
+    private fun pollCoreStatsLocked() {
+        if (!isRunning()) return
         val payload = coreController.queryAllOutboundTrafficStats()
-
-        val result = ArrayList<OutboundTrafficStat>()
-
         payload.split(';').forEach { entry ->
             if (entry.isBlank()) return@forEach
 
@@ -623,17 +673,69 @@ object CoreServiceManager {
             if (parts.size != 3) return@forEach
 
             val value = parts[2].toLongOrNull() ?: return@forEach
+            val tag = parts[0]
+            val direction = parts[1]
 
-            result.add(
-                OutboundTrafficStat(
-                    tag = parts[0],
-                    direction = parts[1],
-                    value = value,
-                )
-            )
+            val key = tag to direction
+            notificationPendingStats[key] = (notificationPendingStats[key] ?: 0L) + value
+
+            if (tag != AppConfig.TAG_EXIT_NODE && tag != AppConfig.TAG_BLOCKED) {
+                when (direction) {
+                    AppConfig.DOWNLINK -> uiPendingDownlink += value
+                    AppConfig.UPLINK -> uiPendingUplink += value
+                }
+            }
         }
-//        LogUtil.d(AppConfig.TAG, "Queried outbound traffic stats: $result")
-        return result
+    }
+
+    private fun resetUiTrafficStats() {
+        synchronized(statsLock) {
+            notificationPendingStats.clear()
+            uiPendingDownlink = 0L
+            uiPendingUplink = 0L
+            sessionDownloadBytes = 0L
+            sessionUploadBytes = 0L
+            lastUiStatsSampleMs = System.currentTimeMillis()
+        }
+    }
+
+    private fun startUiTrafficStatsLoop(service: Service) {
+        if (uiStatsJob?.isActive == true || !isServiceRunning() || isStopping) return
+        synchronized(statsLock) {
+            if (lastUiStatsSampleMs == 0L) {
+                lastUiStatsSampleMs = System.currentTimeMillis()
+            }
+        }
+        uiStatsJob = statsScope.launch {
+            while (isActive && uiClientRegistered && isServiceRunning() && !isStopping) {
+                delay(1000L)
+                if (!isActive || !uiClientRegistered || !isRunning() || isStopping) break
+                val snapshot = synchronized(statsLock) {
+                    pollCoreStatsLocked()
+                    val now = System.currentTimeMillis()
+                    val elapsedMs = (now - lastUiStatsSampleMs).coerceAtLeast(1L)
+                    val downBps = (uiPendingDownlink * 1000.0 / elapsedMs).toLong()
+                    val upBps = (uiPendingUplink * 1000.0 / elapsedMs).toLong()
+                    sessionDownloadBytes += uiPendingDownlink
+                    sessionUploadBytes += uiPendingUplink
+                    uiPendingDownlink = 0L
+                    uiPendingUplink = 0L
+                    lastUiStatsSampleMs = now
+                    TrafficStatsSnapshot(
+                        downloadSpeedBytesPerSec = downBps,
+                        uploadSpeedBytesPerSec = upBps,
+                        totalDownloadBytes = sessionDownloadBytes,
+                        totalUploadBytes = sessionUploadBytes,
+                    )
+                }
+                MessageHelper.sendMsg2UI(service, AppConfig.MSG_TRAFFIC_STATS, snapshot)
+            }
+        }
+    }
+
+    private fun stopUiTrafficStatsLoop() {
+        uiStatsJob?.cancel()
+        uiStatsJob = null
     }
 
     /**
@@ -700,13 +802,14 @@ object CoreServiceManager {
 
             if (time >= 0) {
                 val endpoint = SpeedtestManager.getRemoteIPInfo()
-                if (endpoint != null && (endpoint.country != null || endpoint.ipAddress != null)) {
+                if (endpoint != null && (endpoint.country != null || endpoint.ipAddress != null || endpoint.city != null)) {
                     ensureActive()
                     val fullResult = ConnectionTestResult(
                         delayMillis = time,
                         errorMessage = errorStr,
                         country = endpoint.country,
                         ipAddress = endpoint.ipAddress,
+                        city = endpoint.city,
                     )
                     withContext(Dispatchers.Main.immediate) {
                         if (isRunning()) {
@@ -819,23 +922,35 @@ object CoreServiceManager {
                     // A client that gets no acknowledgement takes the service for gone: the daemon
                     // cannot report its own death, so silence is the only sign of it.
                     if (isOrderedBroadcast) resultCode = Activity.RESULT_OK
-                    if (isServiceRunning()) {
-                        MessageHelper.sendMsg2UI(serviceControl.getService(), AppConfig.MSG_STATE_RUNNING, "")
-                        if (isAetherWarmingUp()) {
-                            val service = serviceControl.getService()
-                            MessageHelper.sendMsg2UI(
-                                service,
-                                AppConfig.MSG_STATE_CONNECTING,
-                                service.getString(R.string.aether_core_connecting)
-                            )
+                    uiClientRegistered = true
+                    val service = serviceControl.getService()
+                    when {
+                        isStopping -> {
+                            MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_DISCONNECTING, "")
                         }
-                    } else {
-                        MessageHelper.sendMsg2UI(serviceControl.getService(), AppConfig.MSG_STATE_NOT_RUNNING, "")
+                        isStarting -> {
+                            MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_CONNECTING, "")
+                        }
+                        isServiceRunning() -> {
+                            MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_RUNNING, "")
+                            if (isAetherWarmingUp()) {
+                                MessageHelper.sendMsg2UI(
+                                    service,
+                                    AppConfig.MSG_STATE_CONNECTING,
+                                    service.getString(R.string.aether_core_connecting)
+                                )
+                            }
+                            startUiTrafficStatsLoop(service)
+                        }
+                        else -> {
+                            MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_NOT_RUNNING, "")
+                        }
                     }
                 }
 
                 AppConfig.MSG_UNREGISTER_CLIENT -> {
-                    // nothing to do
+                    uiClientRegistered = false
+                    stopUiTrafficStatsLoop()
                 }
 
                 AppConfig.MSG_STATE_START -> {
