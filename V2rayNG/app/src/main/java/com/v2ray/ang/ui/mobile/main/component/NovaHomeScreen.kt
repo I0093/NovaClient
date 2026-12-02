@@ -820,7 +820,7 @@ private fun NovaServerCard(
                     Spacer(modifier = Modifier.height(12.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (validExitIp != null) {
@@ -829,6 +829,7 @@ private fun NovaServerCard(
                                 modifier = Modifier
                                     .height(30.dp)
                                     .weight(1f, fill = false)
+                                    .padding(end = 8.dp)
                                     .clip(RoundedCornerShape(12.dp))
                                     .combinedClickable(
                                         onClick = { onCopyIp(validExitIp) },
@@ -868,9 +869,9 @@ private fun NovaServerCard(
                                     }
                                 }
                             }
+                        } else {
+                            Spacer(modifier = Modifier.width(1.dp))
                         }
-
-                        Spacer(modifier = Modifier.weight(1f))
 
                         if (showPingChip) {
                             val pingTier = resolvePingTier(pingMillis = pingMillis, isTesting = isTestingPing)

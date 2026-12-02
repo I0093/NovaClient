@@ -117,7 +117,6 @@ fun AboutScreen(
             )
             VersionInfoBlock(
                 versionText = viewModel.versionText,
-                appIdText = viewModel.appIdText
             )
             NavigationBarsSpacer()
         }
