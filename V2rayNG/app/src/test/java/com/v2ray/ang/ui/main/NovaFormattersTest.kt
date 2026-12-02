@@ -1,10 +1,14 @@
 package com.v2ray.ang.ui.main
 
+import com.v2ray.ang.AppConfig
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.ui.mobile.main.MainStatus
 import com.v2ray.ang.ui.mobile.main.component.ConnectVisualState
 import com.v2ray.ang.ui.mobile.main.component.CoreKind
+import com.v2ray.ang.ui.mobile.main.component.MainDestination
+import com.v2ray.ang.ui.mobile.main.component.MainMoreMenuAction
+import com.v2ray.ang.ui.mobile.main.component.NovaMainTab
 import com.v2ray.ang.ui.mobile.main.component.countryCodeToFlagEmoji
 import com.v2ray.ang.ui.mobile.main.component.extractProfileSpecs
 import com.v2ray.ang.ui.mobile.main.component.extractReliableFlagEmoji
@@ -14,6 +18,7 @@ import com.v2ray.ang.ui.mobile.main.component.formatTrafficLatin
 import com.v2ray.ang.ui.mobile.main.component.resolveConnectVisualState
 import com.v2ray.ang.ui.mobile.main.component.toLatinDigits
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -99,5 +104,94 @@ class NovaFormattersTest {
         assertEquals("—", nullSpecs.transport)
         assertEquals("—", nullSpecs.security)
         assertNull(nullSpecs.core)
+    }
+
+    @Test
+    fun profileSpecsCoversEverySupportedConfigType() {
+        val vmess = ProfileItem.create(EConfigType.VMESS).apply {
+            network = "ws"
+            security = "tls"
+        }
+        assertEquals("VMess" to "WS", extractProfileSpecs(vmess).let { it.protocol to it.transport })
+        assertEquals("TLS", extractProfileSpecs(vmess).security)
+
+        val trojan = ProfileItem.create(EConfigType.TROJAN).apply {
+            network = "grpc"
+            security = "tls"
+        }
+        assertEquals("Trojan" to "gRPC", extractProfileSpecs(trojan).let { it.protocol to it.transport })
+
+        val ss = ProfileItem.create(EConfigType.SHADOWSOCKS)
+        assertEquals("SS" to "TCP", extractProfileSpecs(ss).let { it.protocol to it.transport })
+        assertEquals("None", extractProfileSpecs(ss).security)
+
+        val socks = ProfileItem.create(EConfigType.SOCKS)
+        assertEquals("SOCKS" to "TCP", extractProfileSpecs(socks).let { it.protocol to it.transport })
+
+        val http = ProfileItem.create(EConfigType.HTTP)
+        assertEquals("HTTP" to "TCP", extractProfileSpecs(http).let { it.protocol to it.transport })
+
+        val wireguard = ProfileItem.create(EConfigType.WIREGUARD)
+        extractProfileSpecs(wireguard).let {
+            assertEquals("WireGuard", it.protocol)
+            assertEquals("UDP", it.transport)
+            assertEquals("Noise", it.security)
+            assertEquals(CoreKind.XRAY, it.core)
+        }
+
+        val hysteria2 = ProfileItem.create(EConfigType.HYSTERIA2)
+        extractProfileSpecs(hysteria2).let {
+            assertEquals("Hysteria2", it.protocol)
+            assertEquals("QUIC", it.transport)
+            assertEquals("TLS", it.security)
+        }
+
+        val hysteria = ProfileItem.create(EConfigType.HYSTERIA)
+        assertEquals("Hysteria" to "QUIC", extractProfileSpecs(hysteria).let { it.protocol to it.transport })
+
+        val masque = ProfileItem.create(EConfigType.MASQUE).apply { alpn = "h3" }
+        extractProfileSpecs(masque).let {
+            assertEquals("MASQUE", it.protocol)
+            assertEquals("H3", it.transport)
+            assertEquals("TLS", it.security)
+        }
+
+        val aetherTcp = ProfileItem.create(EConfigType.AETHER).apply {
+            aetherTransport = "tcp"
+            aetherEch = false
+        }
+        extractProfileSpecs(aetherTcp).let {
+            assertEquals("Aether", it.protocol)
+            assertEquals("TCP", it.transport)
+            assertEquals("TLS", it.security)
+            assertEquals(CoreKind.AETHER, it.core)
+        }
+
+        val chain = ProfileItem.create(EConfigType.PROXYCHAIN)
+        extractProfileSpecs(chain).let {
+            assertEquals("Chain", it.protocol)
+            assertEquals("—", it.transport)
+            assertEquals("—", it.security)
+            assertEquals(CoreKind.XRAY, it.core)
+        }
+
+        val policy = ProfileItem.create(EConfigType.POLICYGROUP)
+        assertEquals("Policy", extractProfileSpecs(policy).protocol)
+
+        val custom = ProfileItem.create(EConfigType.CUSTOM)
+        assertEquals("Custom", extractProfileSpecs(custom).protocol)
+    }
+
+    @Test
+    fun novaClientDestinationsAndNavigationContractAreEnforced() {
+        assertEquals("https://github.com/I0093/NovaClient", AppConfig.APP_URL)
+        assertEquals("https://api.github.com/repos/I0093/NovaClient/releases", AppConfig.APP_API_URL)
+        assertEquals("https://github.com/I0093/NovaClient/issues", AppConfig.APP_ISSUES_URL)
+        assertEquals("https://i0093.github.io/NovaClient/privacy.html", AppConfig.APP_PRIVACY_POLICY)
+        assertEquals("https://github.com/CluvexStudio/aether", AppConfig.AETHER_URL)
+
+        assertEquals(listOf(NovaMainTab.HOME, NovaMainTab.CONFIGS, NovaMainTab.SETTINGS), NovaMainTab.entries)
+        assertFalse(MainDestination.entries.any { it.name.contains("Telegram", ignoreCase = true) })
+        assertEquals(10, MainMoreMenuAction.entries.size)
     }
 }

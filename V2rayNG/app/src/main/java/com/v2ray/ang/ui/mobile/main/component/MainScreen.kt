@@ -54,7 +54,7 @@ import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.extension.toastError
 import com.v2ray.ang.handler.SettingsChangeManager
 import com.v2ray.ang.ui.mobile.SettingsScreen
-import com.v2ray.ang.ui.mobile.compose.NovaColors
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.QRCodeDialog
 import com.v2ray.ang.ui.mobile.compose.SubscriptionUpdateDialog
 import com.v2ray.ang.ui.mobile.main.MainAction
@@ -93,7 +93,6 @@ fun MainScreen(
     var showRemoveConfirm by rememberSaveable(stateSaver = ServerDeleteTarget.Saver) {
         mutableStateOf<ServerDeleteTarget?>(null)
     }
-    var showDonate by rememberSaveable { mutableStateOf(false) }
     var showUpdateSubDialog by remember { mutableStateOf(false) }
 
     var shareTarget by remember { mutableStateOf<Triple<String, ProfileItem, Boolean>?>(null) }
@@ -143,10 +142,6 @@ fun MainScreen(
         showRemoveConfirm = showRemoveConfirm,
         onDismissRemove = { showRemoveConfirm = null },
         onConfirmRemove = { guid -> showRemoveConfirm = null; onAction(MainAction.RemoveServer(guid)) },
-        showDonate = showDonate,
-        onDismissDonate = { showDonate = false },
-        onCopyDonationAddress = { address -> onAction(MainAction.CopyDonationAddress(address)) },
-        onOpenAuthorTelegram = { onAction(MainAction.OpenAuthorTelegram) },
     )
 
     if (shareTarget != null) {
@@ -173,10 +168,11 @@ fun MainScreen(
         )
     }
 
+    val colors = NovaTheme.colors
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             contentWindowInsets = WindowInsets.statusBars,
-            containerColor = NovaColors.Background,
+            containerColor = colors.background,
             bottomBar = {
                 NovaBottomBar(
                     selectedTab = selectedTab,
@@ -197,11 +193,12 @@ fun MainScreen(
                 when (selectedTab) {
                     NovaMainTab.HOME -> {
                         NovaHomeScreen(
+                            mainViewModel = mainViewModel,
                             uiState = uiState,
                             onAction = onAction,
+                            onMoreMenuAction = handleMoreMenuAction,
                             onNavigate = onNavigate,
                             onOpenAddConfig = { showAddConfig = true },
-                            onOpenDonate = { showDonate = true },
                             onOpenConfigsTab = { selectedTab = NovaMainTab.CONFIGS },
                         )
                     }
@@ -227,7 +224,6 @@ fun MainScreen(
                         NovaSettingsTab(
                             mainViewModel = mainViewModel,
                             onNavigate = onNavigate,
-                            onOpenDonate = { showDonate = true },
                         )
                     }
                 }
@@ -262,10 +258,10 @@ private fun applyPendingSettingsChanges(
 private fun NovaSettingsTab(
     mainViewModel: MainViewModel,
     onNavigate: (MainDestination) -> Unit,
-    onOpenDonate: () -> Unit,
 ) {
     val context = LocalContext.current
     val settingsViewModel: SettingsViewModel = viewModel()
+    val colors = NovaTheme.colors
 
     LaunchedEffect(Unit) {
         settingsViewModel.refreshSystemVpnSettingsAvailability()
@@ -279,7 +275,7 @@ private fun NovaSettingsTab(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(NovaColors.Background),
+            .background(colors.background),
     ) {
         Row(
             modifier = Modifier
@@ -291,7 +287,7 @@ private fun NovaSettingsTab(
                 text = stringResource(R.string.nav_settings),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold,
-                    color = NovaColors.NavyText,
+                    color = colors.textPrimary,
                 ),
             )
         }
@@ -306,7 +302,6 @@ private fun NovaSettingsTab(
             topSection = {
                 NovaSettingsToolsCard(
                     onNavigate = onNavigate,
-                    onOpenDonate = onOpenDonate,
                 )
             },
         )
@@ -316,8 +311,8 @@ private fun NovaSettingsTab(
 @Composable
 private fun NovaSettingsToolsCard(
     onNavigate: (MainDestination) -> Unit,
-    onOpenDonate: () -> Unit,
 ) {
+    val colors = NovaTheme.colors
     val destinations = remember {
         listOf(
             MainDestination.Subscriptions,
@@ -327,7 +322,6 @@ private fun NovaSettingsToolsCard(
             MainDestination.BackupRestore,
             MainDestination.Logcat,
             MainDestination.CheckUpdate,
-            MainDestination.TelegramChannel,
             MainDestination.About,
         )
     }
@@ -340,7 +334,7 @@ private fun NovaSettingsToolsCard(
         Text(
             text = stringResource(R.string.nova_tools_section),
             style = MaterialTheme.typography.labelLarge.copy(
-                color = NovaColors.BrandOrange,
+                color = MaterialTheme.colorScheme.secondary,
                 fontWeight = FontWeight.SemiBold,
             ),
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
@@ -348,12 +342,12 @@ private fun NovaSettingsToolsCard(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(22.dp),
-            color = NovaColors.Card,
-            border = BorderStroke(1.dp, NovaColors.CardBorder),
-            shadowElevation = 2.dp,
+            color = colors.card,
+            border = BorderStroke(1.dp, colors.cardBorder),
+            shadowElevation = if (colors.isDark) 0.dp else 2.dp,
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                destinations.forEach { dest ->
+                destinations.forEachIndexed { index, dest ->
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -365,13 +359,13 @@ private fun NovaSettingsToolsCard(
                             modifier = Modifier
                                 .size(32.dp)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(NovaColors.PeachSurface),
+                                .background(colors.accentChipBg),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 painter = painterResource(dest.iconRes),
                                 contentDescription = null,
-                                tint = NovaColors.BrandOrange,
+                                tint = colors.accentChipFg,
                                 modifier = Modifier.size(18.dp),
                             )
                         }
@@ -381,60 +375,24 @@ private fun NovaSettingsToolsCard(
                             modifier = Modifier.weight(1f),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Medium,
-                            color = NovaColors.NavyText,
+                            color = colors.textPrimary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Icon(
                             painter = painterResource(R.drawable.ic_chevron_end_24dp),
                             contentDescription = null,
-                            tint = NovaColors.MutedText,
+                            tint = colors.textSecondary,
                             modifier = Modifier.size(18.dp),
                         )
                     }
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                        thickness = 0.8.dp,
-                        color = NovaColors.CardBorder,
-                    )
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onOpenDonate() }
-                        .padding(horizontal = 16.dp, vertical = 13.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(NovaColors.PeachSurface),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_donate_24dp),
-                            contentDescription = null,
-                            tint = NovaColors.BrandOrange,
-                            modifier = Modifier.size(18.dp),
+                    if (index < destinations.lastIndex) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            thickness = 0.8.dp,
+                            color = colors.cardBorder,
                         )
                     }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(
-                        text = stringResource(R.string.title_donate),
-                        modifier = Modifier.weight(1f),
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = NovaColors.NavyText,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Icon(
-                        painter = painterResource(R.drawable.ic_chevron_end_24dp),
-                        contentDescription = null,
-                        tint = NovaColors.MutedText,
-                        modifier = Modifier.size(18.dp),
-                    )
                 }
             }
         }

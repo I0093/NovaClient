@@ -1,5 +1,6 @@
 package com.v2ray.ang.ui.mobile.main.component
 
+import com.v2ray.ang.core.AetherCore
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.ui.mobile.main.MainStatus
@@ -147,20 +148,31 @@ fun extractProfileSpecs(profile: ProfileItem?): ProfileSpecsUi {
         EConfigType.PROXYCHAIN -> "Chain"
         EConfigType.CUSTOM, EConfigType.CUSTOM_OUTBOUND -> "Custom"
     }
-    val transport = when {
-        !profile.network.isNullOrBlank() -> formatTransportName(profile.network!!)
-        profile.configType == EConfigType.WIREGUARD -> "UDP"
-        profile.configType == EConfigType.HYSTERIA2 || profile.configType == EConfigType.HYSTERIA -> "QUIC"
-        profile.configType == EConfigType.MASQUE -> (profile.alpn?.takeIf { it.isNotBlank() } ?: "H3").uppercase(Locale.US)
-        profile.configType == EConfigType.AETHER -> (profile.aetherTransport?.takeIf { it.isNotBlank() } ?: "UDP").uppercase(Locale.US)
-        else -> UNAVAILABLE_DASH
+    val transport = when (profile.configType) {
+        EConfigType.WIREGUARD -> "UDP"
+        EConfigType.HYSTERIA2, EConfigType.HYSTERIA -> "QUIC"
+        EConfigType.MASQUE -> (profile.alpn?.takeIf { it.isNotBlank() } ?: "H3").uppercase(Locale.US)
+        EConfigType.AETHER -> profile.aetherTransport?.takeIf { it.isNotBlank() }?.uppercase(Locale.US)
+            ?: if (AetherCore.connectsOverTcp(profile)) "TCP" else "UDP"
+        EConfigType.POLICYGROUP, EConfigType.PROXYCHAIN -> UNAVAILABLE_DASH
+        EConfigType.CUSTOM, EConfigType.CUSTOM_OUTBOUND ->
+            profile.network?.takeIf { it.isNotBlank() }?.let(::formatTransportName) ?: UNAVAILABLE_DASH
+        EConfigType.VMESS, EConfigType.VLESS, EConfigType.TROJAN, EConfigType.SHADOWSOCKS,
+        EConfigType.SOCKS, EConfigType.HTTP ->
+            profile.network?.takeIf { it.isNotBlank() }?.let(::formatTransportName) ?: "TCP"
     }
-    val security = when {
-        !profile.security.isNullOrBlank() -> formatSecurityName(profile.security!!)
-        profile.configType == EConfigType.MASQUE || profile.configType == EConfigType.HYSTERIA2 || profile.configType == EConfigType.HYSTERIA -> "TLS"
-        profile.configType == EConfigType.WIREGUARD -> "Noise"
-        profile.configType == EConfigType.AETHER -> if (profile.aetherEch == true) "ECH" else "TLS"
-        else -> UNAVAILABLE_DASH
+    val security = when (profile.configType) {
+        EConfigType.WIREGUARD -> "Noise"
+        EConfigType.MASQUE -> "TLS"
+        EConfigType.HYSTERIA2, EConfigType.HYSTERIA ->
+            profile.security?.takeIf { it.isNotBlank() }?.let(::formatSecurityName) ?: "TLS"
+        EConfigType.AETHER -> if (profile.aetherEch == true) "ECH" else "TLS"
+        EConfigType.POLICYGROUP, EConfigType.PROXYCHAIN -> UNAVAILABLE_DASH
+        EConfigType.CUSTOM, EConfigType.CUSTOM_OUTBOUND ->
+            profile.security?.takeIf { it.isNotBlank() }?.let(::formatSecurityName) ?: UNAVAILABLE_DASH
+        EConfigType.VMESS, EConfigType.VLESS, EConfigType.TROJAN, EConfigType.SHADOWSOCKS,
+        EConfigType.SOCKS, EConfigType.HTTP ->
+            profile.security?.takeIf { it.isNotBlank() }?.let(::formatSecurityName) ?: "None"
     }
     val core = if (profile.configType == EConfigType.AETHER) CoreKind.AETHER else CoreKind.XRAY
     return ProfileSpecsUi(
@@ -178,7 +190,11 @@ private fun formatTransportName(raw: String): String = when (raw.trim().lowercas
     "xhttp", "splithttp" -> "xHTTP"
     "httpupgrade" -> "HTTPUp"
     "kcp", "mkcp" -> "mKCP"
-    "h2", "http" -> "H2"
+    "h2" -> "H2"
+    "http" -> "HTTP"
+    "hysteria" -> "QUIC"
+    "masque" -> "H3"
+    "xdrive" -> "xDrive"
     else -> raw.trim().uppercase(Locale.US)
 }
 

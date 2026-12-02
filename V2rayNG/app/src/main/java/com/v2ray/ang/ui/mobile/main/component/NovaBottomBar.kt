@@ -2,6 +2,7 @@ package com.v2ray.ang.ui.mobile.main.component
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -37,7 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.compose.NovaColors
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 
 enum class NovaMainTab(
     @DrawableRes val iconRes: Int,
@@ -54,28 +54,35 @@ fun NovaBottomBar(
     onSelectTab: (NovaMainTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = NovaColors.Card,
-        shadowElevation = 8.dp,
+    val colors = NovaTheme.colors
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(colors.background)
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
     ) {
-        Column(modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)) {
-            HorizontalDivider(thickness = 1.dp, color = NovaColors.CardBorder)
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = colors.cardElevated,
+            border = BorderStroke(1.dp, colors.cardBorder),
+            shadowElevation = if (colors.isDark) 4.dp else 6.dp,
+        ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 NovaMainTab.entries.forEach { tab ->
                     val selected = tab == selectedTab
-                    val tint = if (selected) NovaColors.BrandOrange else NovaColors.MutedText
-                    val pillColor = if (selected) NovaColors.PeachSurface else Color.Transparent
+                    val tint = if (selected) colors.navActiveContent else colors.textSecondary
+                    val pillColor = if (selected) colors.navActivePill else Color.Transparent
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .padding(horizontal = 6.dp)
                             .clip(RoundedCornerShape(18.dp))
                             .background(pillColor)
                             .clickable(
@@ -84,7 +91,7 @@ fun NovaBottomBar(
                                 role = Role.Tab,
                                 onClick = { onSelectTab(tab) },
                             )
-                            .padding(vertical = 8.dp),
+                            .padding(vertical = 7.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Column(
@@ -95,9 +102,9 @@ fun NovaBottomBar(
                                 painter = painterResource(tab.iconRes),
                                 contentDescription = stringResource(tab.labelRes),
                                 tint = tint,
-                                modifier = Modifier.size(22.dp),
+                                modifier = Modifier.size(21.dp),
                             )
-                            Spacer(modifier = Modifier.height(3.dp))
+                            Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = stringResource(tab.labelRes),
                                 color = tint,

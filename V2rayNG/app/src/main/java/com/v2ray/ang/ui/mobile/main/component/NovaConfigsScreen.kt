@@ -1,40 +1,36 @@
 package com.v2ray.ang.ui.mobile.main.component
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -55,7 +51,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -71,8 +66,8 @@ import com.v2ray.ang.R
 import com.v2ray.ang.dto.LocateTarget
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.NovaColors
-import com.v2ray.ang.ui.mobile.compose.ReorderableGridItem
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
+import com.v2ray.ang.ui.mobile.compose.reorderableDragHandle
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.ui.mobile.main.MainUiState
@@ -81,6 +76,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyGridState
+import sh.calvin.reorderable.rememberReorderableLazyListState
 
 @Composable
 fun NovaConfigsScreen(
@@ -96,6 +92,7 @@ fun NovaConfigsScreen(
     onAction: (MainAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = NovaTheme.colors
     val groups = uiState.groups
     val scope = rememberCoroutineScope()
     val latestGroups by rememberUpdatedState(groups)
@@ -128,7 +125,7 @@ fun NovaConfigsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(NovaColors.Background),
+            .background(colors.background),
     ) {
         NovaConfigsTopBar(
             isLoading = isLoading,
@@ -152,8 +149,8 @@ fun NovaConfigsScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 4.dp),
                 shape = RoundedCornerShape(16.dp),
-                color = NovaColors.PeachSurface,
-                border = BorderStroke(1.dp, NovaColors.BrandOrange.copy(alpha = 0.25f)),
+                color = colors.card,
+                border = BorderStroke(1.dp, colors.cardBorder),
             ) {
                 Row(
                     modifier = Modifier
@@ -166,14 +163,14 @@ fun NovaConfigsScreen(
                         modifier = Modifier.weight(1f),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
-                        color = NovaColors.NavyText,
+                        color = colors.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     TextButton(onClick = { onAction(MainAction.CancelTesting) }) {
                         Text(
                             text = stringResource(R.string.action_cancel),
-                            color = NovaColors.ErrorRed,
+                            color = colors.errorRed,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
@@ -208,11 +205,12 @@ fun NovaConfigsScreen(
                 key = { page -> groups.getOrNull(page)?.id ?: "group-page-$page" },
             ) { page ->
                 val group = groups.getOrNull(page) ?: return@HorizontalPager
-                NovaConfigsGridPage(
+                NovaConfigsPage(
                     groupId = group.id,
                     mainViewModel = mainViewModel,
                     selectedGuid = uiState.selectedGuid,
                     locateTarget = uiState.locateTarget,
+                    doubleColumnDisplay = uiState.doubleColumnDisplay,
                     searchQuery = uiState.searchQuery,
                     onSelectServer = { guid -> onAction(MainAction.SelectServer(guid)) },
                     onMoreServer = onShareOrMoreServer,
@@ -238,11 +236,9 @@ private fun NovaConfigsTopBar(
     onMoreMenuAction: (MainMoreMenuAction) -> Unit,
     onOpenSubscriptions: () -> Unit,
 ) {
+    val colors = NovaTheme.colors
     var showMenu by remember { mutableStateOf(false) }
     val moreMenuScrollState = rememberScrollState()
-    val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val navBarHeight = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val maxMenuHeight = LocalConfiguration.current.screenHeightDp.dp - statusBarHeight - navBarHeight - 20.dp
 
     if (showSearch) {
         AppTopBar(
@@ -262,7 +258,7 @@ private fun NovaConfigsTopBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -270,7 +266,7 @@ private fun NovaConfigsTopBar(
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold,
-                    color = NovaColors.NavyText,
+                    color = colors.textPrimary,
                 ),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -290,30 +286,104 @@ private fun NovaConfigsTopBar(
                         contentDescription = stringResource(R.string.acc_more),
                         onClick = { showMenu = true },
                     )
-                    DropdownMenu(
+                    NovaOverflowDropdownMenu(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false },
                         scrollState = moreMenuScrollState,
-                        containerColor = NovaColors.Card,
-                        modifier = Modifier
-                            .heightIn(max = maxMenuHeight)
-                            .verticalScrollbar(moreMenuScrollState),
                     ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.title_sub_setting)) },
-                            leadingIcon = {
-                                Icon(painterResource(R.drawable.ic_subscriptions_24dp), contentDescription = null)
-                            },
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_subscriptions_24dp,
+                            label = stringResource(R.string.title_sub_setting),
+                            trailingChevron = true,
                             onClick = {
                                 showMenu = false
                                 onOpenSubscriptions()
                             },
                         )
-                        HorizontalDivider(color = NovaColors.CardBorder)
-                        MoreMenuContent { action ->
-                            showMenu = false
-                            onMoreMenuAction(action)
-                        }
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_cloud_download_24dp,
+                            label = stringResource(MainMoreMenuAction.UpdateSubscriptions.labelRes),
+                            onClick = {
+                                showMenu = false
+                                onMoreMenuAction(MainMoreMenuAction.UpdateSubscriptions)
+                            },
+                        )
+                        NovaOverflowDivider()
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_swap_24dp,
+                            label = stringResource(MainMoreMenuAction.TestAll.labelRes),
+                            onClick = {
+                                showMenu = false
+                                onMoreMenuAction(MainMoreMenuAction.TestAll)
+                            },
+                        )
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_play_24dp,
+                            label = stringResource(MainMoreMenuAction.TestAllRealPing.labelRes),
+                            onClick = {
+                                showMenu = false
+                                onMoreMenuAction(MainMoreMenuAction.TestAllRealPing)
+                            },
+                        )
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_outline_filter_alt_24,
+                            label = stringResource(MainMoreMenuAction.SortByTestResults.labelRes),
+                            onClick = {
+                                showMenu = false
+                                onMoreMenuAction(MainMoreMenuAction.SortByTestResults)
+                            },
+                        )
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_globe_24dp,
+                            label = stringResource(MainMoreMenuAction.LocateSelected.labelRes),
+                            onClick = {
+                                showMenu = false
+                                onMoreMenuAction(MainMoreMenuAction.LocateSelected)
+                            },
+                        )
+                        NovaOverflowDivider()
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_share_24dp,
+                            label = stringResource(MainMoreMenuAction.ExportAll.labelRes),
+                            onClick = {
+                                showMenu = false
+                                onMoreMenuAction(MainMoreMenuAction.ExportAll)
+                            },
+                        )
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_refresh_24dp,
+                            label = stringResource(MainMoreMenuAction.RestartService.labelRes),
+                            onClick = {
+                                showMenu = false
+                                onMoreMenuAction(MainMoreMenuAction.RestartService)
+                            },
+                        )
+                        NovaOverflowDivider()
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_delete_24dp,
+                            label = stringResource(MainMoreMenuAction.DeleteDuplicate.labelRes),
+                            onClick = {
+                                showMenu = false
+                                onMoreMenuAction(MainMoreMenuAction.DeleteDuplicate)
+                            },
+                        )
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_delete_24dp,
+                            label = stringResource(MainMoreMenuAction.DeleteInvalid.labelRes),
+                            onClick = {
+                                showMenu = false
+                                onMoreMenuAction(MainMoreMenuAction.DeleteInvalid)
+                            },
+                        )
+                        NovaOverflowMenuItem(
+                            iconRes = R.drawable.ic_delete_24dp,
+                            label = stringResource(MainMoreMenuAction.DeleteAll.labelRes),
+                            tint = colors.errorRed,
+                            onClick = {
+                                showMenu = false
+                                onMoreMenuAction(MainMoreMenuAction.DeleteAll)
+                            },
+                        )
                     }
                 }
             }
@@ -321,7 +391,7 @@ private fun NovaConfigsTopBar(
         AnimatedVisibility(visible = isLoading) {
             LinearProgressIndicator(
                 modifier = Modifier.fillMaxWidth(),
-                color = NovaColors.BrandOrange,
+                color = MaterialTheme.colorScheme.secondary,
             )
         }
     }
@@ -333,21 +403,20 @@ private fun ConfigsHeaderButton(
     contentDescription: String,
     onClick: () -> Unit,
 ) {
+    val colors = NovaTheme.colors
     Surface(
-        modifier = Modifier
-            .size(38.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(12.dp),
-        color = NovaColors.Card,
-        border = BorderStroke(1.dp, NovaColors.CardBorder),
-        shadowElevation = 1.dp,
+        onClick = onClick,
+        modifier = Modifier.size(38.dp),
+        shape = CircleShape,
+        color = colors.cardTranslucent,
+        border = BorderStroke(1.dp, colors.cardBorder),
+        shadowElevation = if (colors.isDark) 0.dp else 2.dp,
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = contentDescription,
-                tint = NovaColors.NavyText,
+                tint = colors.textPrimary,
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -355,39 +424,24 @@ private fun ConfigsHeaderButton(
 }
 
 @Composable
-private fun NovaConfigsGridPage(
+private fun NovaConfigsPage(
     groupId: String,
     mainViewModel: MainViewModel,
     selectedGuid: String?,
     locateTarget: LocateTarget?,
+    doubleColumnDisplay: Boolean,
     searchQuery: String,
     onSelectServer: (String) -> Unit,
     onMoreServer: (String, ProfileItem) -> Unit,
     onLocateHandled: (LocateTarget) -> Unit,
     onMoveServer: (String, String) -> Unit,
 ) {
+    val colors = NovaTheme.colors
     val groupStateFlow = remember(groupId) { mainViewModel.serverGroupState(groupId) }
     val groupState by groupStateFlow.collectAsStateWithLifecycle()
     val rows = groupState.rows
     val canReorder = groupState.canReorder(groupId, searchQuery)
     val groupLocateTarget = locateTarget?.takeIf { it.groupId == groupId }
-    val gridState = rememberLazyGridState()
-
-    val reorderableGridState = if (canReorder) {
-        rememberReorderableLazyGridState(gridState) { from, to ->
-            val fromKey = from.key
-            val toKey = to.key
-            if (fromKey is String && toKey is String) {
-                onMoveServer(fromKey, toKey)
-            }
-        }
-    } else {
-        null
-    }
-
-    GridLocateEffect(groupLocateTarget, rows, gridState) {
-        groupLocateTarget?.let(onLocateHandled)
-    }
 
     if (rows.isEmpty()) {
         Box(
@@ -398,13 +452,13 @@ private fun NovaConfigsGridPage(
         ) {
             Surface(
                 shape = RoundedCornerShape(22.dp),
-                color = NovaColors.Card,
-                border = BorderStroke(1.dp, NovaColors.CardBorder),
+                color = colors.card,
+                border = BorderStroke(1.dp, colors.cardBorder),
             ) {
                 Text(
                     text = stringResource(R.string.nova_empty_configs),
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp),
-                    color = NovaColors.MutedText,
+                    color = colors.textSecondary,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -412,33 +466,108 @@ private fun NovaConfigsGridPage(
         return
     }
 
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        state = gridState,
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScrollbar(gridState),
-        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        itemsIndexed(items = rows, key = { _, item -> item.guid }) { _, row ->
-            val cardContent: @Composable () -> Unit = {
-                NovaConfigGridCard(
-                    row = row,
-                    isSelected = row.guid == selectedGuid,
-                    onSelect = { onSelectServer(row.guid) },
-                    onMore = { onMoreServer(row.guid, row.profile) },
-                )
-            }
-            if (canReorder && reorderableGridState != null) {
-                ReorderableItem(reorderableGridState, key = row.guid) { isDragging ->
-                    ReorderableGridItem(scope = this, isDragging = isDragging) {
-                        cardContent()
-                    }
+    if (doubleColumnDisplay) {
+        val gridState = rememberLazyGridState()
+        val reorderableGridState = if (canReorder) {
+            rememberReorderableLazyGridState(gridState) { from, to ->
+                val fromKey = from.key
+                val toKey = to.key
+                if (fromKey is String && toKey is String) {
+                    onMoveServer(fromKey, toKey)
                 }
-            } else {
-                cardContent()
+            }
+        } else {
+            null
+        }
+
+        GridLocateEffect(groupLocateTarget, rows, gridState) {
+            groupLocateTarget?.let(onLocateHandled)
+        }
+
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            state = gridState,
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScrollbar(gridState),
+            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            itemsIndexed(items = rows, key = { _, item -> item.guid }) { _, row ->
+                if (canReorder && reorderableGridState != null) {
+                    ReorderableItem(reorderableGridState, key = row.guid) { isDragging ->
+                        NovaConfigCard(
+                            row = row,
+                            isSelected = row.guid == selectedGuid,
+                            isDragging = isDragging,
+                            singleColumn = false,
+                            dragModifier = with(this) { reorderableDragHandle() },
+                            onSelect = { onSelectServer(row.guid) },
+                            onMore = { onMoreServer(row.guid, row.profile) },
+                        )
+                    }
+                } else {
+                    NovaConfigCard(
+                        row = row,
+                        isSelected = row.guid == selectedGuid,
+                        isDragging = false,
+                        singleColumn = false,
+                        onSelect = { onSelectServer(row.guid) },
+                        onMore = { onMoreServer(row.guid, row.profile) },
+                    )
+                }
+            }
+        }
+    } else {
+        val listState = rememberLazyListState()
+        val reorderableListState = if (canReorder) {
+            rememberReorderableLazyListState(listState) { from, to ->
+                val fromKey = from.key
+                val toKey = to.key
+                if (fromKey is String && toKey is String) {
+                    onMoveServer(fromKey, toKey)
+                }
+            }
+        } else {
+            null
+        }
+
+        ListLocateEffect(groupLocateTarget, rows, listState) {
+            groupLocateTarget?.let(onLocateHandled)
+        }
+
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScrollbar(listState),
+            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            itemsIndexed(items = rows, key = { _, item -> item.guid }) { _, row ->
+                if (canReorder && reorderableListState != null) {
+                    ReorderableItem(reorderableListState, key = row.guid) { isDragging ->
+                        NovaConfigCard(
+                            row = row,
+                            isSelected = row.guid == selectedGuid,
+                            isDragging = isDragging,
+                            singleColumn = true,
+                            dragModifier = with(this) { reorderableDragHandle() },
+                            onSelect = { onSelectServer(row.guid) },
+                            onMore = { onMoreServer(row.guid, row.profile) },
+                        )
+                    }
+                } else {
+                    NovaConfigCard(
+                        row = row,
+                        isSelected = row.guid == selectedGuid,
+                        isDragging = false,
+                        singleColumn = true,
+                        onSelect = { onSelectServer(row.guid) },
+                        onMore = { onMoreServer(row.guid, row.profile) },
+                    )
+                }
             }
         }
     }
@@ -462,12 +591,33 @@ private fun GridLocateEffect(
 }
 
 @Composable
-private fun NovaConfigGridCard(
+private fun ListLocateEffect(
+    target: LocateTarget?,
+    rows: List<ServerRowUiModel>,
+    state: LazyListState,
+    onHandled: () -> Unit,
+) {
+    if (target == null) return
+    LaunchedEffect(target, rows) {
+        val index = rows.indexOfFirst { it.guid == target.serverGuid }
+        if (index < 0) return@LaunchedEffect
+        val offset = if (index == 0) 0 else -state.layoutInfo.viewportSize.height / 3
+        state.scrollToItem(index, offset)
+        onHandled()
+    }
+}
+
+@Composable
+private fun NovaConfigCard(
     row: ServerRowUiModel,
     isSelected: Boolean,
+    isDragging: Boolean,
+    singleColumn: Boolean,
+    dragModifier: Modifier = Modifier,
     onSelect: () -> Unit,
     onMore: () -> Unit,
 ) {
+    val colors = NovaTheme.colors
     val flag = remember(row.profile.remarks) { extractReliableFlagEmoji(row.profile.remarks) }
     val selectedStateDescription = if (isSelected) stringResource(R.string.acc_selected_server) else null
     val testResult = if (row.testDelayMillis == 0L) {
@@ -475,29 +625,46 @@ private fun NovaConfigGridCard(
     } else {
         toLatinDigits(stringResource(R.string.server_test_delay_value, row.testDelayMillis))
     }
+    val shape = RoundedCornerShape(20.dp)
+    val shadowElevation by animateDpAsState(
+        targetValue = when {
+            isDragging -> 6.dp
+            colors.isDark -> 0.dp
+            isSelected -> 2.dp
+            else -> 1.dp
+        },
+        label = "ConfigCardElevation",
+    )
 
+    // Single Surface owns shape, opaque background tint, single border, and click ripple:
+    // no wrapper Surface behind rounded corners and no double-frame artifact.
     Surface(
+        onClick = onSelect,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .then(dragModifier)
             .semantics {
                 if (selectedStateDescription != null) {
                     stateDescription = selectedStateDescription
                 }
-            }
-            .clickable(onClick = onSelect),
-        shape = RoundedCornerShape(20.dp),
-        color = if (isSelected) NovaColors.PeachSurface.copy(alpha = 0.45f) else NovaColors.Card,
+            },
+        shape = shape,
+        color = if (isSelected) colors.selectedCardSurface else colors.card,
         border = BorderStroke(
-            width = if (isSelected) 1.6.dp else 1.dp,
-            color = if (isSelected) NovaColors.BrandOrange else NovaColors.CardBorder,
+            width = if (isSelected) 1.5.dp else 1.dp,
+            color = if (isSelected) colors.selectedCardBorder else colors.cardBorder,
         ),
-        shadowElevation = if (isSelected) 3.dp else 1.dp,
+        shadowElevation = shadowElevation,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 12.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+                .padding(
+                    start = if (singleColumn) 14.dp else 12.dp,
+                    end = 6.dp,
+                    top = 10.dp,
+                    bottom = 10.dp,
+                ),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -505,15 +672,15 @@ private fun NovaConfigGridCard(
             ) {
                 if (flag != null) {
                     Text(text = flag, fontSize = 15.sp)
-                    Spacer(modifier = Modifier.width(5.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                 }
                 Text(
                     text = row.remarks,
                     modifier = Modifier.weight(1f),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
-                    color = NovaColors.NavyText,
-                    maxLines = 2,
+                    color = colors.textPrimary,
+                    maxLines = if (singleColumn) 1 else 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 IconButton(
@@ -523,7 +690,7 @@ private fun NovaConfigGridCard(
                     Icon(
                         painter = painterResource(R.drawable.ic_more_vert_24dp),
                         contentDescription = stringResource(R.string.acc_more),
-                        tint = NovaColors.MutedText,
+                        tint = colors.textSecondary,
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -542,24 +709,24 @@ private fun NovaConfigGridCard(
                         modifier = Modifier
                             .size(20.dp)
                             .clip(CircleShape)
-                            .background(NovaColors.PeachChip),
+                            .background(colors.accentChipBg),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
                             text = row.subscriptionBadge.uppercase(),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
-                            color = NovaColors.BrandOrange,
+                            color = colors.accentChipFg,
                         )
                     }
-                    Spacer(modifier = Modifier.width(5.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                 }
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Text(
                         text = toLatinDigits(row.statistics),
                         modifier = Modifier.weight(1f),
                         fontSize = 11.sp,
-                        color = NovaColors.MutedText,
+                        color = colors.textSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -579,14 +746,14 @@ private fun NovaConfigGridCard(
                     modifier = Modifier
                         .weight(1f, fill = false)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(NovaColors.PeachSurface)
+                        .background(colors.chipSurface)
                         .padding(horizontal = 7.dp, vertical = 3.dp),
                 ) {
                     Text(
                         text = row.typeDescription,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = NovaColors.BrandOrange,
+                        color = colors.textSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -598,7 +765,7 @@ private fun NovaConfigGridCard(
                             text = testResult,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = if (row.testDelayMillis < 0L) NovaColors.ErrorRed else NovaColors.ConnectedGreen,
+                            color = if (row.testDelayMillis < 0L) colors.errorRed else colors.connectedGreen,
                             maxLines = 1,
                         )
                     }

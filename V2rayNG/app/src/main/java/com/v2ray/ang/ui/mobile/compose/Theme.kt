@@ -9,10 +9,13 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
@@ -24,116 +27,204 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-object NovaColors {
-    val BrandOrange = Color(0xFFF47721)
-    val SecondaryOrange = Color(0xFFFF9B36)
-    val DownloadBlue = Color(0xFF2196F3)
-    val UploadGreen = Color(0xFF20B879)
-    val ConnectedGreen = Color(0xFF16A36A)
-    val ConnectButtonGreen = Color(0xFF159B60)
-    val ConnectingAmber = Color(0xFFD99A28)
-    val DisconnectingGray = Color(0xFF697386)
-    val ErrorRed = Color(0xFFE5484D)
+@Immutable
+data class NovaColorPalette(
+    val isDark: Boolean,
+    val background: Color,
+    val card: Color,
+    val cardTranslucent: Color,
+    val cardElevated: Color,
+    val cardBorder: Color,
+    val cardShadow: Color,
+    val textPrimary: Color,
+    val textSecondary: Color,
+    val lime: Color,
+    val limePressed: Color,
+    val onLime: Color,
+    val navActivePill: Color,
+    val navActiveContent: Color,
+    val selectedCardSurface: Color,
+    val selectedCardBorder: Color,
+    val downloadBlue: Color,
+    val downloadBadgeBg: Color,
+    val uploadGreen: Color,
+    val uploadBadgeBg: Color,
+    val wavePrimary: Color,
+    val waveSecondary: Color,
+    val chipSurface: Color,
+    val disconnectedButton: Color,
+    val connectingButton: Color,
+    val disconnectingButton: Color,
+    val onNeutralButton: Color,
+    val accentChipBg: Color,
+    val accentChipFg: Color,
+    val errorRed: Color,
+    val connectingAmber: Color,
+    val connectedGreen: Color,
+)
 
-    val Background = Color(0xFFF3F5FC)
-    val Card = Color(0xFFFFFFFF)
-    val CardTranslucent = Color(0xF5FFFFFF)
-    val CardBorder = Color(0xFFE6EAF4)
-    val NavyText = Color(0xFF17213B)
-    val MutedText = Color(0xFF697386)
+private val NovaLightPalette = NovaColorPalette(
+    isDark = false,
+    background = Color(0xFFF4F7FF),
+    card = Color(0xFFFFFFFF),
+    cardTranslucent = Color(0xF5FFFFFF),
+    cardElevated = Color(0xFFFFFFFF),
+    cardBorder = Color(0xFFE2E8F0),
+    cardShadow = Color(0xFF64748B),
+    textPrimary = Color(0xFF0F172A),
+    textSecondary = Color(0xFF64748B),
+    lime = Color(0xFFC8F73C),
+    limePressed = Color(0xFFB5E628),
+    onLime = Color(0xFF0F172A),
+    navActivePill = Color(0xFFE7FBAD),
+    navActiveContent = Color(0xFF0F172A),
+    selectedCardSurface = Color(0xFFF6FDE5),
+    selectedCardBorder = Color(0xFF9EDB14),
+    downloadBlue = Color(0xFF3B82F6),
+    downloadBadgeBg = Color(0xFFEBF3FF),
+    uploadGreen = Color(0xFF22C55E),
+    uploadBadgeBg = Color(0xFFEAFBF0),
+    wavePrimary = Color(0xFFC8F73C).copy(alpha = 0.28f),
+    waveSecondary = Color(0xFF22C55E).copy(alpha = 0.14f),
+    chipSurface = Color(0xFFF1F5F9),
+    disconnectedButton = Color(0xFFE6E3DD),
+    connectingButton = Color(0xFFFEF08A),
+    disconnectingButton = Color(0xFFE2E8F0),
+    onNeutralButton = Color(0xFF0F172A),
+    accentChipBg = Color(0xFFEEF2FF),
+    accentChipFg = Color(0xFF1E293B),
+    errorRed = Color(0xFFDC2626),
+    connectingAmber = Color(0xFFD97706),
+    connectedGreen = Color(0xFF16A34A),
+)
 
-    val PeachSurface = Color(0xFFFFEFE3)
-    val PeachChip = Color(0xFFFFE5D0)
-    val BlueSurface = Color(0xFFE8F4FD)
-    val GreenSurface = Color(0xFFE7F7F0)
-    val AmberSurface = Color(0xFFFCF3E1)
-    val RedSurface = Color(0xFFFDECEC)
-    val GraySurface = Color(0xFFEEF1F7)
+private val NovaDarkPalette = NovaColorPalette(
+    isDark = true,
+    background = Color(0xFF0F172A),
+    card = Color(0xFF162033),
+    cardTranslucent = Color(0xEB162033),
+    cardElevated = Color(0xFF1A263D),
+    cardBorder = Color(0xFF28354D),
+    cardShadow = Color(0xFF020617),
+    textPrimary = Color(0xFFF1F5F9),
+    textSecondary = Color(0xFF94A3B8),
+    lime = Color(0xFFC8F73C),
+    limePressed = Color(0xFFB5E628),
+    onLime = Color(0xFF0F172A),
+    navActivePill = Color(0xFF273920),
+    navActiveContent = Color(0xFFC8F73C),
+    selectedCardSurface = Color(0xFF1B2B22),
+    selectedCardBorder = Color(0xFFC8F73C),
+    downloadBlue = Color(0xFF3B82F6),
+    downloadBadgeBg = Color(0xFF1B3256),
+    uploadGreen = Color(0xFF22C55E),
+    uploadBadgeBg = Color(0xFF15382B),
+    wavePrimary = Color(0xFFC8F73C).copy(alpha = 0.18f),
+    waveSecondary = Color(0xFF22C55E).copy(alpha = 0.16f),
+    chipSurface = Color(0xFF1E293B),
+    disconnectedButton = Color(0xFFD6D3CE),
+    connectingButton = Color(0xFFFDE047),
+    disconnectingButton = Color(0xFFCBD5E1),
+    onNeutralButton = Color(0xFF0F172A),
+    accentChipBg = Color(0xFF23304A),
+    accentChipFg = Color(0xFFE2E8F0),
+    errorRed = Color(0xFFF87171),
+    connectingAmber = Color(0xFFFBBF24),
+    connectedGreen = Color(0xFF4ADE80),
+)
+
+val LocalNovaColors = staticCompositionLocalOf { NovaLightPalette }
+
+object NovaTheme {
+    val colors: NovaColorPalette
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalNovaColors.current
 }
 
 private val LightColor = lightColorScheme(
-    primary = NovaColors.BrandOrange,
+    primary = Color(0xFF1E293B),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = NovaColors.PeachSurface,
-    onPrimaryContainer = Color(0xFF3E1800),
-    secondary = NovaColors.SecondaryOrange,
+    primaryContainer = Color(0xFFE7FBAD),
+    onPrimaryContainer = Color(0xFF0F172A),
+    secondary = Color(0xFF3B82F6),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = NovaColors.PeachChip,
-    onSecondaryContainer = Color(0xFF3E1800),
-    tertiary = NovaColors.ConnectedGreen,
+    secondaryContainer = Color(0xFFEBF3FF),
+    onSecondaryContainer = Color(0xFF0F172A),
+    tertiary = Color(0xFF22C55E),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = NovaColors.GreenSurface,
-    onTertiaryContainer = Color(0xFF002114),
-    error = NovaColors.ErrorRed,
-    errorContainer = NovaColors.RedSurface,
+    tertiaryContainer = Color(0xFFEAFBF0),
+    onTertiaryContainer = Color(0xFF052E16),
+    error = Color(0xFFDC2626),
+    errorContainer = Color(0xFFFEE2E2),
     onError = Color(0xFFFFFFFF),
-    onErrorContainer = Color(0xFF410002),
-    background = NovaColors.Background,
-    onBackground = NovaColors.NavyText,
-    surface = NovaColors.Card,
-    onSurface = NovaColors.NavyText,
-    surfaceVariant = Color(0xFFEAEEF8),
-    onSurfaceVariant = NovaColors.MutedText,
-    outline = Color(0xFF9AA3B5),
-    outlineVariant = NovaColors.CardBorder,
-    inverseSurface = Color(0xFF1E263D),
-    inverseOnSurface = Color(0xFFF4F6FB),
-    inversePrimary = NovaColors.SecondaryOrange,
+    onErrorContainer = Color(0xFF450A0A),
+    background = NovaLightPalette.background,
+    onBackground = NovaLightPalette.textPrimary,
+    surface = NovaLightPalette.card,
+    onSurface = NovaLightPalette.textPrimary,
+    surfaceVariant = Color(0xFFEAF0FA),
+    onSurfaceVariant = NovaLightPalette.textSecondary,
+    outline = Color(0xFF94A3B8),
+    outlineVariant = NovaLightPalette.cardBorder,
+    inverseSurface = Color(0xFF1E293B),
+    inverseOnSurface = Color(0xFFF8FAFC),
+    inversePrimary = Color(0xFFC8F73C),
     scrim = Color(0xFF000000),
-    surfaceTint = NovaColors.BrandOrange,
+    surfaceTint = Color(0xFF1E293B),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF9FAFE),
-    surfaceContainer = Color(0xFFF3F5FC),
-    surfaceContainerHigh = Color(0xFFEDF0F9),
-    surfaceContainerHighest = Color(0xFFE4E8F4),
+    surfaceContainerLow = Color(0xFFF8FAFF),
+    surfaceContainer = Color(0xFFF4F7FF),
+    surfaceContainerHigh = Color(0xFFEDF2FC),
+    surfaceContainerHighest = Color(0xFFE2E8F0),
 )
 
 private val DarkColor = darkColorScheme(
-    primary = Color(0xFFC0C0C0), // Silver Gray
-    onPrimary = Color(0xFF303030), // Dark Gray
-    primaryContainer = Color(0xFF474747), // Gray
-    onPrimaryContainer = Color(0xFFE0E0E0), // Light Gray
-    secondary = Color(0xFFf97910), // Orange
-    onSecondary = Color(0xFF4E2600), // Dark Brown
-    secondaryContainer = Color(0xFF6F3800), // Brown
-    onSecondaryContainer = Color(0xFFFFE8D6), // Pale Orange
-    tertiary = Color(0xFF83D6B5), // Mint Green
-    onTertiary = Color(0xFF00382E), // Dark Teal
-    tertiaryContainer = Color(0xFF005143), // Teal
-    onTertiaryContainer = Color(0xFFA0F2D0), // Light Green
-    error = Color(0xFFFFB4AB), // Light Red
-    errorContainer = Color(0xFF93000A), // Dark Red
-    onError = Color(0xFF690005), // Deep Red
-    onErrorContainer = Color(0xFFFFDAD6), // Light Red
-    background = Color(0xFF1C1B1F), // Near Black
-    onBackground = Color(0xFFE6E1E5), // Light Gray
-    surface = Color(0xFF1C1B1F), // Near Black
-    onSurface = Color(0xFFE6E1E5), // Light Gray
-    surfaceVariant = Color(0xFF49454F), // Dark Gray
-    onSurfaceVariant = Color(0xFFCAC4D0), // Light Gray
-    outline = Color(0xFF938F99), // Grayish Purple
-    outlineVariant = Color(0xFF49454F), // Dark Gray
-    inverseSurface = Color(0xFFE6E1E5), // Light Gray
-    inverseOnSurface = Color(0xFF1C1B1F), // Near Black
-    inversePrimary = Color(0xFF000000), // Black
-    scrim = Color(0xFF000000), // Black
-    surfaceTint = Color(0xFFC0C0C0), // Silver Gray
-    surfaceContainerLowest = Color(0xFF0F0F12), // Near Black
-    surfaceContainerLow = Color(0xFF1A191D), // Dark Gray
-    surfaceContainer = Color(0xFF1E1D21), // Dark Gray
-    surfaceContainerHigh = Color(0xFF282729), // Dark Gray
-    surfaceContainerHighest = Color(0xFF333234), // Dark Gray
+    primary = Color(0xFFC8F73C),
+    onPrimary = Color(0xFF0F172A),
+    primaryContainer = Color(0xFF273920),
+    onPrimaryContainer = Color(0xFFC8F73C),
+    secondary = Color(0xFFA3E635),
+    onSecondary = Color(0xFF0F172A),
+    secondaryContainer = Color(0xFF1E293B),
+    onSecondaryContainer = Color(0xFFF1F5F9),
+    tertiary = Color(0xFF22C55E),
+    onTertiary = Color(0xFF052E16),
+    tertiaryContainer = Color(0xFF15382B),
+    onTertiaryContainer = Color(0xFFBBF7D0),
+    error = Color(0xFFF87171),
+    errorContainer = Color(0xFF7F1D1D),
+    onError = Color(0xFF450A0A),
+    onErrorContainer = Color(0xFFFEE2E2),
+    background = NovaDarkPalette.background,
+    onBackground = NovaDarkPalette.textPrimary,
+    surface = NovaDarkPalette.card,
+    onSurface = NovaDarkPalette.textPrimary,
+    surfaceVariant = Color(0xFF1E293B),
+    onSurfaceVariant = NovaDarkPalette.textSecondary,
+    outline = Color(0xFF475569),
+    outlineVariant = NovaDarkPalette.cardBorder,
+    inverseSurface = Color(0xFFF1F5F9),
+    inverseOnSurface = Color(0xFF0F172A),
+    inversePrimary = Color(0xFF1E293B),
+    scrim = Color(0xFF000000),
+    surfaceTint = Color(0xFFC8F73C),
+    surfaceContainerLowest = Color(0xFF0B1120),
+    surfaceContainerLow = Color(0xFF131C2E),
+    surfaceContainer = Color(0xFF162033),
+    surfaceContainerHigh = Color(0xFF1E293B),
+    surfaceContainerHighest = Color(0xFF28354D),
 )
 
 // Semantic Colors
-val colorPing = NovaColors.ConnectedGreen
-val colorPingRed = NovaColors.ErrorRed
-val colorConfigType = NovaColors.BrandOrange
-val colorFabActive = NovaColors.BrandOrange
-val colorFabInactiveLight = NovaColors.DisconnectingGray
-val colorFabInactiveDark = Color(0xFF646464)
-val dividerColorLight = NovaColors.CardBorder
-val dividerColorDark = Color(0xFF424242)
+val colorPing = Color(0xFF22C55E)
+val colorPingRed = Color(0xFFEF4444)
+val colorConfigType = Color(0xFF3B82F6)
+val colorFabActive = Color(0xFFC8F73C)
+val colorFabInactiveLight = Color(0xFF64748B)
+val colorFabInactiveDark = Color(0xFF94A3B8)
+val dividerColorLight = NovaLightPalette.cardBorder
+val dividerColorDark = NovaDarkPalette.cardBorder
 
 object ThemeManager {
     private val _themeMode = MutableStateFlow(
@@ -178,11 +269,12 @@ val LocalDarkTheme = compositionLocalOf { false }
 
 @Composable
 fun AppTheme(
-    darkTheme: Boolean = false,
+    darkTheme: Boolean = resolveDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    // Phase 1 uses the Soft Orange light theme exclusively; dark & system modes arrive in Phase 4.
-    val colorScheme = LightColor
+    // Nova Client always uses the fixed Nova palette; dynamic-color setting never recolors the app.
+    val colorScheme = if (darkTheme) DarkColor else LightColor
+    val novaPalette = if (darkTheme) NovaDarkPalette else NovaLightPalette
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -197,6 +289,7 @@ fun AppTheme(
 
     CompositionLocalProvider(
         LocalDarkTheme provides darkTheme,
+        LocalNovaColors provides novaPalette,
         LocalAppNotification provides AppNotificationManager
     ) {
         MaterialTheme(

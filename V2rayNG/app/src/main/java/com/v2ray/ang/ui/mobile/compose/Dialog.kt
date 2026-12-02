@@ -103,16 +103,17 @@ fun DeleteConfirmDialog(
     onDismiss: () -> Unit,
     itemName: String? = null,
 ) {
+    val errorColor = NovaTheme.colors.errorRed
     ConfirmDialog(
         message = if (itemName.isNullOrBlank()) message else "$message\n\n$itemName",
         messageTextAlign = TextAlign.Center,
         confirmText = stringResource(R.string.action_delete),
-        confirmColor = NovaColors.ErrorRed,
+        confirmColor = errorColor,
         confirmIcon = {
             Icon(
                 painter = painterResource(R.drawable.ic_delete_24dp),
                 contentDescription = null,
-                tint = NovaColors.ErrorRed,
+                tint = errorColor,
                 modifier = Modifier.size(18.dp)
             )
         },

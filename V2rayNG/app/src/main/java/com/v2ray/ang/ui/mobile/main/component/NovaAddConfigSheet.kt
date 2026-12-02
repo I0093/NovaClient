@@ -42,7 +42,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.v2ray.ang.R
-import com.v2ray.ang.ui.mobile.compose.NovaColors
+import com.v2ray.ang.ui.mobile.compose.NovaColorPalette
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import com.v2ray.ang.ui.mobile.main.MainAction
 
@@ -53,21 +54,21 @@ private data class AddChipSpec(
     val chipForeground: Color,
 )
 
-private fun ImportMenuAction.chipSpec(): AddChipSpec = when (this) {
+private fun ImportMenuAction.chipSpec(colors: NovaColorPalette): AddChipSpec = when (this) {
     ImportMenuAction.QRCode -> AddChipSpec(
         iconRes = R.drawable.ic_qu_scan_24dp,
-        chipBackground = NovaColors.PeachSurface,
-        chipForeground = NovaColors.BrandOrange,
+        chipBackground = colors.navActivePill,
+        chipForeground = colors.navActiveContent,
     )
     ImportMenuAction.Clipboard -> AddChipSpec(
         iconRes = R.drawable.ic_copy,
-        chipBackground = NovaColors.PeachSurface,
-        chipForeground = NovaColors.BrandOrange,
+        chipBackground = colors.downloadBadgeBg,
+        chipForeground = colors.downloadBlue,
     )
     ImportMenuAction.LocalFile -> AddChipSpec(
         iconRes = R.drawable.ic_file_24dp,
-        chipBackground = NovaColors.PeachSurface,
-        chipForeground = NovaColors.BrandOrange,
+        chipBackground = colors.uploadBadgeBg,
+        chipForeground = colors.uploadGreen,
     )
     ImportMenuAction.PolicyGroup -> AddChipSpec(
         iconRes = R.drawable.ic_layers_24dp,
@@ -86,7 +87,7 @@ private fun ImportMenuAction.chipSpec(): AddChipSpec = when (this) {
     )
     ImportMenuAction.Vless -> AddChipSpec(
         badgeText = "VL",
-        chipBackground = NovaColors.DownloadBlue,
+        chipBackground = colors.downloadBlue,
         chipForeground = Color.White,
     )
     ImportMenuAction.Shadowsocks -> AddChipSpec(
@@ -101,12 +102,12 @@ private fun ImportMenuAction.chipSpec(): AddChipSpec = when (this) {
     )
     ImportMenuAction.Http -> AddChipSpec(
         badgeText = "H",
-        chipBackground = NovaColors.SecondaryOrange,
+        chipBackground = Color(0xFFF59E0B),
         chipForeground = Color.White,
     )
     ImportMenuAction.Trojan -> AddChipSpec(
         badgeText = "TR",
-        chipBackground = NovaColors.ErrorRed,
+        chipBackground = colors.errorRed,
         chipForeground = Color.White,
     )
     ImportMenuAction.WireGuard -> AddChipSpec(
@@ -121,13 +122,13 @@ private fun ImportMenuAction.chipSpec(): AddChipSpec = when (this) {
     )
     ImportMenuAction.Masque -> AddChipSpec(
         badgeText = "MQ",
-        chipBackground = NovaColors.ConnectingAmber,
+        chipBackground = colors.connectingAmber,
         chipForeground = Color.White,
     )
     ImportMenuAction.Aether -> AddChipSpec(
         iconRes = R.drawable.ic_layers_24dp,
-        chipBackground = Color(0xFFE9EDF4),
-        chipForeground = NovaColors.NavyText,
+        chipBackground = colors.accentChipBg,
+        chipForeground = colors.accentChipFg,
     )
 }
 
@@ -145,7 +146,7 @@ private val compositeConfigItems = listOf(
 private val manualProtocolItems = ImportMenuAction.entries - importSourceItems.toSet() - compositeConfigItems.toSet()
 
 /**
- * Full-screen Add Config sheet matching the Soft Orange design system while preserving every
+ * Full-screen Add Config sheet matching the Nova design system while preserving every
  * existing [ImportMenuAction] flow unchanged.
  */
 @Composable
@@ -155,10 +156,11 @@ fun NovaAddConfigSheet(
 ) {
     BackHandler(onBack = onDismiss)
     val scrollState = rememberScrollState()
+    val colors = NovaTheme.colors
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = NovaColors.Background,
+        color = colors.background,
     ) {
         Column(
             modifier = Modifier
@@ -176,7 +178,7 @@ fun NovaAddConfigSheet(
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_back_24dp),
                         contentDescription = stringResource(R.string.acc_back),
-                        tint = NovaColors.NavyText,
+                        tint = colors.textPrimary,
                     )
                 }
                 Spacer(modifier = Modifier.width(4.dp))
@@ -184,7 +186,7 @@ fun NovaAddConfigSheet(
                     text = stringResource(R.string.nova_add_config_title),
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.Bold,
-                        color = NovaColors.NavyText,
+                        color = colors.textPrimary,
                     ),
                 )
             }
@@ -236,24 +238,25 @@ private fun AddConfigGroupCard(
     highlightFirstRow: Boolean,
     onSelect: (ImportMenuAction) -> Unit,
 ) {
+    val colors = NovaTheme.colors
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
-        color = NovaColors.Card,
-        border = BorderStroke(1.dp, NovaColors.CardBorder),
+        color = colors.card,
+        border = BorderStroke(1.dp, colors.cardBorder),
         shadowElevation = 2.dp,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             items.forEachIndexed { index, item ->
-                val chip = item.chipSpec()
+                val chip = item.chipSpec(colors)
                 val rowModifier = if (highlightFirstRow && index == 0) {
                     Modifier
                         .fillMaxWidth()
                         .background(
                             Brush.horizontalGradient(
                                 listOf(
-                                    NovaColors.PeachSurface.copy(alpha = 0.8f),
-                                    NovaColors.Card,
+                                    colors.navActivePill.copy(alpha = 0.55f),
+                                    colors.card,
                                 )
                             )
                         )
@@ -297,7 +300,7 @@ private fun AddConfigGroupCard(
                         style = MaterialTheme.typography.bodyLarge.copy(
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Medium,
-                            color = NovaColors.NavyText,
+                            color = colors.textPrimary,
                         ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -306,7 +309,7 @@ private fun AddConfigGroupCard(
                     Icon(
                         painter = painterResource(R.drawable.ic_chevron_end_24dp),
                         contentDescription = null,
-                        tint = NovaColors.MutedText,
+                        tint = colors.textSecondary,
                         modifier = Modifier.size(20.dp),
                     )
                 }
@@ -315,7 +318,7 @@ private fun AddConfigGroupCard(
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = 16.dp),
                         thickness = 0.8.dp,
-                        color = NovaColors.CardBorder,
+                        color = colors.cardBorder,
                     )
                 }
             }
