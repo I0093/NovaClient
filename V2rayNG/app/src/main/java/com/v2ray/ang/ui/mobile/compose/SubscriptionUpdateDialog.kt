@@ -1,6 +1,7 @@
 package com.v2ray.ang.ui.mobile.compose
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -8,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.v2ray.ang.R
@@ -86,6 +88,10 @@ fun SubscriptionUpdateDialog(
             TextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.action_cancel))
             }
-        }
+        },
+        containerColor = NovaTheme.colors.cardElevated,
+        titleContentColor = NovaTheme.colors.textPrimary,
+        textContentColor = NovaTheme.colors.textSecondary,
+        shape = RoundedCornerShape(24.dp),
     )
 }

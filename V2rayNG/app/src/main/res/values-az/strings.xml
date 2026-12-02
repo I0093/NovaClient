@@ -828,4 +828,6 @@
     <string name="action_more">Daha çox</string>
     <string name="action_clear">Təmizlə</string>
     <string name="connection_connected_tv">Qoşuldu</string>
+    <string name="nova_license_gpl3_title">GNU General Public License v3.0 (GPL-3.0)</string>
+    <string name="nova_license_gpl3_summary">Nova Client / v2rayNG tətbiq kodu GNU GPLv3 lisenziyası altındadır.</string>
 </resources>

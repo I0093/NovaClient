@@ -13,15 +13,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -61,6 +64,7 @@ fun ConfirmDialog(
         else confirmFocusRequester.requestFocus()
     }
 
+    val colors = NovaTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
         title = title?.let { { Text(it) } },
@@ -92,7 +96,10 @@ fun ConfirmDialog(
                 }
             }
         },
-        containerColor = MaterialTheme.colorScheme.surface
+        containerColor = colors.cardElevated,
+        titleContentColor = colors.textPrimary,
+        textContentColor = colors.textSecondary,
+        shape = RoundedCornerShape(24.dp),
     )
 }
 
@@ -139,6 +146,7 @@ fun InputDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val colors = NovaTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
@@ -175,7 +183,10 @@ fun InputDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(dismissText) }
         },
-        containerColor = MaterialTheme.colorScheme.surface
+        containerColor = colors.cardElevated,
+        titleContentColor = colors.textPrimary,
+        textContentColor = colors.textSecondary,
+        shape = RoundedCornerShape(24.dp),
     )
 }
 
@@ -185,6 +196,7 @@ fun QRCodeDialog(
     onDismiss: () -> Unit
 ) {
     if (bitmap == null) return
+    val colors = NovaTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
         text = {
@@ -199,7 +211,8 @@ fun QRCodeDialog(
         confirmButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
         },
-        containerColor = MaterialTheme.colorScheme.surface
+        containerColor = colors.cardElevated,
+        shape = RoundedCornerShape(24.dp),
     )
 }
 
@@ -218,13 +231,15 @@ fun <T> SelectListDialog(
     selectedOption: T? = null,
     showRadio: Boolean = false
 ) {
+    val colors = NovaTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
         title = title?.let { { Text(it) } },
         text = {
             LazyColumn {
-                items(options) { option ->
+                itemsIndexed(options) { index, option ->
                     val isSelected = option == selectedOption
+                    val label = optionText(option)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -241,15 +256,25 @@ fun <T> SelectListDialog(
                         if (showRadio) {
                             RadioButton(
                                 selected = isSelected,
-                                onClick = null
+                                onClick = null,
+                                colors = RadioButtonDefaults.colors(
+                                    selectedColor = colors.selectedCardBorder,
+                                    unselectedColor = colors.textSecondary,
+                                ),
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                         }
                         Text(
-                            text = optionText(option),
-                            style = MaterialTheme.typography.bodyMedium,
+                            text = label,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontFamily = NovaTheme.fontFamilyFor(label),
+                                color = colors.textPrimary,
+                            ),
                             modifier = Modifier.weight(1f)
                         )
+                    }
+                    if (index < options.lastIndex) {
+                        HorizontalDivider(thickness = 0.75.dp, color = colors.hairline)
                     }
                 }
             }
@@ -260,6 +285,9 @@ fun <T> SelectListDialog(
                 Text(stringResource(R.string.action_cancel))
             }
         },
-        containerColor = MaterialTheme.colorScheme.surface
+        containerColor = colors.cardElevated,
+        titleContentColor = colors.textPrimary,
+        textContentColor = colors.textSecondary,
+        shape = RoundedCornerShape(24.dp),
     )
 }

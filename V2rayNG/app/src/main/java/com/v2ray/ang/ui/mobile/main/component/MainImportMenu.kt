@@ -1,14 +1,42 @@
 package com.v2ray.ang.ui.mobile.main.component
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import com.v2ray.ang.R
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.extension.isComplexType
 import com.v2ray.ang.ui.mobile.compose.AppDropdownMenuItems
-import com.v2ray.ang.ui.mobile.compose.SelectListDialog
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.main.MainAction
 
 internal enum class ImportMenuAction(@StringRes val labelRes: Int, val action: MainAction) {
@@ -75,6 +103,15 @@ fun MoreMenuContent(onSelected: (MainMoreMenuAction) -> Unit) = AppDropdownMenuI
     onSelected = onSelected
 )
 
+@DrawableRes
+private fun ServerMenuAction.iconRes(): Int = when (this) {
+    ServerMenuAction.ShareQRCode -> R.drawable.ic_scan_24dp
+    ServerMenuAction.ShareClipboard -> R.drawable.ic_copy
+    ServerMenuAction.ShareFullContent -> R.drawable.ic_description_24dp
+    ServerMenuAction.Edit -> R.drawable.ic_edit_24dp
+    ServerMenuAction.Delete -> R.drawable.ic_delete_24dp
+}
+
 @Composable
 fun ShareMethodDialog(
     guid: String,
@@ -88,15 +125,109 @@ fun ShareMethodDialog(
         isComplexProfile = profile.configType.isComplexType(),
         includeManagementActions = more,
     )
-    SelectListDialog(
-        options = menuActions,
-        optionText = { stringResource(it.labelRes) },
-        onSelected = { action ->
-            onDismiss()
-            action.dispatch(guid, profile, onAction, onRemove)
-        },
-        onDismiss = onDismiss
-    )
+    val colors = NovaTheme.colors
+    val panelShape = RoundedCornerShape(24.dp)
+
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = 16.dp,
+                    shape = panelShape,
+                    ambientColor = colors.cardShadow,
+                    spotColor = colors.cardShadow,
+                ),
+            shape = panelShape,
+            color = colors.cardElevated,
+            border = BorderStroke(1.dp, colors.cardBorder),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp),
+            ) {
+                if (profile.remarks.isNotBlank()) {
+                    Text(
+                        text = profile.remarks,
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontFamily = NovaTheme.fontFamilyFor(profile.remarks),
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.textPrimary,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp),
+                    )
+                    HorizontalDivider(
+                        thickness = 0.75.dp,
+                        color = colors.hairline,
+                    )
+                }
+
+                menuActions.forEachIndexed { index, action ->
+                    val prev = menuActions.getOrNull(index - 1)
+                    if (prev != null && prev.isShareAction != action.isShareAction) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                            thickness = 0.75.dp,
+                            color = colors.hairline,
+                        )
+                    } else if (action == ServerMenuAction.Delete && index > 0) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                            thickness = 0.75.dp,
+                            color = colors.hairline,
+                        )
+                    }
+                    val isDelete = action == ServerMenuAction.Delete
+                    val label = stringResource(action.labelRes)
+                    val tint = if (isDelete) colors.errorRed else colors.textPrimary
+                    val chipBg = if (isDelete) colors.errorRed.copy(alpha = 0.12f) else colors.accentChipBg
+                    val chipFg = if (isDelete) colors.errorRed else colors.accentChipFg
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                onDismiss()
+                                action.dispatch(guid, profile, onAction, onRemove)
+                            }
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(chipBg),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                painter = painterResource(action.iconRes()),
+                                contentDescription = null,
+                                tint = chipFg,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontFamily = NovaTheme.fontFamilyFor(label),
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = tint,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
 
 internal fun ServerMenuAction.dispatch(guid: String, profile: ProfileItem, onAction: (MainAction) -> Unit, onRemove: (String, String) -> Unit) {

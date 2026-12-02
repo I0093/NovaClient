@@ -23,11 +23,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -55,19 +57,28 @@ fun NovaBottomBar(
     modifier: Modifier = Modifier,
 ) {
     val colors = NovaTheme.colors
+    val containerShape = RoundedCornerShape(30.dp)
+    val shadowColor = colors.cardShadow.copy(alpha = if (colors.isDark) 0.55f else 0.22f)
+
     Box(
         modifier = modifier
             .fillMaxWidth()
             .background(colors.background)
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(horizontal = 14.dp, vertical = 6.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
         Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = 14.dp,
+                    shape = containerShape,
+                    ambientColor = shadowColor,
+                    spotColor = shadowColor,
+                ),
+            shape = containerShape,
             color = colors.cardElevated,
             border = BorderStroke(1.dp, colors.cardBorder),
-            shadowElevation = if (colors.isDark) 4.dp else 6.dp,
         ) {
             Row(
                 modifier = Modifier
@@ -80,18 +91,19 @@ fun NovaBottomBar(
                     val selected = tab == selectedTab
                     val tint = if (selected) colors.navActiveContent else colors.textSecondary
                     val pillColor = if (selected) colors.navActivePill else Color.Transparent
+                    val itemShape = RoundedCornerShape(22.dp)
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(18.dp))
+                            .clip(itemShape)
                             .background(pillColor)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
-                                indication = null,
+                                indication = ripple(bounded = true),
                                 role = Role.Tab,
                                 onClick = { onSelectTab(tab) },
                             )
-                            .padding(vertical = 7.dp),
+                            .padding(vertical = 8.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Column(
@@ -104,12 +116,14 @@ fun NovaBottomBar(
                                 tint = tint,
                                 modifier = Modifier.size(21.dp),
                             )
-                            Spacer(modifier = Modifier.height(2.dp))
+                            Spacer(modifier = Modifier.height(3.dp))
                             Text(
                                 text = stringResource(tab.labelRes),
                                 color = tint,
                                 style = MaterialTheme.typography.labelSmall.copy(
+                                    fontFamily = NovaTheme.uiFontFamily,
                                     fontSize = 11.sp,
+                                    lineHeight = 14.sp,
                                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                                 ),
                                 maxLines = 1,

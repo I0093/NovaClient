@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -56,7 +57,7 @@ private data class AddChipSpec(
 
 private fun ImportMenuAction.chipSpec(colors: NovaColorPalette): AddChipSpec = when (this) {
     ImportMenuAction.QRCode -> AddChipSpec(
-        iconRes = R.drawable.ic_qu_scan_24dp,
+        iconRes = R.drawable.ic_scan_24dp,
         chipBackground = colors.navActivePill,
         chipForeground = colors.navActiveContent,
     )
@@ -239,12 +240,19 @@ private fun AddConfigGroupCard(
     onSelect: (ImportMenuAction) -> Unit,
 ) {
     val colors = NovaTheme.colors
+    val cardShape = RoundedCornerShape(26.dp)
     Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        color = colors.card,
+        modifier = Modifier
+            .fillMaxWidth()
+            .shadow(
+                elevation = if (colors.isDark) 10.dp else 12.dp,
+                shape = cardShape,
+                ambientColor = colors.cardShadow,
+                spotColor = colors.cardShadow,
+            ),
+        shape = cardShape,
+        color = colors.cardTranslucent,
         border = BorderStroke(1.dp, colors.cardBorder),
-        shadowElevation = 2.dp,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             items.forEachIndexed { index, item ->
@@ -255,25 +263,26 @@ private fun AddConfigGroupCard(
                         .background(
                             Brush.horizontalGradient(
                                 listOf(
-                                    colors.navActivePill.copy(alpha = 0.55f),
-                                    colors.card,
+                                    colors.navActivePill.copy(alpha = 0.42f),
+                                    Color.Transparent,
                                 )
                             )
                         )
                 } else {
                     Modifier.fillMaxWidth()
                 }
+                val label = stringResource(item.labelRes)
 
                 Row(
                     modifier = rowModifier
                         .clickable { onSelect(item) }
-                        .padding(horizontal = 16.dp, vertical = 13.dp),
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(36.dp)
-                            .clip(RoundedCornerShape(11.dp))
+                            .size(38.dp)
+                            .clip(RoundedCornerShape(12.dp))
                             .background(chip.chipBackground),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -288,6 +297,7 @@ private fun AddConfigGroupCard(
                             Text(
                                 text = chip.badgeText,
                                 color = chip.chipForeground,
+                                fontFamily = NovaTheme.numericFontFamily,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -295,11 +305,12 @@ private fun AddConfigGroupCard(
                     }
                     Spacer(modifier = Modifier.width(14.dp))
                     Text(
-                        text = stringResource(item.labelRes),
+                        text = label,
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.bodyLarge.copy(
+                            fontFamily = NovaTheme.fontFamilyFor(label),
                             fontSize = 15.sp,
-                            fontWeight = FontWeight.Medium,
+                            fontWeight = FontWeight.SemiBold,
                             color = colors.textPrimary,
                         ),
                         maxLines = 1,
@@ -317,8 +328,8 @@ private fun AddConfigGroupCard(
                 if (index < items.lastIndex) {
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = 16.dp),
-                        thickness = 0.8.dp,
-                        color = colors.cardBorder,
+                        thickness = 0.75.dp,
+                        color = colors.hairline,
                     )
                 }
             }

@@ -97,6 +97,9 @@ object CoreServiceManager {
     private var sessionUploadBytes = 0L
     private var lastUiStatsSampleMs = 0L
 
+    @Volatile
+    private var sessionConnectedAtMs = 0L
+
     /** Tun descriptor the core was started with, null in the proxy only and root run modes. */
     private var currentVpnInterface: ParcelFileDescriptor? = null
 
@@ -380,8 +383,16 @@ object CoreServiceManager {
 
         if (aether != null) {
             announceAetherWarmUp(service, guid, isReload)
-        } else if (!isReload) {
-            MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_SUCCESS, "")
+        } else {
+            if (!isReload || sessionConnectedAtMs == 0L) {
+                sessionConnectedAtMs = System.currentTimeMillis()
+            }
+            if (!isReload) {
+                MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_SUCCESS, "")
+            }
+            if (uiClientRegistered) {
+                emitCurrentStatsSnapshot(service)
+            }
         }
         NotificationManager.startSpeedNotification()
         if (uiClientRegistered) {
@@ -412,8 +423,14 @@ object CoreServiceManager {
                 AetherCoreManager.WarmUpOutcome.CORE_EXITED -> onAetherExit(guid)
                 AetherCoreManager.WarmUpOutcome.LISTENING -> {
                     NotificationManager.setStatusLine(null)
+                    if (!isReload || sessionConnectedAtMs == 0L) {
+                        sessionConnectedAtMs = System.currentTimeMillis()
+                    }
                     val ready = if (isReload) AppConfig.MSG_STATE_RUNNING else AppConfig.MSG_STATE_START_SUCCESS
                     MessageHelper.sendMsg2UI(service, ready, "")
+                    if (uiClientRegistered) {
+                        emitCurrentStatsSnapshot(service)
+                    }
                 }
             }
         }
@@ -636,6 +653,7 @@ object CoreServiceManager {
             CoreNativeManager.reconcileBrowserDialer("")
             browserDialer?.stop()
             browserDialer = null
+            resetUiTrafficStats()
             // The reload may have announced a running or connecting service after the stop was reported.
             MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_STOP_SUCCESS, "")
         }
@@ -697,6 +715,20 @@ object CoreServiceManager {
             sessionUploadBytes = 0L
             lastUiStatsSampleMs = System.currentTimeMillis()
         }
+        sessionConnectedAtMs = 0L
+    }
+
+    private fun emitCurrentStatsSnapshot(service: Service) {
+        val snapshot = synchronized(statsLock) {
+            TrafficStatsSnapshot(
+                downloadSpeedBytesPerSec = 0L,
+                uploadSpeedBytesPerSec = 0L,
+                totalDownloadBytes = sessionDownloadBytes,
+                totalUploadBytes = sessionUploadBytes,
+                connectedAtMillis = sessionConnectedAtMs,
+            )
+        }
+        MessageHelper.sendMsg2UI(service, AppConfig.MSG_TRAFFIC_STATS, snapshot)
     }
 
     private fun startUiTrafficStatsLoop(service: Service) {
@@ -726,6 +758,7 @@ object CoreServiceManager {
                         uploadSpeedBytesPerSec = upBps,
                         totalDownloadBytes = sessionDownloadBytes,
                         totalUploadBytes = sessionUploadBytes,
+                        connectedAtMillis = sessionConnectedAtMs,
                     )
                 }
                 MessageHelper.sendMsg2UI(service, AppConfig.MSG_TRAFFIC_STATS, snapshot)
@@ -939,6 +972,8 @@ object CoreServiceManager {
                                     AppConfig.MSG_STATE_CONNECTING,
                                     service.getString(R.string.aether_core_connecting)
                                 )
+                            } else {
+                                emitCurrentStatsSnapshot(service)
                             }
                             startUiTrafficStatsLoop(service)
                         }

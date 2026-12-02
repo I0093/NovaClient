@@ -10,16 +10,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -73,6 +76,7 @@ fun ServerSelectListDialog(
         }
     }
 
+    val colors = NovaTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
         title = title?.let { { Text(it) } },
@@ -135,7 +139,7 @@ fun ServerSelectListDialog(
                 )
 
                 LazyColumn {
-                    items(filteredOptions) { option ->
+                    itemsIndexed(filteredOptions) { index, option ->
                         val isSelected = option == selectedOption
                         Row(
                             modifier = Modifier
@@ -153,15 +157,25 @@ fun ServerSelectListDialog(
                             if (showRadio) {
                                 RadioButton(
                                     selected = isSelected,
-                                    onClick = null
+                                    onClick = null,
+                                    colors = RadioButtonDefaults.colors(
+                                        selectedColor = colors.selectedCardBorder,
+                                        unselectedColor = colors.textSecondary,
+                                    ),
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                             }
                             Text(
                                 text = option,
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontFamily = NovaTheme.fontFamilyFor(option),
+                                    color = colors.textPrimary,
+                                ),
                                 modifier = Modifier.weight(1f)
                             )
+                        }
+                        if (index < filteredOptions.lastIndex) {
+                            HorizontalDivider(thickness = 0.75.dp, color = colors.hairline)
                         }
                     }
                 }
@@ -173,6 +187,9 @@ fun ServerSelectListDialog(
                 Text(stringResource(R.string.action_cancel))
             }
         },
-        containerColor = MaterialTheme.colorScheme.surface
+        containerColor = colors.cardElevated,
+        titleContentColor = colors.textPrimary,
+        textContentColor = colors.textSecondary,
+        shape = RoundedCornerShape(24.dp),
     )
 }

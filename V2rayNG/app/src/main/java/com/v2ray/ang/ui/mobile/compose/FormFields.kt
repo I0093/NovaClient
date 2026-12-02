@@ -1,9 +1,11 @@
 package com.v2ray.ang.ui.mobile.compose
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.DropdownMenuItem
@@ -152,28 +154,45 @@ fun FormDropdownField(
                     }
                 }
         )
+        val colors = NovaTheme.colors
         ExposedDropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             modifier = Modifier.verticalScrollbar(menuScrollState),
             scrollState = menuScrollState,
-            containerColor = MaterialTheme.colorScheme.surface
+            shape = RoundedCornerShape(20.dp),
+            containerColor = colors.cardElevated,
+            border = BorderStroke(1.dp, colors.cardBorder),
+            tonalElevation = 0.dp,
+            shadowElevation = 10.dp,
         ) {
             // A first entry, by its name, whose pick blanks the field, as the default of a preset field does.
             defaultOption?.let { name ->
                 DropdownMenuItem(
-                    text = { Text(name) },
+                    text = {
+                        Text(
+                            text = name,
+                            fontFamily = NovaTheme.fontFamilyFor(name),
+                            color = colors.textPrimary,
+                        )
+                    },
                     onClick = {
                         onValueChange("")
                         expanded = false
                         focusManager.clearFocus()
                     }
                 )
-                HorizontalDivider()
+                HorizontalDivider(thickness = 0.75.dp, color = colors.hairline)
             }
             visibleOptions.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(option) },
+                    text = {
+                        Text(
+                            text = option,
+                            fontFamily = NovaTheme.fontFamilyFor(option),
+                            color = colors.textPrimary,
+                        )
+                    },
                     onClick = {
                         onValueChange(option)
                         expanded = false

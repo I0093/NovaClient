@@ -875,4 +875,6 @@
     <string name="nova_acc_copy_ip">Long-press to copy IP</string>
     <string name="nova_acc_test_ping">Test connection ping</string>
     <string name="nova_empty_configs">No configs yet. Tap + to add one.</string>
+    <string name="nova_license_gpl3_title">GNU General Public License v3.0 (GPL-3.0)</string>
+    <string name="nova_license_gpl3_summary">Nova Client / v2rayNG application code is licensed under GNU GPLv3.</string>
 </resources>

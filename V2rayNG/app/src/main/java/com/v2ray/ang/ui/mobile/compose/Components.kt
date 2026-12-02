@@ -102,10 +102,10 @@ fun AppTopBar(
             },
             actions = actions,
             colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surface,
-                titleContentColor = MaterialTheme.colorScheme.onSurface,
-                navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
-                actionIconContentColor = MaterialTheme.colorScheme.onSurface
+                containerColor = NovaTheme.colors.background,
+                titleContentColor = NovaTheme.colors.textPrimary,
+                navigationIconContentColor = NovaTheme.colors.textPrimary,
+                actionIconContentColor = NovaTheme.colors.textPrimary,
             )
         )
         AnimatedVisibility(

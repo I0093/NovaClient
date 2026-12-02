@@ -4,26 +4,63 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Left pillar inside 108dp adaptive safe zone -->
-    <path
-        android:pathData="M30,31.5C30,29.57 31.57,28 33.5,28H40.2C41.55,28 42.78,28.78 43.37,30L44,31.3V76.5C44,78.43 42.43,80 40.5,80H33.5C31.57,80 30,78.43 30,76.5V31.5Z"
-        android:fillColor="#F47721" />
-    <!-- Right pillar inside 108dp adaptive safe zone -->
-    <path
-        android:pathData="M64,31.5C64,29.57 65.57,28 67.5,28H74.5C76.43,28 78,29.57 78,31.5V76.5C78,78.43 76.43,80 74.5,80H67.8C66.45,80 65.22,79.22 64.63,78L64,76.7V31.5Z"
-        android:fillColor="#E55B13" />
-    <!-- Diagonal ribbon -->
-    <path
-        android:pathData="M33.5,28H41.4C42.9,28 44.27,28.84 44.95,30.18L74.5,80H66.6C65.1,80 63.73,79.16 63.05,77.82L33.5,28Z">
+    <!-- Left stem + diagonal dissolving before the three descending signal bars -->
+    <path android:pathData="M31.5,30H39.5L56.0,48.0V61.5L39.5,43.5V78H31.5V30Z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:startX="34"
-                android:startY="28"
-                android:endX="74"
-                android:endY="80"
+                android:startX="31.5"
+                android:startY="30"
+                android:endX="76.5"
+                android:endY="78"
                 android:type="linear">
-                <item android:offset="0" android:color="#FF9B36" />
-                <item android:offset="1" android:color="#F47721" />
+                <item android:offset="0" android:color="#00AE42" />
+                <item android:offset="0.5" android:color="#00C853" />
+                <item android:offset="1" android:color="#008E32" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Signal bar 1 (tallest, bottom follows diagonal slope) -->
+    <path android:pathData="M58.5,30H62.8V68.9L58.5,64.2V30Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="31.5"
+                android:startY="30"
+                android:endX="76.5"
+                android:endY="78"
+                android:type="linear">
+                <item android:offset="0" android:color="#00AE42" />
+                <item android:offset="0.5" android:color="#00C853" />
+                <item android:offset="1" android:color="#008E32" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Signal bar 2 (medium, bottom follows diagonal slope) -->
+    <path android:pathData="M65.3,43H69.6V76.3L65.3,71.7V43Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="31.5"
+                android:startY="30"
+                android:endX="76.5"
+                android:endY="78"
+                android:type="linear">
+                <item android:offset="0" android:color="#00AE42" />
+                <item android:offset="0.5" android:color="#00C853" />
+                <item android:offset="1" android:color="#008E32" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Signal bar 3 (shortest, flat baseline) -->
+    <path android:pathData="M72.1,51H76.4V78H72.1V51Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="31.5"
+                android:startY="30"
+                android:endX="76.5"
+                android:endY="78"
+                android:type="linear">
+                <item android:offset="0" android:color="#00AE42" />
+                <item android:offset="0.5" android:color="#00C853" />
+                <item android:offset="1" android:color="#008E32" />
             </gradient>
         </aapt:attr>
     </path>

@@ -48,6 +48,7 @@ data class MainUiState(
     val isRunning: Boolean = false,
     val isTesting: Boolean = false,
     val status: MainStatus = MainStatus.Disconnected,
+    val connectedAtMillis: Long = 0L,
     val endpoint: RemoteEndpointUiState = RemoteEndpointUiState(),
     val lastPingMillis: Long? = null,
     val lastPingError: String? = null,

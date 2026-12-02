@@ -51,6 +51,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -625,36 +626,41 @@ private fun NovaConfigCard(
     } else {
         toLatinDigits(stringResource(R.string.server_test_delay_value, row.testDelayMillis))
     }
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(24.dp)
     val shadowElevation by animateDpAsState(
         targetValue = when {
-            isDragging -> 6.dp
-            colors.isDark -> 0.dp
-            isSelected -> 2.dp
-            else -> 1.dp
+            isDragging -> 12.dp
+            isSelected -> 8.dp
+            colors.isDark -> 4.dp
+            else -> 5.dp
         },
         label = "ConfigCardElevation",
     )
 
-    // Single Surface owns shape, opaque background tint, single border, and click ripple:
+    // Single Surface owns shape, background tint, single border, and click ripple:
     // no wrapper Surface behind rounded corners and no double-frame artifact.
     Surface(
         onClick = onSelect,
         modifier = Modifier
             .fillMaxWidth()
             .then(dragModifier)
+            .shadow(
+                elevation = shadowElevation,
+                shape = shape,
+                ambientColor = if (isSelected) colors.selectedCardBorder else colors.cardShadow,
+                spotColor = if (isSelected) colors.selectedCardBorder else colors.cardShadow,
+            )
             .semantics {
                 if (selectedStateDescription != null) {
                     stateDescription = selectedStateDescription
                 }
             },
         shape = shape,
-        color = if (isSelected) colors.selectedCardSurface else colors.card,
+        color = if (isSelected) colors.selectedCardSurface else colors.cardTranslucent,
         border = BorderStroke(
             width = if (isSelected) 1.5.dp else 1.dp,
             color = if (isSelected) colors.selectedCardBorder else colors.cardBorder,
         ),
-        shadowElevation = shadowElevation,
     ) {
         Column(
             modifier = Modifier
@@ -677,8 +683,9 @@ private fun NovaConfigCard(
                 Text(
                     text = row.remarks,
                     modifier = Modifier.weight(1f),
+                    fontFamily = NovaTheme.fontFamilyFor(row.remarks),
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = colors.textPrimary,
                     maxLines = if (singleColumn) 1 else 2,
                     overflow = TextOverflow.Ellipsis,
@@ -725,7 +732,9 @@ private fun NovaConfigCard(
                     Text(
                         text = toLatinDigits(row.statistics),
                         modifier = Modifier.weight(1f),
+                        fontFamily = NovaTheme.numericFontFamily,
                         fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
                         color = colors.textSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -763,6 +772,7 @@ private fun NovaConfigCard(
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         Text(
                             text = testResult,
+                            fontFamily = NovaTheme.numericFontFamily,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = if (row.testDelayMillis < 0L) colors.errorRed else colors.connectedGreen,

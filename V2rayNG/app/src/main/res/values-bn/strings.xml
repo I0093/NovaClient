@@ -826,4 +826,6 @@
     <string name="action_more">আরও</string>
     <string name="action_clear">সাফ করুন</string>
     <string name="connection_connected_tv">সংযুক্ত</string>
+    <string name="nova_license_gpl3_title">GNU General Public License v3.0 (GPL-3.0)</string>
+    <string name="nova_license_gpl3_summary">Nova Client / v2rayNG অ্যাপ্লিকেশন কোড GNU GPLv3 লাইসেন্সের অধীনে।</string>
 </resources>

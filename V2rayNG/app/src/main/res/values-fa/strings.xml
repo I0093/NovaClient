@@ -859,4 +859,6 @@
     <string name="nova_acc_copy_ip">برای کپی IP نگه دارید</string>
     <string name="nova_acc_test_ping">تست پینگ اتصال</string>
     <string name="nova_empty_configs">هنوز کانفیگی نیست. برای افزودن + را بزنید.</string>
+    <string name="nova_license_gpl3_title">مجوز عمومی همگانی گنو نسخه ۳ (GPL-3.0)</string>
+    <string name="nova_license_gpl3_summary">کد برنامه Nova Client / v2rayNG تحت مجوز GNU GPLv3 منتشر شده است.</string>
 </resources>

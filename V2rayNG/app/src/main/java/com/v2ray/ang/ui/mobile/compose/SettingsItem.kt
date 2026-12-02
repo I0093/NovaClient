@@ -1,6 +1,9 @@
 package com.v2ray.ang.ui.mobile.compose
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,8 +12,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -21,24 +26,33 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.v2ray.ang.R
 
 @Composable
 fun PreferenceGroupHeader(title: String, modifier: Modifier = Modifier) {
+    val colors = NovaTheme.colors
     Text(
-        text = title,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.secondary,
+        text = title.uppercase(),
+        style = MaterialTheme.typography.labelMedium.copy(
+            fontFamily = NovaTheme.fontFamilyFor(title),
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.8.sp,
+        ),
+        color = colors.textSecondary,
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)
+            .padding(start = 22.dp, end = 22.dp, top = 16.dp, bottom = 6.dp)
     )
 }
 
@@ -49,25 +63,30 @@ fun CollapsiblePreferenceGroupHeader(
     onExpandedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val colors = NovaTheme.colors
     Row(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onExpandedChange(!expanded) }
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(start = 22.dp, end = 20.dp, top = 14.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.secondary,
+            text = title.uppercase(),
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontFamily = NovaTheme.fontFamilyFor(title),
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.8.sp,
+            ),
+            color = colors.textSecondary,
             modifier = Modifier.weight(1f)
         )
         Icon(
             painter = painterResource(R.drawable.ic_expand_more_24dp),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.secondary,
+            tint = colors.textSecondary,
             modifier = Modifier
-                .size(24.dp)
+                .size(20.dp)
                 .rotate(if (expanded) 180f else 0f)
         )
     }
@@ -83,43 +102,88 @@ private fun SettingsItemRow(
     modifier: Modifier = Modifier,
     trailing: @Composable (() -> Unit)? = null
 ) {
-    val titleColor = if (enabled) MaterialTheme.colorScheme.onSurface
-    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-    val descriptionColor = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant
-    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+    val colors = NovaTheme.colors
+    val titleColor = if (enabled) colors.textPrimary else colors.textPrimary.copy(alpha = 0.42f)
+    val descriptionColor = if (enabled) colors.textSecondary else colors.textSecondary.copy(alpha = 0.42f)
+    val iconTint = if (enabled) colors.accentChipFg else colors.accentChipFg.copy(alpha = 0.42f)
+    val cardShape = RoundedCornerShape(22.dp)
+    val resolvedIcon = icon ?: painterResource(R.drawable.ic_settings_24dp)
 
-    Row(
+    Box(
         modifier = modifier
             .fillMaxWidth()
-            .then(if (onClick != null) Modifier.clickable(enabled = enabled, onClick = onClick) else Modifier)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 16.dp, vertical = 4.dp)
     ) {
-        if (icon != null) {
-            Icon(
-                painter = icon,
-                contentDescription = null,
-                modifier = Modifier.size(24.dp),
-                tint = titleColor
-            )
-            Spacer(modifier = Modifier.width(16.dp))
-        }
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                color = titleColor
-            )
-            if (!description.isNullOrEmpty()) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = description,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = descriptionColor
-                )
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = if (colors.isDark) 4.dp else 5.dp,
+                    shape = cardShape,
+                    ambientColor = colors.cardShadow,
+                    spotColor = colors.cardShadow,
+                ),
+            shape = cardShape,
+            color = colors.cardTranslucent,
+            border = BorderStroke(1.dp, colors.cardBorder),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(
+                        if (onClick != null) {
+                            Modifier.clickable(enabled = enabled, onClick = onClick)
+                        } else {
+                            Modifier
+                        }
+                    )
+                    .padding(horizontal = 14.dp, vertical = 13.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(RoundedCornerShape(11.dp))
+                        .background(colors.accentChipBg),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        painter = resolvedIcon,
+                        contentDescription = null,
+                        modifier = Modifier.size(19.dp),
+                        tint = iconTint,
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontFamily = NovaTheme.fontFamilyFor(title),
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 15.sp,
+                        ),
+                        color = titleColor
+                    )
+                    if (!description.isNullOrEmpty()) {
+                        Spacer(modifier = Modifier.height(3.dp))
+                        Text(
+                            text = description,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = NovaTheme.fontFamilyFor(description),
+                                fontSize = 12.5.sp,
+                                lineHeight = 17.sp,
+                            ),
+                            color = descriptionColor
+                        )
+                    }
+                }
+                if (trailing != null) {
+                    Spacer(modifier = Modifier.width(10.dp))
+                    trailing()
+                }
             }
         }
-        trailing?.invoke()
     }
 }
 
@@ -253,13 +317,18 @@ fun SettingsSwitchItem(
         } else null,
         modifier = modifier.then(LocalEditorFocus.current?.target() ?: Modifier),
         trailing = {
+            val colors = NovaTheme.colors
             Switch(
                 checked = checked,
                 onCheckedChange = if (enabled) onCheckedChange else null,
-                modifier = Modifier.scale(0.8f).then(LocalEditorFocus.current?.target() ?: Modifier),
+                modifier = Modifier.scale(0.84f).then(LocalEditorFocus.current?.target() ?: Modifier),
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
-                    checkedTrackColor = MaterialTheme.colorScheme.secondary
+                    checkedThumbColor = colors.onLime,
+                    checkedTrackColor = colors.lime,
+                    checkedBorderColor = colors.selectedCardBorder,
+                    uncheckedThumbColor = colors.textSecondary,
+                    uncheckedTrackColor = colors.chipSurface,
+                    uncheckedBorderColor = colors.cardBorder,
                 ),
                 enabled = enabled
             )

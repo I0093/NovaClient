@@ -5,6 +5,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -15,17 +16,131 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.R
 import com.v2ray.ang.handler.AppNotificationManager
 import com.v2ray.ang.handler.MmkvManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+
+val ManropeFontFamily = FontFamily(
+    Font(R.font.manrope_regular, FontWeight.Normal),
+    Font(R.font.manrope_medium, FontWeight.Medium),
+    Font(R.font.manrope_semibold, FontWeight.SemiBold),
+    Font(R.font.manrope_bold, FontWeight.Bold),
+    Font(R.font.manrope_extrabold, FontWeight.ExtraBold),
+)
+
+val VazirmatnFontFamily = FontFamily(
+    Font(R.font.vazirmatn_regular, FontWeight.Normal),
+    Font(R.font.vazirmatn_medium, FontWeight.Medium),
+    Font(R.font.vazirmatn_semibold, FontWeight.SemiBold),
+    Font(R.font.vazirmatn_bold, FontWeight.Bold),
+    Font(R.font.vazirmatn_extrabold, FontWeight.ExtraBold),
+)
+
+val InterFontFamily = FontFamily(
+    Font(R.font.inter_semibold, FontWeight.SemiBold),
+    Font(R.font.inter_bold, FontWeight.Bold),
+)
+
+private fun buildNovaTypography(fontFamily: FontFamily): Typography = Typography(
+    displaySmall = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 28.sp,
+        lineHeight = 34.sp,
+    ),
+    headlineSmall = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 22.sp,
+        lineHeight = 28.sp,
+    ),
+    titleLarge = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.ExtraBold,
+        fontSize = 21.sp,
+        lineHeight = 27.sp,
+    ),
+    titleMedium = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 16.sp,
+        lineHeight = 22.sp,
+    ),
+    titleSmall = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+    ),
+    bodyLarge = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 15.sp,
+        lineHeight = 22.sp,
+    ),
+    bodyMedium = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+    ),
+    bodySmall = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+    ),
+    labelLarge = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 13.sp,
+        lineHeight = 18.sp,
+    ),
+    labelMedium = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+    ),
+    labelSmall = TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = FontWeight.Medium,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
+    ),
+)
+
+internal fun containsPersianOrArabic(text: String): Boolean {
+    for (ch in text) {
+        val code = ch.code
+        if (
+            code in 0x0600..0x06FF ||
+            code in 0x0750..0x077F ||
+            code in 0x08A0..0x08FF ||
+            code in 0xFB50..0xFDFF ||
+            code in 0xFE70..0xFEFF
+        ) {
+            return true
+        }
+    }
+    return false
+}
 
 @Immutable
 data class NovaColorPalette(
@@ -36,6 +151,7 @@ data class NovaColorPalette(
     val cardElevated: Color,
     val cardBorder: Color,
     val cardShadow: Color,
+    val hairline: Color,
     val textPrimary: Color,
     val textSecondary: Color,
     val lime: Color,
@@ -66,11 +182,12 @@ data class NovaColorPalette(
 private val NovaLightPalette = NovaColorPalette(
     isDark = false,
     background = Color(0xFFF4F7FF),
-    card = Color(0xFFFFFFFF),
-    cardTranslucent = Color(0xF5FFFFFF),
-    cardElevated = Color(0xFFFFFFFF),
-    cardBorder = Color(0xFFE2E8F0),
-    cardShadow = Color(0xFF64748B),
+    card = Color(0xF5FFFFFF),
+    cardTranslucent = Color(0xECFFFFFF),
+    cardElevated = Color(0xFCFFFFFF),
+    cardBorder = Color(0xFFDDE5F2),
+    cardShadow = Color(0xFF475569),
+    hairline = Color(0x160F172A),
     textPrimary = Color(0xFF0F172A),
     textSecondary = Color(0xFF64748B),
     lime = Color(0xFFC8F73C),
@@ -81,17 +198,17 @@ private val NovaLightPalette = NovaColorPalette(
     selectedCardSurface = Color(0xFFF6FDE5),
     selectedCardBorder = Color(0xFF9EDB14),
     downloadBlue = Color(0xFF3B82F6),
-    downloadBadgeBg = Color(0xFFEBF3FF),
+    downloadBadgeBg = Color(0xFFE8F1FF),
     uploadGreen = Color(0xFF22C55E),
-    uploadBadgeBg = Color(0xFFEAFBF0),
+    uploadBadgeBg = Color(0xFFE6FAEE),
     wavePrimary = Color(0xFFC8F73C).copy(alpha = 0.28f),
     waveSecondary = Color(0xFF22C55E).copy(alpha = 0.14f),
-    chipSurface = Color(0xFFF1F5F9),
-    disconnectedButton = Color(0xFFE6E3DD),
-    connectingButton = Color(0xFFFEF08A),
-    disconnectingButton = Color(0xFFE2E8F0),
+    chipSurface = Color(0xFFF0F4FA),
+    disconnectedButton = Color(0xFFE5E2DC),
+    connectingButton = Color(0xFFE5E2DC),
+    disconnectingButton = Color(0xFFDCD9D3),
     onNeutralButton = Color(0xFF0F172A),
-    accentChipBg = Color(0xFFEEF2FF),
+    accentChipBg = Color(0xFFEDF2FA),
     accentChipFg = Color(0xFF1E293B),
     errorRed = Color(0xFFDC2626),
     connectingAmber = Color(0xFFD97706),
@@ -101,11 +218,12 @@ private val NovaLightPalette = NovaColorPalette(
 private val NovaDarkPalette = NovaColorPalette(
     isDark = true,
     background = Color(0xFF0F172A),
-    card = Color(0xFF162033),
-    cardTranslucent = Color(0xEB162033),
-    cardElevated = Color(0xFF1A263D),
-    cardBorder = Color(0xFF28354D),
+    card = Color(0xEB162033),
+    cardTranslucent = Color(0xDE162033),
+    cardElevated = Color(0xF71A263D),
+    cardBorder = Color(0xFF2B3A54),
     cardShadow = Color(0xFF020617),
+    hairline = Color(0x1EFFFFFF),
     textPrimary = Color(0xFFF1F5F9),
     textSecondary = Color(0xFF94A3B8),
     lime = Color(0xFFC8F73C),
@@ -123,8 +241,8 @@ private val NovaDarkPalette = NovaColorPalette(
     waveSecondary = Color(0xFF22C55E).copy(alpha = 0.16f),
     chipSurface = Color(0xFF1E293B),
     disconnectedButton = Color(0xFFD6D3CE),
-    connectingButton = Color(0xFFFDE047),
-    disconnectingButton = Color(0xFFCBD5E1),
+    connectingButton = Color(0xFFD6D3CE),
+    disconnectingButton = Color(0xFFCECBC5),
     onNeutralButton = Color(0xFF0F172A),
     accentChipBg = Color(0xFF23304A),
     accentChipFg = Color(0xFFE2E8F0),
@@ -134,12 +252,30 @@ private val NovaDarkPalette = NovaColorPalette(
 )
 
 val LocalNovaColors = staticCompositionLocalOf { NovaLightPalette }
+val LocalPersianLocale = compositionLocalOf { false }
 
 object NovaTheme {
     val colors: NovaColorPalette
         @Composable
         @ReadOnlyComposable
         get() = LocalNovaColors.current
+
+    val numericFontFamily: FontFamily
+        get() = InterFontFamily
+
+    val uiFontFamily: FontFamily
+        @Composable
+        @ReadOnlyComposable
+        get() = if (LocalPersianLocale.current) VazirmatnFontFamily else ManropeFontFamily
+
+    @Composable
+    @ReadOnlyComposable
+    fun fontFamilyFor(text: String): FontFamily =
+        if (LocalPersianLocale.current || containsPersianOrArabic(text)) {
+            VazirmatnFontFamily
+        } else {
+            ManropeFontFamily
+        }
 }
 
 private val LightColor = lightColorScheme(
@@ -161,7 +297,7 @@ private val LightColor = lightColorScheme(
     onErrorContainer = Color(0xFF450A0A),
     background = NovaLightPalette.background,
     onBackground = NovaLightPalette.textPrimary,
-    surface = NovaLightPalette.card,
+    surface = Color(0xFFFFFFFF),
     onSurface = NovaLightPalette.textPrimary,
     surfaceVariant = Color(0xFFEAF0FA),
     onSurfaceVariant = NovaLightPalette.textSecondary,
@@ -198,7 +334,7 @@ private val DarkColor = darkColorScheme(
     onErrorContainer = Color(0xFFFEE2E2),
     background = NovaDarkPalette.background,
     onBackground = NovaDarkPalette.textPrimary,
-    surface = NovaDarkPalette.card,
+    surface = Color(0xFF162033),
     onSurface = NovaDarkPalette.textPrimary,
     surfaceVariant = Color(0xFF1E293B),
     onSurfaceVariant = NovaDarkPalette.textSecondary,
@@ -275,6 +411,14 @@ fun AppTheme(
     // Nova Client always uses the fixed Nova palette; dynamic-color setting never recolors the app.
     val colorScheme = if (darkTheme) DarkColor else LightColor
     val novaPalette = if (darkTheme) NovaDarkPalette else NovaLightPalette
+    val locale = LocalConfiguration.current.locales.get(0)
+    val isPersianLocale = remember(locale) {
+        val lang = locale?.language?.lowercase().orEmpty()
+        lang == "fa" || lang == "bqi"
+    }
+    val typography = remember(isPersianLocale) {
+        buildNovaTypography(if (isPersianLocale) VazirmatnFontFamily else ManropeFontFamily)
+    }
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -290,10 +434,12 @@ fun AppTheme(
     CompositionLocalProvider(
         LocalDarkTheme provides darkTheme,
         LocalNovaColors provides novaPalette,
+        LocalPersianLocale provides isPersianLocale,
         LocalAppNotification provides AppNotificationManager
     ) {
         MaterialTheme(
-            colorScheme = colorScheme
+            colorScheme = colorScheme,
+            typography = typography
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 AppNotificationBridge()

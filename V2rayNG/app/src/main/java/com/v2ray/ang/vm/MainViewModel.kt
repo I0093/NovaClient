@@ -166,6 +166,7 @@ class MainViewModel(
     private val testRequests = MainTestRequests()
     private var bulkTestJob: Job? = null
     private var remoteIpJob: Job? = null
+    private var autoPingJob: Job? = null
     private var selectedProfileJob: Job? = null
 
     private val initialPageReady = CompletableDeferred<Unit>()
@@ -202,6 +203,7 @@ class MainViewModel(
             MainServiceEvent.StateRunning -> {
                 updateRunningState(true, clearTestingText = false)
                 refreshRemoteEndpointIfConnected()
+                startAutoPingLoop(immediate = _uiState.value.lastPingMillis == null)
             }
             MainServiceEvent.StateNotRunning -> {
                 updateRunningState(false, clearTestingText = false)
@@ -209,8 +211,16 @@ class MainViewModel(
             }
             MainServiceEvent.StateStartSuccess -> {
                 toastSuccess(R.string.toast_services_success)
+                _uiState.update { current ->
+                    if (current.connectedAtMillis == 0L) {
+                        current.copy(connectedAtMillis = System.currentTimeMillis())
+                    } else {
+                        current
+                    }
+                }
                 updateRunningState(true)
-                refreshRemoteEndpointIfConnected()
+                refreshRemoteEndpointIfConnected(force = true)
+                startAutoPingLoop(immediate = true)
             }
 
             is MainServiceEvent.StateStartFailure -> {
@@ -226,10 +236,13 @@ class MainViewModel(
             }
 
             is MainServiceEvent.StateConnecting -> {
-                _uiState.update { it.copy(status = MainStatus.Connecting(event.message)) }
+                autoPingJob?.cancel()
+                remoteIpJob?.cancel()
+                _uiState.update { it.copy(status = MainStatus.Connecting(event.message), connectedAtMillis = 0L) }
             }
 
             MainServiceEvent.StateDisconnecting -> {
+                autoPingJob?.cancel()
                 remoteIpJob?.cancel()
                 _uiState.update { it.copy(status = MainStatus.Disconnecting) }
             }
@@ -245,6 +258,8 @@ class MainViewModel(
                 val snapshot = event.snapshot
                 _uiState.update { current ->
                     current.copy(
+                        connectedAtMillis = snapshot.connectedAtMillis.takeIf { it > 0L }
+                            ?: current.connectedAtMillis,
                         traffic = TrafficUiState(
                             downloadBps = snapshot.downloadSpeedBytesPerSec,
                             uploadBps = snapshot.uploadSpeedBytesPerSec,
@@ -967,6 +982,12 @@ class MainViewModel(
     fun updateSelectedGuid(guid: String) {
         setSelectServer(guid)
         val changed = _uiState.value.selectedGuid != guid
+        if (changed) {
+            autoPingJob?.cancel()
+            autoPingJob = null
+            remoteIpJob?.cancel()
+            remoteIpJob = null
+        }
         _uiState.update {
             if (changed) {
                 it.copy(
@@ -1164,10 +1185,12 @@ class MainViewModel(
         pendingTestResults.clear()
     }
 
-    fun testCurrentServerRealPing() {
+    fun testCurrentServerRealPing(showLoadingIndicator: Boolean = true) {
         if (!uiState.value.isRunning) return
         val requestId = testRequests.beginCurrent()
-        _uiState.update { it.copy(isTesting = true, status = MainStatus.Testing) }
+        if (showLoadingIndicator) {
+            _uiState.update { it.copy(isTesting = true, status = MainStatus.Testing) }
+        }
         testCurrentServerRealPingService(requestId)
     }
 
@@ -1202,22 +1225,51 @@ class MainViewModel(
         }
     }
 
-    private fun refreshRemoteEndpointIfConnected() {
+    private fun startAutoPingLoop(immediate: Boolean) {
+        if (autoPingJob?.isActive == true && !immediate) return
+        autoPingJob?.cancel()
+        autoPingJob = viewModelScope.launch {
+            if (immediate) {
+                delay(AUTO_PING_INITIAL_DELAY_MS)
+                val state = _uiState.value
+                if (state.isRunning && state.status !is MainStatus.Connecting && state.status !is MainStatus.Disconnecting) {
+                    testCurrentServerRealPing(showLoadingIndicator = state.lastPingMillis == null)
+                }
+            }
+            while (true) {
+                delay(AUTO_PING_REFRESH_INTERVAL_MS)
+                val state = _uiState.value
+                if (!state.isRunning || state.status is MainStatus.Disconnecting) break
+                if (state.status !is MainStatus.Connecting && !testRequests.isTesting) {
+                    testCurrentServerRealPing(showLoadingIndicator = state.lastPingMillis == null)
+                }
+            }
+        }
+    }
+
+    private fun refreshRemoteEndpointIfConnected(force: Boolean = false) {
         val state = _uiState.value
         if (!state.isRunning || state.status is MainStatus.Connecting || state.status is MainStatus.Disconnecting) return
-        if (state.endpoint.ipAddress != null || state.endpoint.country != null) return
+        if (!force && (state.endpoint.ipAddress != null || state.endpoint.country != null)) return
         remoteIpJob?.cancel()
         remoteIpJob = viewModelScope.launch(ioDispatcher) {
-            val info = runCatching { dataSource.fetchRemoteIpInfo() }.getOrNull() ?: return@launch
+            var info = runCatching { dataSource.fetchRemoteIpInfo() }.getOrNull()
+            if (info == null) {
+                delay(ENDPOINT_RETRY_DELAY_MS)
+                val currentState = _uiState.value
+                if (!currentState.isRunning || currentState.status is MainStatus.Disconnecting) return@launch
+                info = runCatching { dataSource.fetchRemoteIpInfo() }.getOrNull()
+            }
+            val resolved = info ?: return@launch
             _uiState.update { current ->
                 if (!current.isRunning || current.status is MainStatus.Disconnecting) {
                     current
                 } else {
                     current.copy(
                         endpoint = RemoteEndpointUiState(
-                            country = info.country,
-                            city = info.city,
-                            ipAddress = info.ipAddress,
+                            country = resolved.country,
+                            city = resolved.city,
+                            ipAddress = resolved.ipAddress,
                         )
                     )
                 }
@@ -1226,10 +1278,13 @@ class MainViewModel(
     }
 
     private fun clearLiveConnectionTelemetry() {
+        autoPingJob?.cancel()
+        autoPingJob = null
         remoteIpJob?.cancel()
         remoteIpJob = null
         _uiState.update {
             it.copy(
+                connectedAtMillis = 0L,
                 endpoint = RemoteEndpointUiState(),
                 lastPingMillis = null,
                 lastPingError = null,
@@ -1256,6 +1311,7 @@ class MainViewModel(
         selectedGroupLoadJob?.cancel()
         reloadJob?.cancel()
         filterJob?.cancel()
+        autoPingJob?.cancel()
         remoteIpJob?.cancel()
         selectedProfileJob?.cancel()
         cancelAllPing()
@@ -1391,6 +1447,9 @@ class MainViewModel(
     companion object {
         private const val SEARCH_QUERY_KEY = "main_search_query"
         private const val TEST_RESULT_FLUSH_INTERVAL_MS = 500L
+        private const val AUTO_PING_INITIAL_DELAY_MS = 300L
+        private const val AUTO_PING_REFRESH_INTERVAL_MS = 30_000L
+        private const val ENDPOINT_RETRY_DELAY_MS = 1_500L
         internal const val TRAFFIC_HISTORY_LIMIT = 30
 
         /**

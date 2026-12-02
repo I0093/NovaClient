@@ -834,4 +834,6 @@
     <string name="action_more">المزيد</string>
     <string name="action_clear">مسح</string>
     <string name="connection_connected_tv">متصل</string>
+    <string name="nova_license_gpl3_title">GNU General Public License v3.0 (GPL-3.0)</string>
+    <string name="nova_license_gpl3_summary">شيفرة تطبيق Nova Client / v2rayNG مرخصة بموجب GNU GPLv3.</string>
 </resources>

@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -41,6 +42,7 @@ import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.CollapsiblePreferenceGroupHeader
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.SettingsEditItem
 import com.v2ray.ang.ui.mobile.compose.SettingsListItem
 import com.v2ray.ang.ui.mobile.compose.SettingsMenuItem
@@ -202,6 +204,7 @@ fun SettingsScreen(
     val modeValues = stringArrayResource(R.array.mode_value).toList()
 
     Scaffold(
+        containerColor = NovaTheme.colors.background,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             if (showTopBar) {
@@ -228,18 +231,21 @@ fun SettingsScreen(
             )
             if (uiSettingsExpanded) {
                 SettingsSwitchItem(
+                    icon = painterResource(R.drawable.ic_swap_24dp),
                     title = stringResource(R.string.title_pref_speed_enabled),
                     summary = stringResource(R.string.summary_pref_speed_enabled),
                     checked = speedEnabled,
                     onCheckedChange = { speedEnabled = it }
                 )
                 SettingsSwitchItem(
+                    icon = painterResource(R.drawable.ic_delete_24dp),
                     title = stringResource(R.string.title_pref_confirm_remove),
                     summary = stringResource(R.string.summary_pref_confirm_remove),
                     checked = confirmRemove,
                     onCheckedChange = { confirmRemove = it }
                 )
                 SettingsSwitchItem(
+                    icon = painterResource(R.drawable.ic_layers_24dp),
                     title = stringResource(R.string.title_pref_double_column_display),
                     summary = stringResource(R.string.summary_pref_double_column_display),
                     checked = doubleColumnDisplay,
@@ -249,6 +255,7 @@ fun SettingsScreen(
                     }
                 )
                 SettingsSwitchItem(
+                    icon = painterResource(R.drawable.ic_select_all_24dp),
                     title = stringResource(R.string.title_pref_group_all_display),
                     summary = stringResource(R.string.summary_pref_group_all_display),
                     checked = groupAllDisplay,
@@ -258,6 +265,7 @@ fun SettingsScreen(
                     }
                 )
                 SettingsSwitchItem(
+                    icon = painterResource(R.drawable.ic_flash_on_24dp),
                     title = stringResource(R.string.title_pref_dynamic_color),
                     summary = stringResource(R.string.summary_pref_dynamic_color),
                     checked = dynamicColor,
@@ -268,6 +276,7 @@ fun SettingsScreen(
                     }
                 )
                 SettingsListItem(
+                    icon = painterResource(R.drawable.ic_globe_24dp),
                     title = stringResource(R.string.title_language),
                     entries = languageEntries,
                     values = languageValues,
@@ -278,6 +287,7 @@ fun SettingsScreen(
                     }
                 )
                 SettingsListItem(
+                    icon = painterResource(R.drawable.ic_shield_24dp),
                     title = stringResource(R.string.title_pref_ui_mode_night),
                     entries = uiModeNightEntries,
                     values = uiModeNightValues,

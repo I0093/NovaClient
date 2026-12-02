@@ -180,4 +180,61 @@ class NovaMainViewModelTelemetryTest {
             source.close()
         }
     }
+
+    @Test
+    fun sessionTimestampAndAutoPingTrackConnectionLifecycle() = runBlocking {
+        val app = mock<Application>()
+        val source = FakeDataSource().apply {
+            remoteEndpoint = SpeedtestManager.RemoteEndpointInfo(
+                country = "NL",
+                ipAddress = "45.82.100.12",
+                city = "Amsterdam",
+            )
+        }
+        val vm = MainViewModel(app, SavedStateHandle(), source)
+        try {
+            assertEquals(0L, vm.uiState.value.connectedAtMillis)
+            assertNull(vm.uiState.value.lastPingMillis)
+
+            source.events.send(MainServiceEvent.StateRunning)
+            assertTrue(vm.uiState.value.isRunning)
+
+            val serviceConnectedAt = 1_700_000_000_000L
+            source.events.send(
+                MainServiceEvent.TrafficStats(
+                    TrafficStatsSnapshot(
+                        downloadSpeedBytesPerSec = 1024L,
+                        uploadSpeedBytesPerSec = 512L,
+                        totalDownloadBytes = 4096L,
+                        totalUploadBytes = 2048L,
+                        connectedAtMillis = serviceConnectedAt,
+                    )
+                )
+            )
+            assertEquals(serviceConnectedAt, vm.uiState.value.connectedAtMillis)
+
+            source.events.send(MainServiceEvent.StateRunning)
+            assertEquals(serviceConnectedAt, vm.uiState.value.connectedAtMillis)
+
+            // Auto-ping loop starts on running state when latency is still null (300ms virtual delay).
+            testDispatcher.scheduler.advanceTimeBy(350L)
+            testDispatcher.scheduler.runCurrent()
+            val autoRequestId = requireNotNull(source.lastPingRequestId)
+
+            source.events.send(
+                MainServiceEvent.MeasureDelayResult(
+                    ConnectionTestResult(delayMillis = 72L),
+                    autoRequestId,
+                )
+            )
+            assertEquals(72L, vm.uiState.value.lastPingMillis)
+
+            source.events.send(MainServiceEvent.StateStopSuccess)
+            assertFalse(vm.uiState.value.isRunning)
+            assertEquals(0L, vm.uiState.value.connectedAtMillis)
+            assertNull(vm.uiState.value.lastPingMillis)
+        } finally {
+            source.close()
+        }
+    }
 }

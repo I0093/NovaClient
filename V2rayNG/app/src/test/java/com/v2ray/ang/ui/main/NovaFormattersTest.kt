@@ -1,8 +1,10 @@
 package com.v2ray.ang.ui.main
 
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.dto.TrafficStatsSnapshot
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
+import com.v2ray.ang.ui.mobile.compose.containsPersianOrArabic
 import com.v2ray.ang.ui.mobile.main.MainStatus
 import com.v2ray.ang.ui.mobile.main.component.ConnectVisualState
 import com.v2ray.ang.ui.mobile.main.component.CoreKind
@@ -193,5 +195,18 @@ class NovaFormattersTest {
         assertEquals(listOf(NovaMainTab.HOME, NovaMainTab.CONFIGS, NovaMainTab.SETTINGS), NovaMainTab.entries)
         assertFalse(MainDestination.entries.any { it.name.contains("Telegram", ignoreCase = true) })
         assertEquals(10, MainMoreMenuAction.entries.size)
+    }
+
+    @Test
+    fun persianGlyphDetectionAndTrafficSnapshotDefaultsHold() {
+        assertTrue(containsPersianOrArabic("تهران یک"))
+        assertTrue(containsPersianOrArabic("Nova کلاینت"))
+        assertFalse(containsPersianOrArabic("Frankfurt 01"))
+        assertFalse(containsPersianOrArabic("185.243.115.92"))
+
+        val defaultStats = TrafficStatsSnapshot()
+        assertEquals(0L, defaultStats.connectedAtMillis)
+        assertEquals(0L, defaultStats.totalDownloadBytes)
+        assertEquals(0L, defaultStats.totalUploadBytes)
     }
 }

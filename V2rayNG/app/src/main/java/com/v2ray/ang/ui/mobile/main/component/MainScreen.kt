@@ -332,19 +332,20 @@ private fun NovaSettingsToolsCard(
             .padding(horizontal = 16.dp, vertical = 4.dp),
     ) {
         Text(
-            text = stringResource(R.string.nova_tools_section),
-            style = MaterialTheme.typography.labelLarge.copy(
-                color = MaterialTheme.colorScheme.secondary,
+            text = stringResource(R.string.nova_tools_section).uppercase(),
+            style = MaterialTheme.typography.labelMedium.copy(
+                color = colors.textSecondary,
                 fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.8.sp,
             ),
-            modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
         )
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(22.dp),
-            color = colors.card,
+            shape = RoundedCornerShape(24.dp),
+            color = colors.cardTranslucent,
             border = BorderStroke(1.dp, colors.cardBorder),
-            shadowElevation = if (colors.isDark) 0.dp else 2.dp,
+            shadowElevation = if (colors.isDark) 6.dp else 4.dp,
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 destinations.forEachIndexed { index, dest ->
@@ -357,8 +358,8 @@ private fun NovaSettingsToolsCard(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(32.dp)
-                                .clip(RoundedCornerShape(10.dp))
+                                .size(36.dp)
+                                .clip(RoundedCornerShape(11.dp))
                                 .background(colors.accentChipBg),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -389,8 +390,8 @@ private fun NovaSettingsToolsCard(
                     if (index < destinations.lastIndex) {
                         HorizontalDivider(
                             modifier = Modifier.padding(horizontal = 16.dp),
-                            thickness = 0.8.dp,
-                            color = colors.cardBorder,
+                            thickness = 0.75.dp,
+                            color = colors.hairline,
                         )
                     }
                 }

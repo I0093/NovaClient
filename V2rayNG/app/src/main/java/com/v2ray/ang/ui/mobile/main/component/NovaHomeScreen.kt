@@ -1,6 +1,7 @@
 package com.v2ray.ang.ui.mobile.main.component
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -8,14 +9,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -31,15 +36,19 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -49,6 +58,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -56,10 +66,11 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,6 +84,9 @@ import com.v2ray.ang.ui.mobile.main.MainStatus
 import com.v2ray.ang.ui.mobile.main.MainUiState
 import com.v2ray.ang.util.Utils
 import com.v2ray.ang.vm.MainViewModel
+import kotlinx.coroutines.delay
+
+private val CardCornerRadius = 28.dp
 
 @Composable
 fun NovaHomeScreen(
@@ -102,6 +116,24 @@ fun NovaHomeScreen(
         resolveCountryDisplayName(activeCountryCodeOrName)
     }
 
+    var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(connectState, uiState.connectedAtMillis) {
+        if (connectState == ConnectVisualState.CONNECTED && uiState.connectedAtMillis > 0L) {
+            while (true) {
+                nowMillis = System.currentTimeMillis()
+                val remainder = ((nowMillis - uiState.connectedAtMillis).coerceAtLeast(0L)) % 1000L
+                delay((1000L - remainder).coerceIn(100L, 1000L))
+            }
+        }
+    }
+    val elapsedMillis = when {
+        connectState == ConnectVisualState.CONNECTED && uiState.connectedAtMillis > 0L ->
+            (nowMillis - uiState.connectedAtMillis).coerceAtLeast(0L)
+        connectState == ConnectVisualState.DISCONNECTING && uiState.connectedAtMillis > 0L ->
+            (nowMillis - uiState.connectedAtMillis).coerceAtLeast(0L)
+        else -> 0L
+    }
+
     val ipCopiedMsg = stringResource(R.string.nova_ip_copied)
 
     Column(
@@ -126,21 +158,22 @@ fun NovaHomeScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 2.dp),
-                shape = RoundedCornerShape(14.dp),
-                color = colors.card,
+                shape = RoundedCornerShape(18.dp),
+                color = colors.cardTranslucent,
                 border = BorderStroke(1.dp, colors.cardBorder),
             ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 4.dp),
+                        .padding(horizontal = 14.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = statusText,
                         modifier = Modifier.weight(1f),
+                        fontFamily = NovaTheme.fontFamilyFor(statusText),
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.SemiBold,
                         color = colors.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -157,83 +190,125 @@ fun NovaHomeScreen(
             }
         }
 
-        Column(
+        BoxWithConstraints(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth()
-                .verticalScrollbar(scrollState)
-                .verticalScroll(scrollState)
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .fillMaxWidth(),
         ) {
-            ProfileSpecsRowCard(specs = specs)
-
-            NovaServerCard(
-                profile = selectedProfile,
-                connectState = connectState,
-                flagEmoji = activeFlag,
-                countryName = activeCountryDisplay,
-                cityName = uiState.endpoint.city,
-                exitIp = uiState.endpoint.ipAddress,
-                pingMillis = uiState.lastPingMillis,
-                isTestingPing = uiState.isTesting && uiState.status is MainStatus.Testing,
-                onClick = onOpenConfigsTab,
-                onCopyIp = { ip ->
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    Utils.setClipboard(context, ip)
-                    context.toastSuccess(ipCopiedMsg)
-                },
-                onTestPing = { onAction(MainAction.TestCurrentServer) },
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                TrafficSpeedTile(
-                    title = stringResource(R.string.nova_label_download),
-                    speedText = formatSpeedLatin(uiState.traffic.downloadBps),
-                    history = uiState.traffic.downloadHistory,
-                    accentColor = colors.downloadBlue,
-                    badgeBackground = colors.downloadBadgeBg,
-                    iconRes = R.drawable.ic_arrow_down_24dp,
-                    modifier = Modifier.weight(1f),
-                )
-                TrafficSpeedTile(
-                    title = stringResource(R.string.nova_label_upload),
-                    speedText = formatSpeedLatin(uiState.traffic.uploadBps),
-                    history = uiState.traffic.uploadHistory,
-                    accentColor = colors.uploadGreen,
-                    badgeBackground = colors.uploadBadgeBg,
-                    iconRes = R.drawable.ic_arrow_up_24dp,
-                    modifier = Modifier.weight(1f),
-                )
+            val fitsScreen = maxHeight >= 550.dp
+            val containerModifier = if (fitsScreen) {
+                Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+            } else {
+                Modifier
+                    .fillMaxSize()
+                    .verticalScrollbar(scrollState)
+                    .verticalScroll(scrollState)
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
             }
 
-            TotalSessionUsageCard(
-                downloadedText = formatTrafficLatin(uiState.traffic.totalDownloadBytes),
-                uploadedText = formatTrafficLatin(uiState.traffic.totalUploadBytes),
-            )
+            Column(
+                modifier = containerModifier,
+                verticalArrangement = if (fitsScreen) Arrangement.SpaceBetween else Arrangement.spacedBy(12.dp),
+            ) {
+                ProfileSpecsRowCard(specs = specs)
 
-            Spacer(modifier = Modifier.height(2.dp))
-        }
+                NovaServerCard(
+                    profile = selectedProfile,
+                    connectState = connectState,
+                    flagEmoji = activeFlag,
+                    countryName = activeCountryDisplay,
+                    cityName = uiState.endpoint.city,
+                    exitIp = uiState.endpoint.ipAddress,
+                    pingMillis = uiState.lastPingMillis,
+                    isTestingPing = uiState.isTesting && uiState.status is MainStatus.Testing,
+                    onClick = onOpenConfigsTab,
+                    onCopyIp = { ip ->
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        Utils.setClipboard(context, ip)
+                        context.toastSuccess(ipCopiedMsg)
+                    },
+                    onTestPing = { onAction(MainAction.TestCurrentServer) },
+                )
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 6.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            NovaConnectButtonCard(
-                connectState = connectState,
-                connectingMessage = (uiState.status as? MainStatus.Connecting)?.message,
-                durationText = formatDurationLatin(0L),
-                onClick = { onAction(MainAction.ToggleService) },
-                modifier = Modifier
-                    .widthIn(max = 480.dp)
-                    .fillMaxWidth(),
-            )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    TrafficSpeedTile(
+                        title = stringResource(R.string.nova_label_download),
+                        speedText = formatSpeedLatin(uiState.traffic.downloadBps),
+                        history = uiState.traffic.downloadHistory,
+                        accentColor = colors.downloadBlue,
+                        badgeBackground = colors.downloadBadgeBg,
+                        iconRes = R.drawable.ic_arrow_down_24dp,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TrafficSpeedTile(
+                        title = stringResource(R.string.nova_label_upload),
+                        speedText = formatSpeedLatin(uiState.traffic.uploadBps),
+                        history = uiState.traffic.uploadHistory,
+                        accentColor = colors.uploadGreen,
+                        badgeBackground = colors.uploadBadgeBg,
+                        iconRes = R.drawable.ic_arrow_up_24dp,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+
+                TotalSessionUsageCard(
+                    downloadedText = formatTrafficLatin(uiState.traffic.totalDownloadBytes),
+                    uploadedText = formatTrafficLatin(uiState.traffic.totalUploadBytes),
+                )
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 4.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    NovaConnectButtonCard(
+                        connectState = connectState,
+                        connectingMessage = (uiState.status as? MainStatus.Connecting)?.message,
+                        durationText = formatDurationLatin(elapsedMillis),
+                        onClick = { onAction(MainAction.ToggleService) },
+                        modifier = Modifier
+                            .widthIn(max = 480.dp)
+                            .fillMaxWidth(),
+                    )
+                }
+            }
         }
+    }
+}
+
+@Composable
+private fun NovaCardContainer(
+    modifier: Modifier = Modifier,
+    cornerRadius: Dp = CardCornerRadius,
+    elevation: Dp? = null,
+    shadowColor: Color? = null,
+    containerColor: Color = NovaTheme.colors.cardTranslucent,
+    borderColor: Color = NovaTheme.colors.cardBorder,
+    content: @Composable () -> Unit,
+) {
+    val colors = NovaTheme.colors
+    val shape = RoundedCornerShape(cornerRadius)
+    val resolvedElevation = elevation ?: if (colors.isDark) 6.dp else 10.dp
+    val resolvedShadow = shadowColor ?: colors.cardShadow.copy(alpha = if (colors.isDark) 0.55f else 0.18f)
+
+    Surface(
+        modifier = modifier.shadow(
+            elevation = resolvedElevation,
+            shape = shape,
+            ambientColor = resolvedShadow,
+            spotColor = resolvedShadow,
+        ),
+        shape = shape,
+        color = containerColor,
+        border = BorderStroke(1.dp, borderColor),
+    ) {
+        content()
     }
 }
 
@@ -258,17 +333,19 @@ private fun NovaHomeHeader(
             text = stringResource(R.string.app_name),
             modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.titleLarge.copy(
-                fontSize = 22.sp,
+                fontFamily = NovaTheme.uiFontFamily,
+                fontSize = 23.sp,
+                lineHeight = 29.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = colors.textPrimary,
-                letterSpacing = (-0.3).sp,
+                letterSpacing = (-0.4).sp,
             ),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             HeaderIconPill(
@@ -422,13 +499,21 @@ private fun HeaderIconPill(
     onClick: () -> Unit,
 ) {
     val colors = NovaTheme.colors
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(targetValue = if (pressed) 0.92f else 1f, label = "HeaderPillScale")
+    val shadowTint = colors.cardShadow.copy(alpha = if (colors.isDark) 0.5f else 0.2f)
+
     Surface(
         onClick = onClick,
-        modifier = Modifier.size(38.dp),
+        interactionSource = interaction,
+        modifier = Modifier
+            .size(40.dp)
+            .graphicsLayer(scaleX = scale, scaleY = scale)
+            .shadow(elevation = 8.dp, shape = CircleShape, ambientColor = shadowTint, spotColor = shadowTint),
         shape = CircleShape,
-        color = colors.cardTranslucent,
+        color = colors.cardElevated,
         border = BorderStroke(1.dp, colors.cardBorder),
-        shadowElevation = if (colors.isDark) 0.dp else 2.dp,
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
@@ -444,17 +529,13 @@ private fun HeaderIconPill(
 @Composable
 private fun ProfileSpecsRowCard(specs: ProfileSpecsUi) {
     val colors = NovaTheme.colors
-    Surface(
+    NovaCardContainer(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = colors.card,
-        border = BorderStroke(1.dp, colors.cardBorder),
-        shadowElevation = if (colors.isDark) 0.dp else 2.dp,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 10.dp, horizontal = 6.dp),
+                .padding(vertical = 13.dp, horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SpecColumnItem(
@@ -464,9 +545,9 @@ private fun ProfileSpecsRowCard(specs: ProfileSpecsUi) {
                 modifier = Modifier.weight(1f),
             )
             VerticalDivider(
-                modifier = Modifier.height(32.dp),
-                thickness = 1.dp,
-                color = colors.cardBorder,
+                modifier = Modifier.height(38.dp),
+                thickness = 0.8.dp,
+                color = colors.hairline,
             )
             SpecColumnItem(
                 label = stringResource(R.string.nova_label_transport),
@@ -475,9 +556,9 @@ private fun ProfileSpecsRowCard(specs: ProfileSpecsUi) {
                 modifier = Modifier.weight(1f),
             )
             VerticalDivider(
-                modifier = Modifier.height(32.dp),
-                thickness = 1.dp,
-                color = colors.cardBorder,
+                modifier = Modifier.height(38.dp),
+                thickness = 0.8.dp,
+                color = colors.hairline,
             )
             SpecColumnItem(
                 label = stringResource(R.string.nova_label_security),
@@ -486,9 +567,9 @@ private fun ProfileSpecsRowCard(specs: ProfileSpecsUi) {
                 modifier = Modifier.weight(1f),
             )
             VerticalDivider(
-                modifier = Modifier.height(32.dp),
-                thickness = 1.dp,
-                color = colors.cardBorder,
+                modifier = Modifier.height(38.dp),
+                thickness = 0.8.dp,
+                color = colors.hairline,
             )
             SpecColumnItem(
                 label = stringResource(R.string.nova_label_core),
@@ -518,23 +599,28 @@ private fun SpecColumnItem(
     ) {
         Text(
             text = label,
+            fontFamily = NovaTheme.uiFontFamily,
             fontSize = 11.sp,
+            lineHeight = 14.sp,
+            fontWeight = FontWeight.SemiBold,
             color = colors.textSecondary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        Spacer(modifier = Modifier.height(3.dp))
+        Spacer(modifier = Modifier.height(5.dp))
         Icon(
             painter = painterResource(iconRes),
             contentDescription = null,
             tint = colors.textSecondary,
-            modifier = Modifier.size(15.dp),
+            modifier = Modifier.size(16.dp),
         )
-        Spacer(modifier = Modifier.height(3.dp))
+        Spacer(modifier = Modifier.height(5.dp))
         Text(
             text = value,
+            fontFamily = NovaTheme.uiFontFamily,
             fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
+            lineHeight = 17.sp,
+            fontWeight = FontWeight.SemiBold,
             color = colors.textPrimary,
             textAlign = TextAlign.Center,
             maxLines = 1,
@@ -559,6 +645,10 @@ private fun NovaServerCard(
     onTestPing: () -> Unit,
 ) {
     val colors = NovaTheme.colors
+    val cardInteraction = remember { MutableInteractionSource() }
+    val pressed by cardInteraction.collectIsPressedAsState()
+    val scale by animateFloatAsState(targetValue = if (pressed) 0.988f else 1f, label = "ServerCardScale")
+
     val locationSubtitle = remember(profile, countryName, cityName) {
         when {
             profile == null -> null
@@ -572,28 +662,60 @@ private fun NovaServerCard(
     val validExitIp = exitIp?.takeIf { it.isNotBlank() }
     val showPingChip = pingMillis != null || isTestingPing || connectState == ConnectVisualState.CONNECTED
     val showMetaRow = validExitIp != null || showPingChip
+    val titleText = profile?.remarks?.takeIf { it.isNotBlank() }
+        ?: stringResource(R.string.nova_no_config_selected)
+    val subtitleText = if (profile == null) {
+        stringResource(R.string.nova_tap_to_select_config)
+    } else {
+        locationSubtitle
+    }
+
+    val shape = RoundedCornerShape(CardCornerRadius)
+    val shadowTint = colors.cardShadow.copy(alpha = if (colors.isDark) 0.55f else 0.2f)
 
     Surface(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        color = colors.card,
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer(scaleX = scale, scaleY = scale)
+            .shadow(
+                elevation = if (colors.isDark) 8.dp else 12.dp,
+                shape = shape,
+                ambientColor = shadowTint,
+                spotColor = shadowTint,
+            )
+            .clip(shape)
+            .clickable(
+                interactionSource = cardInteraction,
+                indication = ripple(bounded = true),
+                role = Role.Button,
+                onClick = onClick,
+            ),
+        shape = shape,
+        color = colors.cardTranslucent,
         border = BorderStroke(1.dp, colors.cardBorder),
-        shadowElevation = if (colors.isDark) 0.dp else 3.dp,
     ) {
-        Box(modifier = Modifier.fillMaxWidth()) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 104.dp)
+                .background(
+                    Brush.linearGradient(
+                        listOf(
+                            Color.Transparent,
+                            colors.waveSecondary.copy(alpha = if (colors.isDark) 0.08f else 0.05f),
+                        )
+                    )
+                ),
+        ) {
             // Subtle restrained decorative wave gradient (static Canvas, GPU-safe)
-            Canvas(
-                modifier = Modifier
-                    .matchParentSize(),
-            ) {
+            Canvas(modifier = Modifier.matchParentSize()) {
                 val w = size.width
                 val h = size.height
                 if (w <= 0f || h <= 0f) return@Canvas
 
                 val wave1 = Path().apply {
-                    moveTo(w * 0.18f, h)
-                    cubicTo(w * 0.42f, h * 0.72f, w * 0.72f, h * 0.88f, w, h * 0.36f)
+                    moveTo(w * 0.16f, h)
+                    cubicTo(w * 0.42f, h * 0.68f, w * 0.72f, h * 0.88f, w, h * 0.34f)
                     lineTo(w, h)
                     close()
                 }
@@ -609,8 +731,8 @@ private fun NovaServerCard(
                 )
 
                 val wave2 = Path().apply {
-                    moveTo(w * 0.38f, h)
-                    cubicTo(w * 0.62f, h * 0.58f, w * 0.84f, h * 0.82f, w, h * 0.56f)
+                    moveTo(w * 0.36f, h)
+                    cubicTo(w * 0.60f, h * 0.56f, w * 0.84f, h * 0.80f, w, h * 0.54f)
                     lineTo(w, h)
                     close()
                 }
@@ -628,14 +750,14 @@ private fun NovaServerCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = 18.dp, vertical = 16.dp),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Surface(
-                        modifier = Modifier.size(44.dp),
+                        modifier = Modifier.size(48.dp),
                         shape = CircleShape,
                         color = colors.chipSurface,
                         border = BorderStroke(1.dp, colors.cardBorder),
@@ -644,41 +766,40 @@ private fun NovaServerCard(
                             if (flagEmoji != null) {
                                 Text(
                                     text = flagEmoji,
-                                    fontSize = 23.sp,
+                                    fontSize = 25.sp,
                                 )
                             } else {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_globe_24dp),
                                     contentDescription = null,
                                     tint = colors.textSecondary,
-                                    modifier = Modifier.size(22.dp),
+                                    modifier = Modifier.size(23.dp),
                                 )
                             }
                         }
                     }
 
-                    Spacer(modifier = Modifier.width(12.dp))
+                    Spacer(modifier = Modifier.width(14.dp))
 
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = profile?.remarks?.takeIf { it.isNotBlank() }
-                                ?: stringResource(R.string.nova_no_config_selected),
-                            fontSize = 17.sp,
+                            text = titleText,
+                            fontFamily = NovaTheme.fontFamilyFor(titleText),
+                            fontSize = 18.sp,
+                            lineHeight = 23.sp,
                             fontWeight = FontWeight.Bold,
                             color = colors.textPrimary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        val subtitleText = if (profile == null) {
-                            stringResource(R.string.nova_tap_to_select_config)
-                        } else {
-                            locationSubtitle
-                        }
                         if (!subtitleText.isNullOrBlank()) {
-                            Spacer(modifier = Modifier.height(2.dp))
+                            Spacer(modifier = Modifier.height(3.dp))
                             Text(
                                 text = subtitleText,
+                                fontFamily = NovaTheme.fontFamilyFor(subtitleText),
                                 fontSize = 13.sp,
+                                lineHeight = 18.sp,
+                                fontWeight = FontWeight.Normal,
                                 color = colors.textSecondary,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -696,7 +817,7 @@ private fun NovaServerCard(
                 }
 
                 if (showMetaRow) {
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(12.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -707,34 +828,39 @@ private fun NovaServerCard(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f, fill = false)
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(12.dp))
                                     .combinedClickable(
                                         onClick = { onCopyIp(validExitIp) },
                                         onLongClick = { onCopyIp(validExitIp) },
                                         onLongClickLabel = copyDesc,
                                     ),
-                                shape = RoundedCornerShape(10.dp),
-                                color = colors.chipSurface.copy(alpha = 0.92f),
-                                border = BorderStroke(1.dp, colors.cardBorder),
+                                shape = RoundedCornerShape(12.dp),
+                                color = colors.chipSurface.copy(alpha = 0.94f),
+                                border = BorderStroke(0.8.dp, colors.cardBorder),
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Text(
                                         text = stringResource(R.string.nova_label_ip),
+                                        fontFamily = NovaTheme.uiFontFamily,
                                         fontSize = 10.sp,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         color = colors.textSecondary,
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                                         Text(
                                             text = toLatinDigits(validExitIp),
-                                            fontSize = 12.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            fontFamily = FontFamily.Monospace,
-                                            color = colors.textPrimary,
+                                            style = TextStyle(
+                                                fontFamily = NovaTheme.numericFontFamily,
+                                                fontSize = 12.sp,
+                                                lineHeight = 16.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                fontFeatureSettings = "tnum",
+                                                color = colors.textPrimary,
+                                            ),
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                         )
@@ -745,7 +871,7 @@ private fun NovaServerCard(
 
                         if (showPingChip) {
                             val pingColor = when {
-                                isTestingPing -> colors.connectingAmber
+                                isTestingPing -> colors.textSecondary
                                 pingMillis != null && pingMillis >= 0L -> colors.connectedGreen
                                 pingMillis != null && pingMillis < 0L -> colors.errorRed
                                 else -> colors.textSecondary
@@ -758,18 +884,18 @@ private fun NovaServerCard(
                             }
                             Surface(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(12.dp))
                                     .clickable(
                                         enabled = connectState == ConnectVisualState.CONNECTED,
                                         role = Role.Button,
                                         onClick = onTestPing,
                                     ),
-                                shape = RoundedCornerShape(10.dp),
-                                color = colors.chipSurface.copy(alpha = 0.92f),
-                                border = BorderStroke(1.dp, colors.cardBorder),
+                                shape = RoundedCornerShape(12.dp),
+                                color = colors.chipSurface.copy(alpha = 0.94f),
+                                border = BorderStroke(0.8.dp, colors.cardBorder),
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     SignalStrengthBars(
@@ -787,9 +913,18 @@ private fun NovaServerCard(
                                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                                         Text(
                                             text = pingText,
-                                            fontSize = 12.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = pingColor,
+                                            style = TextStyle(
+                                                fontFamily = if (pingMillis != null && pingMillis >= 0L && !isTestingPing) {
+                                                    NovaTheme.numericFontFamily
+                                                } else {
+                                                    NovaTheme.uiFontFamily
+                                                },
+                                                fontSize = 12.sp,
+                                                lineHeight = 16.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                fontFeatureSettings = "tnum",
+                                                color = pingColor,
+                                            ),
                                             maxLines = 1,
                                         )
                                     }
@@ -839,22 +974,26 @@ private fun TrafficSpeedTile(
     modifier: Modifier = Modifier,
 ) {
     val colors = NovaTheme.colors
-    Surface(
+    NovaCardContainer(
         modifier = modifier,
-        shape = RoundedCornerShape(20.dp),
-        color = colors.card,
-        border = BorderStroke(1.dp, colors.cardBorder),
-        shadowElevation = if (colors.isDark) 0.dp else 2.dp,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 10.dp, start = 12.dp, end = 12.dp, bottom = 8.dp),
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.Transparent,
+                            accentColor.copy(alpha = if (colors.isDark) 0.06f else 0.03f),
+                        )
+                    )
+                )
+                .padding(top = 14.dp, start = 14.dp, end = 14.dp, bottom = 12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
-                        .size(22.dp)
+                        .size(26.dp)
                         .clip(CircleShape)
                         .background(badgeBackground),
                     contentAlignment = Alignment.Center,
@@ -863,37 +1002,44 @@ private fun TrafficSpeedTile(
                         painter = painterResource(iconRes),
                         contentDescription = null,
                         tint = accentColor,
-                        modifier = Modifier.size(14.dp),
+                        modifier = Modifier.size(15.dp),
                     )
                 }
-                Spacer(modifier = Modifier.width(7.dp))
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = title,
+                    fontFamily = NovaTheme.uiFontFamily,
                     fontSize = 13.sp,
+                    lineHeight = 17.sp,
                     color = colors.textSecondary,
-                    fontWeight = FontWeight.Medium,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(10.dp))
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Text(
                     text = speedText,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.textPrimary,
+                    style = TextStyle(
+                        fontFamily = NovaTheme.numericFontFamily,
+                        fontSize = 20.sp,
+                        lineHeight = 25.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        fontFeatureSettings = "tnum",
+                        color = colors.textPrimary,
+                    ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(10.dp))
             SparklineCanvas(
                 samples = history,
                 color = accentColor,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(30.dp),
+                    .height(42.dp),
             )
         }
     }
@@ -911,12 +1057,12 @@ private fun SparklineCanvas(
         if (w <= 0f || h <= 0f) return@Canvas
 
         if (samples.size < 2) {
-            val y = h * 0.85f
+            val y = h * 0.82f
             drawLine(
-                color = color.copy(alpha = 0.25f),
+                color = color.copy(alpha = 0.28f),
                 start = Offset(0f, y),
                 end = Offset(w, y),
-                strokeWidth = 2.dp.toPx(),
+                strokeWidth = 2.2.dp.toPx(),
                 cap = StrokeCap.Round,
             )
             return@Canvas
@@ -924,33 +1070,38 @@ private fun SparklineCanvas(
 
         val maxVal = (samples.maxOrNull() ?: 0L).coerceAtLeast(1L).toFloat()
         val stepX = w / (samples.size - 1).coerceAtLeast(1)
-        val topPad = 3.dp.toPx()
+        val topPad = 4.dp.toPx()
         val usableH = (h - topPad * 2f).coerceAtLeast(1f)
 
-        val linePath = Path()
-        val fillPath = Path()
-
-        samples.forEachIndexed { index, value ->
+        val points = samples.mapIndexed { index, value ->
             val x = index * stepX
             val normalized = (value.coerceAtLeast(0L).toFloat() / maxVal).coerceIn(0f, 1f)
             val y = h - topPad - (normalized * usableH)
-            if (index == 0) {
-                linePath.moveTo(x, y)
-                fillPath.moveTo(x, h)
-                fillPath.lineTo(x, y)
-            } else {
-                linePath.lineTo(x, y)
-                fillPath.lineTo(x, y)
+            Offset(x, y)
+        }
+
+        val linePath = Path().apply {
+            moveTo(points.first().x, points.first().y)
+            for (i in 0 until points.lastIndex) {
+                val p0 = points[i]
+                val p1 = points[i + 1]
+                val midX = (p0.x + p1.x) / 2f
+                cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
             }
         }
-        fillPath.lineTo(w, h)
-        fillPath.close()
+
+        val fillPath = Path().apply {
+            addPath(linePath)
+            lineTo(w, h)
+            lineTo(0f, h)
+            close()
+        }
 
         drawPath(
             path = fillPath,
             brush = Brush.verticalGradient(
                 listOf(
-                    color.copy(alpha = 0.26f),
+                    color.copy(alpha = 0.30f),
                     color.copy(alpha = 0.02f),
                 )
             ),
@@ -959,7 +1110,7 @@ private fun SparklineCanvas(
             path = linePath,
             color = color,
             style = Stroke(
-                width = 2.2.dp.toPx(),
+                width = 2.4.dp.toPx(),
                 cap = StrokeCap.Round,
                 join = StrokeJoin.Round,
             ),
@@ -973,17 +1124,13 @@ private fun TotalSessionUsageCard(
     uploadedText: String,
 ) {
     val colors = NovaTheme.colors
-    Surface(
+    NovaCardContainer(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = colors.card,
-        border = BorderStroke(1.dp, colors.cardBorder),
-        shadowElevation = if (colors.isDark) 0.dp else 2.dp,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+                .padding(horizontal = 16.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -991,26 +1138,34 @@ private fun TotalSessionUsageCard(
                     painter = painterResource(R.drawable.ic_storage_24dp),
                     contentDescription = null,
                     tint = colors.textSecondary,
-                    modifier = Modifier.size(15.dp),
+                    modifier = Modifier.size(16.dp),
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = stringResource(R.string.nova_label_total_usage),
-                    fontSize = 12.sp,
+                    fontFamily = NovaTheme.uiFontFamily,
+                    fontSize = 13.sp,
+                    lineHeight = 17.sp,
                     color = colors.textSecondary,
-                    fontWeight = FontWeight.Medium,
+                    fontWeight = FontWeight.SemiBold,
                 )
             }
-            Spacer(modifier = Modifier.height(7.dp))
+            Spacer(modifier = Modifier.height(10.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 UsageColumnItem(
                     label = stringResource(R.string.nova_label_downloaded),
                     value = downloadedText,
                     dotColor = colors.downloadBlue,
                     modifier = Modifier.weight(1f),
+                )
+                VerticalDivider(
+                    modifier = Modifier.height(34.dp),
+                    thickness = 0.8.dp,
+                    color = colors.hairline,
                 )
                 UsageColumnItem(
                     label = stringResource(R.string.nova_label_uploaded),
@@ -1037,14 +1192,17 @@ private fun UsageColumnItem(
     ) {
         Text(
             text = label,
-            fontSize = 11.sp,
+            fontFamily = NovaTheme.uiFontFamily,
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+            fontWeight = FontWeight.SemiBold,
             color = colors.textSecondary,
         )
-        Spacer(modifier = Modifier.height(3.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier
-                    .size(7.dp)
+                    .size(8.dp)
                     .clip(CircleShape)
                     .background(dotColor),
             )
@@ -1052,9 +1210,14 @@ private fun UsageColumnItem(
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Text(
                     text = value,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.textPrimary,
+                    style = TextStyle(
+                        fontFamily = NovaTheme.numericFontFamily,
+                        fontSize = 16.sp,
+                        lineHeight = 20.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        fontFeatureSettings = "tnum",
+                        color = colors.textPrimary,
+                    ),
                 )
             }
         }
@@ -1072,6 +1235,12 @@ private fun NovaConnectButtonCard(
     val colors = NovaTheme.colors
     val enabled = connectState == ConnectVisualState.DISCONNECTED ||
         connectState == ConnectVisualState.CONNECTED
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (enabled && pressed) 0.985f else 1f,
+        label = "ConnectButtonScale",
+    )
 
     val statusText = when (connectState) {
         ConnectVisualState.CONNECTED -> stringResource(R.string.connection_status_connected)
@@ -1110,26 +1279,46 @@ private fun NovaConnectButtonCard(
         )
     }
 
-    val shape = RoundedCornerShape(24.dp)
+    val shadowColor = when (connectState) {
+        ConnectVisualState.CONNECTED -> colors.lime.copy(alpha = if (colors.isDark) 0.45f else 0.60f)
+        ConnectVisualState.DISCONNECTED,
+        ConnectVisualState.CONNECTING,
+        ConnectVisualState.DISCONNECTING -> colors.cardShadow.copy(alpha = if (colors.isDark) 0.45f else 0.18f)
+    }
+    val elevation = if (connectState == ConnectVisualState.CONNECTED) 16.dp else 8.dp
+    val borderColor = if (connectState == ConnectVisualState.CONNECTED) {
+        colors.limePressed.copy(alpha = 0.6f)
+    } else {
+        colors.cardBorder
+    }
 
     Surface(
         modifier = modifier
-            .height(66.dp)
-            .clip(shape)
+            .height(72.dp)
+            .graphicsLayer(scaleX = scale, scaleY = scale)
+            .shadow(
+                elevation = elevation,
+                shape = CircleShape,
+                ambientColor = shadowColor,
+                spotColor = shadowColor,
+            )
+            .clip(CircleShape)
             .clickable(
+                interactionSource = interaction,
+                indication = ripple(bounded = true),
                 enabled = enabled,
                 role = Role.Button,
                 onClick = onClick,
             ),
-        shape = shape,
+        shape = CircleShape,
         color = Color.Transparent,
-        shadowElevation = if (connectState == ConnectVisualState.CONNECTED) 6.dp else 2.dp,
+        border = BorderStroke(1.dp, borderColor),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(containerBrush, shape)
-                .padding(horizontal = 16.dp),
+                .background(containerBrush, CircleShape)
+                .padding(horizontal = 18.dp),
             contentAlignment = Alignment.Center,
         ) {
             Row(
@@ -1138,7 +1327,7 @@ private fun NovaConnectButtonCard(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(38.dp)
+                        .size(42.dp)
                         .clip(CircleShape)
                         .border(1.5.dp, contentColor.copy(alpha = 0.25f), CircleShape),
                     contentAlignment = Alignment.Center,
@@ -1147,7 +1336,7 @@ private fun NovaConnectButtonCard(
                         connectState == ConnectVisualState.DISCONNECTING
                     ) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
+                            modifier = Modifier.size(21.dp),
                             color = contentColor,
                             strokeWidth = 2.4.dp,
                         )
@@ -1156,7 +1345,7 @@ private fun NovaConnectButtonCard(
                             painter = painterResource(R.drawable.ic_power_24dp),
                             contentDescription = null,
                             tint = contentColor,
-                            modifier = Modifier.size(21.dp),
+                            modifier = Modifier.size(22.dp),
                         )
                     }
                 }
@@ -1166,31 +1355,45 @@ private fun NovaConnectButtonCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = statusText,
+                        fontFamily = NovaTheme.uiFontFamily,
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = contentColor.copy(alpha = 0.82f),
+                        lineHeight = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = contentColor.copy(alpha = 0.80f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         Text(
-                            text = if (connectState == ConnectVisualState.CONNECTED) durationText else "00:00:00",
-                            fontSize = 19.sp,
-                            fontWeight = FontWeight.Bold,
-                            fontFamily = FontFamily.Monospace,
-                            color = contentColor,
-                            letterSpacing = 0.6.sp,
+                            text = durationText,
+                            style = TextStyle(
+                                fontFamily = NovaTheme.numericFontFamily,
+                                fontSize = 20.sp,
+                                lineHeight = 24.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                fontFeatureSettings = "tnum",
+                                letterSpacing = 0.6.sp,
+                                color = contentColor,
+                            ),
                             maxLines = 1,
                         )
                     }
                 }
 
                 if (enabled) {
-                    Spacer(modifier = Modifier.width(8.dp))
+                    VerticalDivider(
+                        modifier = Modifier
+                            .padding(horizontal = 14.dp)
+                            .height(34.dp),
+                        thickness = 0.8.dp,
+                        color = contentColor.copy(alpha = 0.22f),
+                    )
                     Text(
                         text = actionLabel,
+                        fontFamily = NovaTheme.uiFontFamily,
                         fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
+                        lineHeight = 20.sp,
+                        fontWeight = FontWeight.SemiBold,
                         color = contentColor,
                         maxLines = 1,
                     )
