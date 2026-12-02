@@ -827,6 +827,7 @@ private fun NovaServerCard(
                             val copyDesc = stringResource(R.string.nova_acc_copy_ip)
                             Surface(
                                 modifier = Modifier
+                                    .height(30.dp)
                                     .weight(1f, fill = false)
                                     .clip(RoundedCornerShape(12.dp))
                                     .combinedClickable(
@@ -839,7 +840,7 @@ private fun NovaServerCard(
                                 border = BorderStroke(0.8.dp, colors.cardBorder),
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    modifier = Modifier.padding(horizontal = 10.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Text(
@@ -869,6 +870,8 @@ private fun NovaServerCard(
                             }
                         }
 
+                        Spacer(modifier = Modifier.weight(1f))
+
                         if (showPingChip) {
                             val pingTier = resolvePingTier(pingMillis = pingMillis, isTesting = isTestingPing)
                             val pingColor = when (pingTier) {
@@ -893,6 +896,7 @@ private fun NovaServerCard(
                             }
                             Surface(
                                 modifier = Modifier
+                                    .height(30.dp)
                                     .clip(RoundedCornerShape(12.dp))
                                     .clickable(
                                         enabled = connectState == ConnectVisualState.CONNECTED,
@@ -904,7 +908,7 @@ private fun NovaServerCard(
                                 border = BorderStroke(0.8.dp, pingBorder),
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    modifier = Modifier.padding(horizontal = 10.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     SignalStrengthBars(
@@ -1374,9 +1378,18 @@ private fun NovaConnectButtonCard(
                     }
                 }
 
-                Spacer(modifier = Modifier.width(12.dp))
+                VerticalDivider(
+                    modifier = Modifier
+                        .padding(horizontal = 14.dp)
+                        .height(34.dp),
+                    thickness = 0.8.dp,
+                    color = contentColor.copy(alpha = 0.22f),
+                )
 
-                Column(modifier = Modifier.weight(1f)) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
                     Text(
                         text = statusText,
                         fontFamily = NovaTheme.uiFontFamily,

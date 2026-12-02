@@ -199,7 +199,7 @@ fun NovaAddConfigSheet(
                     .verticalScrollbar(scrollState)
                     .verticalScroll(scrollState)
                     .padding(horizontal = 16.dp, vertical = 2.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 AddConfigGroupCard(
                     items = importSourceItems,

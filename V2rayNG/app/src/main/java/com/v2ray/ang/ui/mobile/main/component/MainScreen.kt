@@ -1,11 +1,17 @@
 package com.v2ray.ang.ui.mobile.main.component
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,7 +28,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -54,6 +59,7 @@ import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.extension.toastError
 import com.v2ray.ang.handler.SettingsChangeManager
 import com.v2ray.ang.ui.mobile.SettingsScreen
+import com.v2ray.ang.ui.mobile.compose.CollapsiblePreferenceGroupHeader
 import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.QRCodeDialog
 import com.v2ray.ang.ui.mobile.compose.SubscriptionUpdateDialog
@@ -185,12 +191,20 @@ fun MainScreen(
                 )
             },
         ) { innerPadding ->
-            Box(
+            AnimatedContent(
+                targetState = selectedTab,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-            ) {
-                when (selectedTab) {
+                transitionSpec = {
+                    val direction = if (targetState.ordinal >= initialState.ordinal) 1 else -1
+                    (fadeIn(tween(180)) + slideInHorizontally(tween(180)) { direction * (it / 16) }) togetherWith
+                        (fadeOut(tween(140)) + slideOutHorizontally(tween(140)) { -direction * (it / 16) }) using
+                        SizeTransform(clip = false)
+                },
+                label = "NovaTabTransition",
+            ) { tab ->
+                when (tab) {
                     NovaMainTab.HOME -> {
                         NovaHomeScreen(
                             mainViewModel = mainViewModel,
@@ -326,85 +340,71 @@ private fun NovaSettingsToolsCard(
         )
     }
 
+    var expanded by rememberSaveable { mutableStateOf(true) }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_layers_24dp),
-                contentDescription = null,
-                tint = colors.textSecondary,
-                modifier = Modifier.size(20.dp),
-            )
-            Spacer(modifier = Modifier.width(10.dp))
-            val sectionTitle = stringResource(R.string.nova_tools_section)
-            Text(
-                text = sectionTitle,
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontFamily = NovaTheme.fontFamilyFor(sectionTitle),
-                    color = colors.textPrimary,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
-            )
-        }
-        val cardShape = RoundedCornerShape(22.dp)
-        destinations.forEach { dest ->
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                shape = cardShape,
-                color = colors.cardTranslucent,
-                border = BorderStroke(1.dp, colors.cardBorder),
-                shadowElevation = if (colors.isDark) 4.dp else 5.dp,
-            ) {
-                Row(
+        CollapsiblePreferenceGroupHeader(
+            title = stringResource(R.string.nova_tools_section),
+            expanded = expanded,
+            onExpandedChange = { expanded = it },
+            icon = painterResource(R.drawable.ic_tools_24dp),
+        )
+        if (expanded) {
+            val cardShape = RoundedCornerShape(22.dp)
+            destinations.forEach { dest ->
+                Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { onNavigate(dest) }
-                        .padding(horizontal = 14.dp, vertical = 13.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                    shape = cardShape,
+                    color = colors.cardTranslucent,
+                    border = BorderStroke(1.dp, colors.cardBorder),
+                    shadowElevation = if (colors.isDark) 4.dp else 5.dp,
                 ) {
-                    Box(
+                    Row(
                         modifier = Modifier
-                            .size(36.dp)
-                            .clip(RoundedCornerShape(11.dp))
-                            .background(colors.accentChipBg),
-                        contentAlignment = Alignment.Center,
+                            .fillMaxWidth()
+                            .clickable { onNavigate(dest) }
+                            .padding(horizontal = 14.dp, vertical = 13.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(RoundedCornerShape(11.dp))
+                                .background(colors.accentChipBg),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                painter = painterResource(dest.iconRes),
+                                contentDescription = null,
+                                tint = colors.accentChipFg,
+                                modifier = Modifier.size(19.dp),
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        val destLabel = stringResource(dest.labelRes)
+                        Text(
+                            text = destLabel,
+                            modifier = Modifier.weight(1f),
+                            fontFamily = NovaTheme.fontFamilyFor(destLabel),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                         Icon(
-                            painter = painterResource(dest.iconRes),
+                            painter = painterResource(R.drawable.ic_chevron_end_24dp),
                             contentDescription = null,
-                            tint = colors.accentChipFg,
-                            modifier = Modifier.size(19.dp),
+                            tint = colors.textSecondary,
+                            modifier = Modifier.size(18.dp),
                         )
                     }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    val destLabel = stringResource(dest.labelRes)
-                    Text(
-                        text = destLabel,
-                        modifier = Modifier.weight(1f),
-                        fontFamily = NovaTheme.fontFamilyFor(destLabel),
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.textPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Icon(
-                        painter = painterResource(R.drawable.ic_chevron_end_24dp),
-                        contentDescription = null,
-                        tint = colors.textSecondary,
-                        modifier = Modifier.size(18.dp),
-                    )
                 }
             }
         }
