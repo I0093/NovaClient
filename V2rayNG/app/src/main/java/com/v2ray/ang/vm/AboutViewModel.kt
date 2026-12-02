@@ -10,7 +10,7 @@ import com.v2ray.ang.util.Utils
 class AboutViewModel(application: Application) : BaseViewModel(application) {
 
     val versionText: String by lazy {
-        val libVersion = CoreNativeManager.getLibVersion()
+        val libVersion = formatCoreVersionForDisplay(CoreNativeManager.getLibVersion())
         "v${BuildConfig.VERSION_NAME} ($libVersion)"
     }
 
@@ -33,3 +33,6 @@ class AboutViewModel(application: Application) : BaseViewModel(application) {
         Utils.openUri(context, AppConfig.APP_PRIVACY_POLICY)
     }
 }
+
+internal fun formatCoreVersionForDisplay(rawVersion: String): String =
+    rawVersion.replace("patterniha/", "", ignoreCase = true).trim()

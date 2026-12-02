@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -127,9 +128,9 @@ private fun ImportMenuAction.chipSpec(colors: NovaColorPalette): AddChipSpec = w
         chipForeground = Color.White,
     )
     ImportMenuAction.Aether -> AddChipSpec(
-        iconRes = R.drawable.ic_layers_24dp,
-        chipBackground = colors.accentChipBg,
-        chipForeground = colors.accentChipFg,
+        badgeText = "AT",
+        chipBackground = Color(0xFF009688),
+        chipForeground = Color.White,
     )
 }
 
@@ -197,8 +198,8 @@ fun NovaAddConfigSheet(
                     .fillMaxSize()
                     .verticalScrollbar(scrollState)
                     .verticalScroll(scrollState)
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                    .padding(horizontal = 16.dp, vertical = 2.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 AddConfigGroupCard(
                     items = importSourceItems,
@@ -240,49 +241,53 @@ private fun AddConfigGroupCard(
     onSelect: (ImportMenuAction) -> Unit,
 ) {
     val colors = NovaTheme.colors
-    val cardShape = RoundedCornerShape(26.dp)
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .shadow(
-                elevation = if (colors.isDark) 10.dp else 12.dp,
-                shape = cardShape,
-                ambientColor = colors.cardShadow,
-                spotColor = colors.cardShadow,
-            ),
-        shape = cardShape,
-        color = colors.cardTranslucent,
-        border = BorderStroke(1.dp, colors.cardBorder),
+    val cardShape = RoundedCornerShape(18.dp)
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            items.forEachIndexed { index, item ->
-                val chip = item.chipSpec(colors)
-                val rowModifier = if (highlightFirstRow && index == 0) {
-                    Modifier
-                        .fillMaxWidth()
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(
-                                    colors.navActivePill.copy(alpha = 0.42f),
-                                    Color.Transparent,
-                                )
+        items.forEachIndexed { index, item ->
+            val chip = item.chipSpec(colors)
+            val rowModifier = if (highlightFirstRow && index == 0) {
+                Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(
+                                colors.navActivePill.copy(alpha = 0.42f),
+                                Color.Transparent,
                             )
                         )
-                } else {
-                    Modifier.fillMaxWidth()
-                }
-                val label = stringResource(item.labelRes)
+                    )
+            } else {
+                Modifier.fillMaxWidth()
+            }
+            val label = stringResource(item.labelRes)
 
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .shadow(
+                        elevation = if (colors.isDark) 4.dp else 5.dp,
+                        shape = cardShape,
+                        ambientColor = colors.cardShadow,
+                        spotColor = colors.cardShadow,
+                    ),
+                shape = cardShape,
+                color = colors.cardTranslucent,
+                border = BorderStroke(1.dp, colors.cardBorder),
+            ) {
                 Row(
                     modifier = rowModifier
+                        .defaultMinSize(minHeight = 48.dp)
                         .clickable { onSelect(item) }
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                        .padding(horizontal = 14.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(38.dp)
-                            .clip(RoundedCornerShape(12.dp))
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
                             .background(chip.chipBackground),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -291,25 +296,25 @@ private fun AddConfigGroupCard(
                                 painter = painterResource(chip.iconRes),
                                 contentDescription = null,
                                 tint = chip.chipForeground,
-                                modifier = Modifier.size(20.dp),
+                                modifier = Modifier.size(18.dp),
                             )
                         } else if (chip.badgeText != null) {
                             Text(
                                 text = chip.badgeText,
                                 color = chip.chipForeground,
                                 fontFamily = NovaTheme.numericFontFamily,
-                                fontSize = 12.sp,
+                                fontSize = 11.5.sp,
                                 fontWeight = FontWeight.Bold,
                             )
                         }
                     }
-                    Spacer(modifier = Modifier.width(14.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
                     Text(
                         text = label,
                         modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyLarge.copy(
+                        style = MaterialTheme.typography.bodyMedium.copy(
                             fontFamily = NovaTheme.fontFamilyFor(label),
-                            fontSize = 15.sp,
+                            fontSize = 14.5.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.textPrimary,
                         ),
@@ -321,15 +326,7 @@ private fun AddConfigGroupCard(
                         painter = painterResource(R.drawable.ic_chevron_end_24dp),
                         contentDescription = null,
                         tint = colors.textSecondary,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
-
-                if (index < items.lastIndex) {
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                        thickness = 0.75.dp,
-                        color = colors.hairline,
+                        modifier = Modifier.size(18.dp),
                     )
                 }
             }

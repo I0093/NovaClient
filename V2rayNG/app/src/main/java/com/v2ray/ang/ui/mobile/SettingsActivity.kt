@@ -227,9 +227,32 @@ fun SettingsScreen(
             CollapsiblePreferenceGroupHeader(
                 title = stringResource(R.string.title_ui_settings),
                 expanded = uiSettingsExpanded,
-                onExpandedChange = { uiSettingsExpanded = it }
+                onExpandedChange = { uiSettingsExpanded = it },
+                icon = painterResource(R.drawable.ic_settings_24dp),
             )
             if (uiSettingsExpanded) {
+                SettingsListItem(
+                    icon = painterResource(R.drawable.ic_globe_24dp),
+                    title = stringResource(R.string.title_language),
+                    entries = languageEntries,
+                    values = languageValues,
+                    selectedValue = language,
+                    onSelected = {
+                        language = it
+                        AppLocaleManager.setApplicationLanguage(it)
+                    }
+                )
+                SettingsListItem(
+                    icon = painterResource(R.drawable.ic_shield_24dp),
+                    title = stringResource(R.string.title_pref_ui_mode_night),
+                    entries = uiModeNightEntries,
+                    values = uiModeNightValues,
+                    selectedValue = uiModeNight,
+                    onSelected = {
+                        uiModeNight = it
+                        ThemeManager.setThemeMode(it)
+                    }
+                )
                 SettingsSwitchItem(
                     icon = painterResource(R.drawable.ic_swap_24dp),
                     title = stringResource(R.string.title_pref_speed_enabled),
@@ -275,34 +298,13 @@ fun SettingsScreen(
                         ThemeManager.setDynamicColorEnabled(it)
                     }
                 )
-                SettingsListItem(
-                    icon = painterResource(R.drawable.ic_globe_24dp),
-                    title = stringResource(R.string.title_language),
-                    entries = languageEntries,
-                    values = languageValues,
-                    selectedValue = language,
-                    onSelected = {
-                        language = it
-                        AppLocaleManager.setApplicationLanguage(it)
-                    }
-                )
-                SettingsListItem(
-                    icon = painterResource(R.drawable.ic_shield_24dp),
-                    title = stringResource(R.string.title_pref_ui_mode_night),
-                    entries = uiModeNightEntries,
-                    values = uiModeNightValues,
-                    selectedValue = uiModeNight,
-                    onSelected = {
-                        uiModeNight = it
-                        ThemeManager.setThemeMode(it)
-                    }
-                )
             }
 
             CollapsiblePreferenceGroupHeader(
                 title = stringResource(R.string.title_vpn_settings),
                 expanded = vpnSettingsExpanded,
-                onExpandedChange = { vpnSettingsExpanded = it }
+                onExpandedChange = { vpnSettingsExpanded = it },
+                icon = painterResource(R.drawable.ic_shield_24dp),
             )
             if (vpnSettingsExpanded) {
                 SettingsSwitchItem(
@@ -399,7 +401,8 @@ fun SettingsScreen(
             CollapsiblePreferenceGroupHeader(
                 title = stringResource(R.string.title_core_settings),
                 expanded = coreSettingsExpanded,
-                onExpandedChange = { coreSettingsExpanded = it }
+                onExpandedChange = { coreSettingsExpanded = it },
+                icon = painterResource(R.drawable.ic_layers_24dp),
             )
             if (coreSettingsExpanded) {
                 SettingsSwitchItem(
@@ -533,7 +536,8 @@ fun SettingsScreen(
             CollapsiblePreferenceGroupHeader(
                 title = stringResource(R.string.title_mux_settings),
                 expanded = muxSettingsExpanded,
-                onExpandedChange = { muxSettingsExpanded = it }
+                onExpandedChange = { muxSettingsExpanded = it },
+                icon = painterResource(R.drawable.ic_swap_24dp),
             )
             if (muxSettingsExpanded) {
                 SettingsSwitchItem(
@@ -569,7 +573,8 @@ fun SettingsScreen(
             CollapsiblePreferenceGroupHeader(
                 title = stringResource(R.string.title_observatory_settings),
                 expanded = observatorySettingsExpanded,
-                onExpandedChange = { observatorySettingsExpanded = it }
+                onExpandedChange = { observatorySettingsExpanded = it },
+                icon = painterResource(R.drawable.ic_globe_24dp),
             )
             if (observatorySettingsExpanded) {
                 SettingsEditItem(
@@ -621,7 +626,8 @@ fun SettingsScreen(
             CollapsiblePreferenceGroupHeader(
                 title = stringResource(R.string.title_advanced),
                 expanded = advancedSettingsExpanded,
-                onExpandedChange = { advancedSettingsExpanded = it }
+                onExpandedChange = { advancedSettingsExpanded = it },
+                icon = painterResource(R.drawable.ic_flash_on_24dp),
             )
             if (advancedSettingsExpanded) {
                 SettingsSwitchItem(
@@ -658,7 +664,8 @@ fun SettingsScreen(
             CollapsiblePreferenceGroupHeader(
                 title = stringResource(R.string.title_mode_settings),
                 expanded = modeSettingsExpanded,
-                onExpandedChange = { modeSettingsExpanded = it }
+                onExpandedChange = { modeSettingsExpanded = it },
+                icon = painterResource(R.drawable.ic_routing_24dp),
             )
             if (modeSettingsExpanded) {
                 SettingsListItem(

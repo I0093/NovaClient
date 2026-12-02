@@ -870,11 +870,20 @@ private fun NovaServerCard(
                         }
 
                         if (showPingChip) {
-                            val pingColor = when {
-                                isTestingPing -> colors.textSecondary
-                                pingMillis != null && pingMillis >= 0L -> colors.connectedGreen
-                                pingMillis != null && pingMillis < 0L -> colors.errorRed
-                                else -> colors.textSecondary
+                            val pingTier = resolvePingTier(pingMillis = pingMillis, isTesting = isTestingPing)
+                            val pingColor = when (pingTier) {
+                                PingTier.GOOD -> colors.connectedGreen
+                                PingTier.FAIR -> colors.connectingAmber
+                                PingTier.POOR -> colors.errorRed
+                                PingTier.NONE -> colors.textSecondary
+                            }
+                            val pingBg = when (pingTier) {
+                                PingTier.NONE -> colors.chipSurface.copy(alpha = 0.94f)
+                                else -> pingColor.copy(alpha = if (colors.isDark) 0.19f else 0.12f)
+                            }
+                            val pingBorder = when (pingTier) {
+                                PingTier.NONE -> colors.cardBorder
+                                else -> pingColor.copy(alpha = if (colors.isDark) 0.42f else 0.34f)
                             }
                             val pingText = when {
                                 isTestingPing -> stringResource(R.string.nova_ping_testing)
@@ -891,8 +900,8 @@ private fun NovaServerCard(
                                         onClick = onTestPing,
                                     ),
                                 shape = RoundedCornerShape(12.dp),
-                                color = colors.chipSurface.copy(alpha = 0.94f),
-                                border = BorderStroke(0.8.dp, colors.cardBorder),
+                                color = pingBg,
+                                border = BorderStroke(0.8.dp, pingBorder),
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -936,6 +945,21 @@ private fun NovaServerCard(
             }
         }
     }
+}
+
+internal enum class PingTier {
+    NONE,
+    GOOD,
+    FAIR,
+    POOR,
+}
+
+internal fun resolvePingTier(pingMillis: Long?, isTesting: Boolean): PingTier = when {
+    isTesting || pingMillis == null -> PingTier.NONE
+    pingMillis < 0L -> PingTier.POOR
+    pingMillis <= 150L -> PingTier.GOOD
+    pingMillis <= 300L -> PingTier.FAIR
+    else -> PingTier.POOR
 }
 
 @Composable

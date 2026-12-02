@@ -4,13 +4,16 @@ import com.v2ray.ang.AppConfig
 import com.v2ray.ang.dto.TrafficStatsSnapshot
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
+import com.v2ray.ang.handler.UpdateCheckerManager
 import com.v2ray.ang.ui.mobile.compose.containsPersianOrArabic
 import com.v2ray.ang.ui.mobile.main.MainStatus
+import com.v2ray.ang.vm.formatCoreVersionForDisplay
 import com.v2ray.ang.ui.mobile.main.component.ConnectVisualState
 import com.v2ray.ang.ui.mobile.main.component.CoreKind
 import com.v2ray.ang.ui.mobile.main.component.MainDestination
 import com.v2ray.ang.ui.mobile.main.component.MainMoreMenuAction
 import com.v2ray.ang.ui.mobile.main.component.NovaMainTab
+import com.v2ray.ang.ui.mobile.main.component.PingTier
 import com.v2ray.ang.ui.mobile.main.component.countryCodeToFlagEmoji
 import com.v2ray.ang.ui.mobile.main.component.extractProfileSpecs
 import com.v2ray.ang.ui.mobile.main.component.extractReliableFlagEmoji
@@ -18,6 +21,7 @@ import com.v2ray.ang.ui.mobile.main.component.formatDurationLatin
 import com.v2ray.ang.ui.mobile.main.component.formatSpeedLatin
 import com.v2ray.ang.ui.mobile.main.component.formatTrafficLatin
 import com.v2ray.ang.ui.mobile.main.component.resolveConnectVisualState
+import com.v2ray.ang.ui.mobile.main.component.resolvePingTier
 import com.v2ray.ang.ui.mobile.main.component.toLatinDigits
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -208,5 +212,35 @@ class NovaFormattersTest {
         assertEquals(0L, defaultStats.connectedAtMillis)
         assertEquals(0L, defaultStats.totalDownloadBytes)
         assertEquals(0L, defaultStats.totalUploadBytes)
+    }
+
+    @Test
+    fun versionDisplayStripsPatternihaPrefixAndPlayStoreUrisMatchPackageId() {
+        assertEquals(
+            "Xray 25.3.6 (Xray, Penetrates Everything.)",
+            formatCoreVersionForDisplay("patterniha/Xray 25.3.6 (Xray, Penetrates Everything.)"),
+        )
+        assertFalse(formatCoreVersionForDisplay("Patterniha/Xray 1.0").contains("patterniha", ignoreCase = true))
+
+        assertEquals(
+            "market://details?id=com.example.nova",
+            UpdateCheckerManager.playStoreMarketUri("com.example.nova"),
+        )
+        assertEquals(
+            "https://play.google.com/store/apps/details?id=com.example.nova",
+            UpdateCheckerManager.playStoreWebUri("com.example.nova"),
+        )
+    }
+
+    @Test
+    fun pingTierReflectsLatencyThresholds() {
+        assertEquals(PingTier.NONE, resolvePingTier(pingMillis = null, isTesting = false))
+        assertEquals(PingTier.NONE, resolvePingTier(pingMillis = 90L, isTesting = true))
+        assertEquals(PingTier.GOOD, resolvePingTier(pingMillis = 0L, isTesting = false))
+        assertEquals(PingTier.GOOD, resolvePingTier(pingMillis = 150L, isTesting = false))
+        assertEquals(PingTier.FAIR, resolvePingTier(pingMillis = 151L, isTesting = false))
+        assertEquals(PingTier.FAIR, resolvePingTier(pingMillis = 300L, isTesting = false))
+        assertEquals(PingTier.POOR, resolvePingTier(pingMillis = 301L, isTesting = false))
+        assertEquals(PingTier.POOR, resolvePingTier(pingMillis = -1L, isTesting = false))
     }
 }

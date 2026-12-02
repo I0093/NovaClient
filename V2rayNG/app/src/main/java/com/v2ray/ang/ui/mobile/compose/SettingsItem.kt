@@ -40,20 +40,37 @@ import androidx.compose.ui.unit.sp
 import com.v2ray.ang.R
 
 @Composable
-fun PreferenceGroupHeader(title: String, modifier: Modifier = Modifier) {
+fun PreferenceGroupHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    icon: Painter? = null,
+) {
     val colors = NovaTheme.colors
-    Text(
-        text = title.uppercase(),
-        style = MaterialTheme.typography.labelMedium.copy(
-            fontFamily = NovaTheme.fontFamilyFor(title),
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.8.sp,
-        ),
-        color = colors.textSecondary,
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 22.dp, end = 22.dp, top = 16.dp, bottom = 6.dp)
-    )
+            .padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) {
+            Icon(
+                painter = icon,
+                contentDescription = null,
+                tint = colors.textSecondary,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontFamily = NovaTheme.fontFamilyFor(title),
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+            ),
+            color = colors.textPrimary,
+        )
+    }
 }
 
 @Composable
@@ -61,24 +78,34 @@ fun CollapsiblePreferenceGroupHeader(
     title: String,
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    icon: Painter? = null,
 ) {
     val colors = NovaTheme.colors
     Row(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onExpandedChange(!expanded) }
-            .padding(start = 22.dp, end = 20.dp, top = 14.dp, bottom = 6.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        if (icon != null) {
+            Icon(
+                painter = icon,
+                contentDescription = null,
+                tint = colors.textSecondary,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+        }
         Text(
-            text = title.uppercase(),
-            style = MaterialTheme.typography.labelMedium.copy(
+            text = title,
+            style = MaterialTheme.typography.titleMedium.copy(
                 fontFamily = NovaTheme.fontFamilyFor(title),
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.8.sp,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
             ),
-            color = colors.textSecondary,
+            color = colors.textPrimary,
             modifier = Modifier.weight(1f)
         )
         Icon(
@@ -86,7 +113,7 @@ fun CollapsiblePreferenceGroupHeader(
             contentDescription = null,
             tint = colors.textSecondary,
             modifier = Modifier
-                .size(20.dp)
+                .size(22.dp)
                 .rotate(if (expanded) 180f else 0f)
         )
     }

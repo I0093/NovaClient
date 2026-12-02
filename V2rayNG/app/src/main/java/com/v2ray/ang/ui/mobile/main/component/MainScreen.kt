@@ -329,74 +329,85 @@ private fun NovaSettingsToolsCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp),
+            .padding(vertical = 4.dp),
     ) {
-        Text(
-            text = stringResource(R.string.nova_tools_section).uppercase(),
-            style = MaterialTheme.typography.labelMedium.copy(
-                color = colors.textSecondary,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.8.sp,
-            ),
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
-        )
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            color = colors.cardTranslucent,
-            border = BorderStroke(1.dp, colors.cardBorder),
-            shadowElevation = if (colors.isDark) 6.dp else 4.dp,
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                destinations.forEachIndexed { index, dest ->
-                    Row(
+            Icon(
+                painter = painterResource(R.drawable.ic_layers_24dp),
+                contentDescription = null,
+                tint = colors.textSecondary,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            val sectionTitle = stringResource(R.string.nova_tools_section)
+            Text(
+                text = sectionTitle,
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontFamily = NovaTheme.fontFamilyFor(sectionTitle),
+                    color = colors.textPrimary,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
+            )
+        }
+        val cardShape = RoundedCornerShape(22.dp)
+        destinations.forEach { dest ->
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                shape = cardShape,
+                color = colors.cardTranslucent,
+                border = BorderStroke(1.dp, colors.cardBorder),
+                shadowElevation = if (colors.isDark) 4.dp else 5.dp,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onNavigate(dest) }
+                        .padding(horizontal = 14.dp, vertical = 13.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onNavigate(dest) }
-                            .padding(horizontal = 16.dp, vertical = 13.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                            .size(36.dp)
+                            .clip(RoundedCornerShape(11.dp))
+                            .background(colors.accentChipBg),
+                        contentAlignment = Alignment.Center,
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(36.dp)
-                                .clip(RoundedCornerShape(11.dp))
-                                .background(colors.accentChipBg),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                painter = painterResource(dest.iconRes),
-                                contentDescription = null,
-                                tint = colors.accentChipFg,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            text = stringResource(dest.labelRes),
-                            modifier = Modifier.weight(1f),
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = colors.textPrimary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
                         Icon(
-                            painter = painterResource(R.drawable.ic_chevron_end_24dp),
+                            painter = painterResource(dest.iconRes),
                             contentDescription = null,
-                            tint = colors.textSecondary,
-                            modifier = Modifier.size(18.dp),
+                            tint = colors.accentChipFg,
+                            modifier = Modifier.size(19.dp),
                         )
                     }
-                    if (index < destinations.lastIndex) {
-                        HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 16.dp),
-                            thickness = 0.75.dp,
-                            color = colors.hairline,
-                        )
-                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    val destLabel = stringResource(dest.labelRes)
+                    Text(
+                        text = destLabel,
+                        modifier = Modifier.weight(1f),
+                        fontFamily = NovaTheme.fontFamilyFor(destLabel),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Icon(
+                        painter = painterResource(R.drawable.ic_chevron_end_24dp),
+                        contentDescription = null,
+                        tint = colors.textSecondary,
+                        modifier = Modifier.size(18.dp),
+                    )
                 }
             }
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(6.dp))
     }
 }
