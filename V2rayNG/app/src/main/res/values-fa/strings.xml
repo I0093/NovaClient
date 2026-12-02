@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">PattNG</string>
+    <string name="app_name" translatable="false">Nova Client</string>
     <string name="app_widget_name">تعویض</string>
     <string name="app_tile_name">تعویض</string>
     <string name="app_tile_first_use">برای اولین استفاده از این قابلیت، لطفاً ابتدا از داخل برنامه یک سرور اضافه کنید</string>
@@ -826,4 +826,37 @@
     <string name="action_more">بیشتر</string>
     <string name="action_clear">پاک کردن</string>
     <string name="connection_connected_tv">متصل است</string>
+
+    <string name="nav_home">خانه</string>
+    <string name="nav_configs">کانفیگ‌ها</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="action_connect">اتصال</string>
+    <string name="action_disconnect">قطع اتصال</string>
+    <string name="connection_connecting">در حال اتصال…</string>
+    <string name="connection_disconnecting">در حال قطع…</string>
+    <string name="connection_status_connected">متصل</string>
+    <string name="connection_status_disconnected">قطع</string>
+    <string name="nova_label_protocol">پروتکل</string>
+    <string name="nova_label_transport">ترنسپورت</string>
+    <string name="nova_label_security">امنیت</string>
+    <string name="nova_label_core">هسته</string>
+    <string name="nova_label_ping">پینگ</string>
+    <string name="nova_label_connection_time">مدت اتصال</string>
+    <string name="nova_label_download">دانلود</string>
+    <string name="nova_label_upload">آپلود</string>
+    <string name="nova_label_total_usage">مصرف کل (نشست)</string>
+    <string name="nova_label_downloaded">دانلودشده</string>
+    <string name="nova_label_uploaded">آپلودشده</string>
+    <string name="nova_label_current_config">کانفیگ فعلی</string>
+    <string name="nova_no_config_selected">کانفیگی انتخاب نشده</string>
+    <string name="nova_tap_to_select_config">برای انتخاب کانفیگ ضربه بزنید</string>
+    <string name="nova_unavailable">ناموجود</string>
+    <string name="nova_ping_testing">در حال تست…</string>
+    <string name="nova_ip_copied">IP کپی شد</string>
+    <string name="nova_add_config_title">افزودن کانفیگ</string>
+    <string name="nova_tools_section">ابزارها و اشتراک‌ها</string>
+    <string name="nova_acc_qr_scan">اسکن کد QR</string>
+    <string name="nova_acc_copy_ip">برای کپی IP نگه دارید</string>
+    <string name="nova_acc_test_ping">تست پینگ اتصال</string>
+    <string name="nova_empty_configs">هنوز کانفیگی نیست. برای افزودن + را بزنید.</string>
 </resources>

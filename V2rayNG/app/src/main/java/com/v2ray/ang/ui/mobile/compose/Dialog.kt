@@ -47,6 +47,7 @@ fun ConfirmDialog(
     message: String,
     confirmText: String = stringResource(R.string.action_ok),
     dismissText: String? = stringResource(R.string.action_cancel),
+    confirmColor: Color = Color.Unspecified,
     confirmIcon: @Composable (() -> Unit)? = null,
     messageTextAlign: TextAlign = TextAlign.Start,
     onConfirm: () -> Unit,
@@ -78,7 +79,7 @@ fun ConfirmDialog(
             ) {
                 confirmIcon?.invoke()
                 if (confirmIcon != null) Spacer(Modifier.width(8.dp))
-                Text(confirmText)
+                Text(confirmText, color = confirmColor)
             }
         },
         dismissButton = dismissText?.let { text ->
@@ -106,10 +107,12 @@ fun DeleteConfirmDialog(
         message = if (itemName.isNullOrBlank()) message else "$message\n\n$itemName",
         messageTextAlign = TextAlign.Center,
         confirmText = stringResource(R.string.action_delete),
+        confirmColor = NovaColors.ErrorRed,
         confirmIcon = {
             Icon(
                 painter = painterResource(R.drawable.ic_delete_24dp),
                 contentDescription = null,
+                tint = NovaColors.ErrorRed,
                 modifier = Modifier.size(18.dp)
             )
         },

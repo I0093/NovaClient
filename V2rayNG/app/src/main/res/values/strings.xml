@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">PattNG</string>
+    <string name="app_name" translatable="false">Nova Client</string>
+    <string name="app_subtitle" translatable="false">V2Ray / Xray Client</string>
     <string name="app_widget_name">Switch</string>
     <string name="app_tile_name">Switch</string>
     <string name="app_tile_first_use">Add a profile in the app before using this feature.</string>
@@ -835,4 +836,43 @@
     <string name="action_more">More</string>
     <string name="action_clear">Clear</string>
     <string name="connection_connected_tv">Connected</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_configs">Configs</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="connection_connecting">Connecting…</string>
+    <string name="connection_disconnecting">Disconnecting…</string>
+    <string name="connection_status_connected">Connected</string>
+    <string name="connection_status_disconnected">Disconnected</string>
+    <string name="nova_core_xray" translatable="false">Xray Core</string>
+    <string name="nova_core_aether" translatable="false">Aether Core</string>
+    <string name="nova_core_xray_short" translatable="false">Xray</string>
+    <string name="nova_core_aether_short" translatable="false">Aether</string>
+    <string name="nova_label_protocol">Protocol</string>
+    <string name="nova_label_transport">Transport</string>
+    <string name="nova_label_security">Security</string>
+    <string name="nova_label_core">Core</string>
+    <string name="nova_label_ip" translatable="false">IP</string>
+    <string name="nova_label_ping">Ping</string>
+    <string name="nova_label_connection_time">Connection Time</string>
+    <string name="nova_label_download">Download</string>
+    <string name="nova_label_upload">Upload</string>
+    <string name="nova_label_total_usage">Total Usage (Session)</string>
+    <string name="nova_label_downloaded">Downloaded</string>
+    <string name="nova_label_uploaded">Uploaded</string>
+    <string name="nova_label_current_config">Current Config</string>
+    <string name="nova_no_config_selected">No config selected</string>
+    <string name="nova_tap_to_select_config">Tap to choose a config</string>
+    <string name="nova_unavailable">Unavailable</string>
+    <string name="nova_ping_ms" translatable="false">%1$d ms</string>
+    <string name="nova_ping_testing">Testing…</string>
+    <string name="nova_ip_copied">IP copied</string>
+    <string name="nova_add_config_title">Add Config</string>
+    <string name="nova_tools_section">Tools &amp; Subscriptions</string>
+    <string name="nova_acc_qr_scan">Scan QR code</string>
+    <string name="nova_acc_copy_ip">Long-press to copy IP</string>
+    <string name="nova_acc_test_ping">Test connection ping</string>
+    <string name="nova_empty_configs">No configs yet. Tap + to add one.</string>
 </resources>

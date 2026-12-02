@@ -1,0 +1,609 @@
+package com.v2ray.ang.ui.mobile.main.component
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.v2ray.ang.R
+import com.v2ray.ang.dto.LocateTarget
+import com.v2ray.ang.dto.entities.ProfileItem
+import com.v2ray.ang.ui.mobile.compose.AppTopBar
+import com.v2ray.ang.ui.mobile.compose.NovaColors
+import com.v2ray.ang.ui.mobile.compose.ReorderableGridItem
+import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
+import com.v2ray.ang.ui.mobile.main.MainAction
+import com.v2ray.ang.ui.mobile.main.MainUiState
+import com.v2ray.ang.vm.MainViewModel
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
+import sh.calvin.reorderable.ReorderableItem
+import sh.calvin.reorderable.rememberReorderableLazyGridState
+
+@Composable
+fun NovaConfigsScreen(
+    mainViewModel: MainViewModel,
+    uiState: MainUiState,
+    isLoading: Boolean,
+    showSearch: Boolean,
+    onSearchToggle: (Boolean) -> Unit,
+    onOpenAddConfig: () -> Unit,
+    onMoreMenuAction: (MainMoreMenuAction) -> Unit,
+    onOpenSubscriptions: () -> Unit,
+    onShareOrMoreServer: (String, ProfileItem) -> Unit,
+    onAction: (MainAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val groups = uiState.groups
+    val scope = rememberCoroutineScope()
+    val latestGroups by rememberUpdatedState(groups)
+
+    val pagerState = rememberPagerState(
+        initialPage = 0,
+        pageCount = { groups.size.coerceAtLeast(1) },
+    )
+
+    LaunchedEffect(groups, uiState.selectedGroupId) {
+        if (groups.isEmpty()) return@LaunchedEffect
+        val selectedIndex = groups.indexOfFirst { it.id == uiState.selectedGroupId }
+            .takeIf { it >= 0 } ?: 0
+        if (!pagerState.isScrollInProgress && pagerState.settledPage != selectedIndex) {
+            pagerState.scrollToPage(selectedIndex)
+        }
+    }
+
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.settledPage }
+            .distinctUntilChanged()
+            .collect { page ->
+                val currentGroups = latestGroups
+                if (page in currentGroups.indices) {
+                    onAction(MainAction.SelectGroup(currentGroups[page].id))
+                }
+            }
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(NovaColors.Background),
+    ) {
+        NovaConfigsTopBar(
+            isLoading = isLoading,
+            showSearch = showSearch,
+            searchQuery = uiState.searchQuery,
+            onSearchQueryChange = { onAction(MainAction.Search(it)) },
+            onSearchClose = {
+                onAction(MainAction.Search(""))
+                onSearchToggle(false)
+            },
+            onSearchOpen = { onSearchToggle(true) },
+            onOpenAddConfig = onOpenAddConfig,
+            onMoreMenuAction = onMoreMenuAction,
+            onOpenSubscriptions = onOpenSubscriptions,
+        )
+
+        AnimatedVisibility(visible = uiState.isTesting) {
+            val statusText = toLatinDigits(mainViewModel.formatStatus(uiState.status))
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                shape = RoundedCornerShape(16.dp),
+                color = NovaColors.PeachSurface,
+                border = BorderStroke(1.dp, NovaColors.BrandOrange.copy(alpha = 0.25f)),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = statusText,
+                        modifier = Modifier.weight(1f),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = NovaColors.NavyText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    TextButton(onClick = { onAction(MainAction.CancelTesting) }) {
+                        Text(
+                            text = stringResource(R.string.action_cancel),
+                            color = NovaColors.ErrorRed,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+            }
+        }
+
+        if (groups.size > 1) {
+            GroupTabBar(
+                groups = groups,
+                selectedTabIndex = pagerState.currentPage.coerceIn(0, groups.lastIndex),
+                mainViewModel = mainViewModel,
+                onTabClick = { targetIndex ->
+                    scope.launch {
+                        pagerState.navigateToPageOptimized(
+                            targetPage = targetIndex,
+                            animateAdjacentPage = true,
+                        )
+                    }
+                },
+            )
+        }
+
+        if (groups.isNotEmpty()) {
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                userScrollEnabled = true,
+                beyondViewportPageCount = 1,
+                key = { page -> groups.getOrNull(page)?.id ?: "group-page-$page" },
+            ) { page ->
+                val group = groups.getOrNull(page) ?: return@HorizontalPager
+                NovaConfigsGridPage(
+                    groupId = group.id,
+                    mainViewModel = mainViewModel,
+                    selectedGuid = uiState.selectedGuid,
+                    locateTarget = uiState.locateTarget,
+                    searchQuery = uiState.searchQuery,
+                    onSelectServer = { guid -> onAction(MainAction.SelectServer(guid)) },
+                    onMoreServer = onShareOrMoreServer,
+                    onLocateHandled = { target -> onAction(MainAction.LocateHandled(target)) },
+                    onMoveServer = { from, to ->
+                        onAction(MainAction.MoveServer(group.id, from, to))
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun NovaConfigsTopBar(
+    isLoading: Boolean,
+    showSearch: Boolean,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    onSearchClose: () -> Unit,
+    onSearchOpen: () -> Unit,
+    onOpenAddConfig: () -> Unit,
+    onMoreMenuAction: (MainMoreMenuAction) -> Unit,
+    onOpenSubscriptions: () -> Unit,
+) {
+    var showMenu by remember { mutableStateOf(false) }
+    val moreMenuScrollState = rememberScrollState()
+    val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val navBarHeight = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val maxMenuHeight = LocalConfiguration.current.screenHeightDp.dp - statusBarHeight - navBarHeight - 20.dp
+
+    if (showSearch) {
+        AppTopBar(
+            title = stringResource(R.string.nav_configs),
+            onBackClick = onSearchClose,
+            isLoading = isLoading,
+            isSearchActive = true,
+            searchQuery = searchQuery,
+            onSearchQueryChange = onSearchQueryChange,
+            onSearchClose = onSearchClose,
+            searchPlaceholder = stringResource(R.string.menu_item_search),
+        )
+        return
+    }
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.nav_configs),
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.Bold,
+                    color = NovaColors.NavyText,
+                ),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ConfigsHeaderButton(
+                    iconRes = R.drawable.ic_search_24dp,
+                    contentDescription = stringResource(R.string.acc_search),
+                    onClick = onSearchOpen,
+                )
+                ConfigsHeaderButton(
+                    iconRes = R.drawable.ic_add_24dp,
+                    contentDescription = stringResource(R.string.acc_add),
+                    onClick = onOpenAddConfig,
+                )
+                Box(modifier = Modifier.wrapContentSize(Alignment.TopEnd)) {
+                    ConfigsHeaderButton(
+                        iconRes = R.drawable.ic_more_vert_24dp,
+                        contentDescription = stringResource(R.string.acc_more),
+                        onClick = { showMenu = true },
+                    )
+                    DropdownMenu(
+                        expanded = showMenu,
+                        onDismissRequest = { showMenu = false },
+                        scrollState = moreMenuScrollState,
+                        containerColor = NovaColors.Card,
+                        modifier = Modifier
+                            .heightIn(max = maxMenuHeight)
+                            .verticalScrollbar(moreMenuScrollState),
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.title_sub_setting)) },
+                            leadingIcon = {
+                                Icon(painterResource(R.drawable.ic_subscriptions_24dp), contentDescription = null)
+                            },
+                            onClick = {
+                                showMenu = false
+                                onOpenSubscriptions()
+                            },
+                        )
+                        HorizontalDivider(color = NovaColors.CardBorder)
+                        MoreMenuContent { action ->
+                            showMenu = false
+                            onMoreMenuAction(action)
+                        }
+                    }
+                }
+            }
+        }
+        AnimatedVisibility(visible = isLoading) {
+            LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth(),
+                color = NovaColors.BrandOrange,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ConfigsHeaderButton(
+    iconRes: Int,
+    contentDescription: String,
+    onClick: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier
+            .size(38.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(12.dp),
+        color = NovaColors.Card,
+        border = BorderStroke(1.dp, NovaColors.CardBorder),
+        shadowElevation = 1.dp,
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = contentDescription,
+                tint = NovaColors.NavyText,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun NovaConfigsGridPage(
+    groupId: String,
+    mainViewModel: MainViewModel,
+    selectedGuid: String?,
+    locateTarget: LocateTarget?,
+    searchQuery: String,
+    onSelectServer: (String) -> Unit,
+    onMoreServer: (String, ProfileItem) -> Unit,
+    onLocateHandled: (LocateTarget) -> Unit,
+    onMoveServer: (String, String) -> Unit,
+) {
+    val groupStateFlow = remember(groupId) { mainViewModel.serverGroupState(groupId) }
+    val groupState by groupStateFlow.collectAsStateWithLifecycle()
+    val rows = groupState.rows
+    val canReorder = groupState.canReorder(groupId, searchQuery)
+    val groupLocateTarget = locateTarget?.takeIf { it.groupId == groupId }
+    val gridState = rememberLazyGridState()
+
+    val reorderableGridState = if (canReorder) {
+        rememberReorderableLazyGridState(gridState) { from, to ->
+            val fromKey = from.key
+            val toKey = to.key
+            if (fromKey is String && toKey is String) {
+                onMoveServer(fromKey, toKey)
+            }
+        }
+    } else {
+        null
+    }
+
+    GridLocateEffect(groupLocateTarget, rows, gridState) {
+        groupLocateTarget?.let(onLocateHandled)
+    }
+
+    if (rows.isEmpty()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Surface(
+                shape = RoundedCornerShape(22.dp),
+                color = NovaColors.Card,
+                border = BorderStroke(1.dp, NovaColors.CardBorder),
+            ) {
+                Text(
+                    text = stringResource(R.string.nova_empty_configs),
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp),
+                    color = NovaColors.MutedText,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+        return
+    }
+
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        state = gridState,
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScrollbar(gridState),
+        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        itemsIndexed(items = rows, key = { _, item -> item.guid }) { _, row ->
+            val cardContent: @Composable () -> Unit = {
+                NovaConfigGridCard(
+                    row = row,
+                    isSelected = row.guid == selectedGuid,
+                    onSelect = { onSelectServer(row.guid) },
+                    onMore = { onMoreServer(row.guid, row.profile) },
+                )
+            }
+            if (canReorder && reorderableGridState != null) {
+                ReorderableItem(reorderableGridState, key = row.guid) { isDragging ->
+                    ReorderableGridItem(scope = this, isDragging = isDragging) {
+                        cardContent()
+                    }
+                }
+            } else {
+                cardContent()
+            }
+        }
+    }
+}
+
+@Composable
+private fun GridLocateEffect(
+    target: LocateTarget?,
+    rows: List<ServerRowUiModel>,
+    state: LazyGridState,
+    onHandled: () -> Unit,
+) {
+    if (target == null) return
+    LaunchedEffect(target, rows) {
+        val index = rows.indexOfFirst { it.guid == target.serverGuid }
+        if (index < 0) return@LaunchedEffect
+        val offset = if (index == 0) 0 else -state.layoutInfo.viewportSize.height / 3
+        state.scrollToItem(index, offset)
+        onHandled()
+    }
+}
+
+@Composable
+private fun NovaConfigGridCard(
+    row: ServerRowUiModel,
+    isSelected: Boolean,
+    onSelect: () -> Unit,
+    onMore: () -> Unit,
+) {
+    val flag = remember(row.profile.remarks) { extractReliableFlagEmoji(row.profile.remarks) }
+    val selectedStateDescription = if (isSelected) stringResource(R.string.acc_selected_server) else null
+    val testResult = if (row.testDelayMillis == 0L) {
+        ""
+    } else {
+        toLatinDigits(stringResource(R.string.server_test_delay_value, row.testDelayMillis))
+    }
+
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .semantics {
+                if (selectedStateDescription != null) {
+                    stateDescription = selectedStateDescription
+                }
+            }
+            .clickable(onClick = onSelect),
+        shape = RoundedCornerShape(20.dp),
+        color = if (isSelected) NovaColors.PeachSurface.copy(alpha = 0.45f) else NovaColors.Card,
+        border = BorderStroke(
+            width = if (isSelected) 1.6.dp else 1.dp,
+            color = if (isSelected) NovaColors.BrandOrange else NovaColors.CardBorder,
+        ),
+        shadowElevation = if (isSelected) 3.dp else 1.dp,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 12.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (flag != null) {
+                    Text(text = flag, fontSize = 15.sp)
+                    Spacer(modifier = Modifier.width(5.dp))
+                }
+                Text(
+                    text = row.remarks,
+                    modifier = Modifier.weight(1f),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = NovaColors.NavyText,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                IconButton(
+                    onClick = onMore,
+                    modifier = Modifier.size(30.dp),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_more_vert_24dp),
+                        contentDescription = stringResource(R.string.acc_more),
+                        tint = NovaColors.MutedText,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(end = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (row.subscriptionBadge.isNotBlank()) {
+                    Box(
+                        modifier = Modifier
+                            .size(20.dp)
+                            .clip(CircleShape)
+                            .background(NovaColors.PeachChip),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = row.subscriptionBadge.uppercase(),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = NovaColors.BrandOrange,
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(5.dp))
+                }
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Text(
+                        text = toLatinDigits(row.statistics),
+                        modifier = Modifier.weight(1f),
+                        fontSize = 11.sp,
+                        color = NovaColors.MutedText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(end = 6.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(NovaColors.PeachSurface)
+                        .padding(horizontal = 7.dp, vertical = 3.dp),
+                ) {
+                    Text(
+                        text = row.typeDescription,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = NovaColors.BrandOrange,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (testResult.isNotEmpty()) {
+                    Spacer(modifier = Modifier.width(6.dp))
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Text(
+                            text = testResult,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (row.testDelayMillis < 0L) NovaColors.ErrorRed else NovaColors.ConnectedGreen,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}

@@ -82,7 +82,10 @@ fun SettingsScreen(
     viewModel: SettingsViewModel,
     onBackClick: () -> Unit,
     onModeHelpClicked: () -> Unit,
-    onSystemVpnSettingsClicked: () -> Unit
+    onSystemVpnSettingsClicked: () -> Unit,
+    showTopBar: Boolean = true,
+    includeNavigationBarsSpacer: Boolean = true,
+    topSection: (@Composable () -> Unit)? = null,
 ) {
     val scrollState = rememberScrollState()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
@@ -201,11 +204,13 @@ fun SettingsScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         topBar = {
-            AppTopBar(
-                title = stringResource(R.string.title_settings),
-                onBackClick = onBackClick,
-                isLoading = isLoading
-            )
+            if (showTopBar) {
+                AppTopBar(
+                    title = stringResource(R.string.title_settings),
+                    onBackClick = onBackClick,
+                    isLoading = isLoading
+                )
+            }
         }
     ) { innerPadding ->
         Column(
@@ -215,6 +220,7 @@ fun SettingsScreen(
                 .verticalScrollbar(scrollState)
                 .verticalScroll(scrollState)
         ) {
+            topSection?.invoke()
             CollapsiblePreferenceGroupHeader(
                 title = stringResource(R.string.title_ui_settings),
                 expanded = uiSettingsExpanded,
@@ -687,7 +693,9 @@ fun SettingsScreen(
             }
 
             Spacer(modifier = Modifier.height(24.dp))
-            NavigationBarsSpacer()
+            if (includeNavigationBarsSpacer) {
+                NavigationBarsSpacer()
+            }
         }
     }
 }
