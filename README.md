@@ -24,14 +24,14 @@ Requirements: Android Studio with JDK 17+ and Android SDK 37.1.
 The native libraries are prebuilt; no Rust/Go/NDK build is needed:
 
 1. Download `libv2ray.aar` from the AndroidLibXrayLite releases and place it in `V2rayNG/app/libs/`.
-2. Extract the five `.so` files from `lib/arm64-v8a/` of the official PattNG arm64 APK into `V2rayNG/app/libs/arm64-v8a/`.
+2. Place the required native `.so` libraries in `V2rayNG/app/libs/arm64-v8a/`.
 3. Build: `./gradlew :app:assemblePlaystoreDebug` and run tests with `./gradlew :app:testPlaystoreDebugUnitTest`.
 
-## License and credits
+## License
 
 Nova Client is licensed under the [GNU General Public License v3.0](LICENSE).
 
-It is based on [PattNG](https://github.com/patterniha/PattNG) by patterniha, which is based on [v2rayNG](https://github.com/2dust/v2rayNG) by 2dust, and uses the [Xray-core](https://github.com/XTLS/Xray-core) engine. Third-party components and their licenses are listed in the app under About → Open Source Licenses. All credit for the original work belongs to its authors; Nova Client's own contributions are its interface design and Persian-first experience.
+Nova Client uses the Xray-core engine. Third-party components and their licenses are listed in the app under About → Open Source Licenses and in the source notices.
 
 ---
 
@@ -45,6 +45,6 @@ Nova Client فقط یک کلاینت است و سرور یا اشتراک ارا
 
 بدون حساب کاربری، تبلیغات، آمارگیری و ردیابی. کانفیگ‌ها روی گوشی شما می‌مانند. سیاست حریم خصوصی در فایل PRIVACY.md است.
 
-## مجوز و اعتبار
+## مجوز
 
-Nova Client تحت مجوز GPL-3.0 منتشر می‌شود و بر پایه PattNG (از patterniha) و v2rayNG (از 2dust) و هسته Xray ساخته شده است. اعتبار کار اصلی از آنِ سازندگان آن‌هاست؛ سهم Nova Client طراحی رابط کاربری و تجربه فارسی‌محور آن است.
+Nova Client تحت مجوز GPL-3.0 منتشر می‌شود و از هسته Xray استفاده می‌کند. اجزای شخص ثالث و مجوزهایشان در برنامه در بخش About → Open Source Licenses و در اعلان‌های سورس آمده است.
