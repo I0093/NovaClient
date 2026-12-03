@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
@@ -47,9 +49,9 @@ enum class NovaMainTab(
     @StringRes val labelRes: Int,
     val iconSize: Dp,
 ) {
-    HOME(R.drawable.ic_home_nova, R.string.nav_home, 24.dp),
-    CONFIGS(R.drawable.ic_configs_nova, R.string.nav_configs, 24.dp),
-    SETTINGS(R.drawable.ic_settings_nova, R.string.nav_settings, 24.dp),
+    HOME(R.drawable.ic_home_nova, R.string.nav_home, 22.dp),
+    CONFIGS(R.drawable.ic_configs_nova, R.string.nav_configs, 22.dp),
+    SETTINGS(R.drawable.ic_settings_nova, R.string.nav_settings, 22.dp),
 }
 
 @Composable
@@ -72,6 +74,7 @@ fun NovaBottomBar(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
+                .height(68.dp)
                 .shadow(
                     elevation = 14.dp,
                     shape = containerShape,
@@ -84,8 +87,8 @@ fun NovaBottomBar(
         ) {
             Row(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .fillMaxSize()
+                    .padding(horizontal = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -93,44 +96,52 @@ fun NovaBottomBar(
                     val selected = tab == selectedTab
                     val tint = if (selected) colors.navActiveContent else colors.textSecondary
                     val pillColor = if (selected) colors.navActivePill else Color.Transparent
-                    val itemShape = RoundedCornerShape(22.dp)
+                    val pillShape = RoundedCornerShape(28.dp)
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(itemShape)
-                            .background(pillColor)
+                            .fillMaxHeight()
+                            .clip(pillShape)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = ripple(bounded = true),
                                 role = Role.Tab,
                                 onClick = { onSelectTab(tab) },
-                            )
-                            .padding(vertical = 8.dp),
+                            ),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center,
+                        Box(
+                            modifier = Modifier
+                                .height(56.dp)
+                                .clip(pillShape)
+                                .background(pillColor)
+                                .padding(horizontal = 20.dp),
+                            contentAlignment = Alignment.Center,
                         ) {
-                            Icon(
-                                painter = painterResource(tab.iconRes),
-                                contentDescription = stringResource(tab.labelRes),
-                                tint = tint,
-                                modifier = Modifier.size(tab.iconSize),
-                            )
-                            Spacer(modifier = Modifier.height(3.dp))
-                            Text(
-                                text = stringResource(tab.labelRes),
-                                color = tint,
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontFamily = NovaTheme.uiFontFamily,
-                                    fontSize = 11.sp,
-                                    lineHeight = 14.sp,
-                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center,
+                            ) {
+                                Icon(
+                                    painter = painterResource(tab.iconRes),
+                                    contentDescription = stringResource(tab.labelRes),
+                                    tint = tint,
+                                    modifier = Modifier.size(tab.iconSize),
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = stringResource(tab.labelRes),
+                                    color = tint,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontFamily = NovaTheme.uiFontFamily,
+                                        fontSize = 11.sp,
+                                        lineHeight = 13.sp,
+                                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
                     }
                 }

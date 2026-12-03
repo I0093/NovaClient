@@ -283,10 +283,10 @@ class NovaFormattersTest {
     @Test
     fun bottomNavTabsUseExpectedNovaIconsAndSizes() {
         assertEquals(R.drawable.ic_home_nova, NovaMainTab.HOME.iconRes)
-        assertEquals(24.dp, NovaMainTab.HOME.iconSize)
+        assertEquals(22.dp, NovaMainTab.HOME.iconSize)
         assertEquals(R.drawable.ic_configs_nova, NovaMainTab.CONFIGS.iconRes)
-        assertEquals(24.dp, NovaMainTab.CONFIGS.iconSize)
+        assertEquals(22.dp, NovaMainTab.CONFIGS.iconSize)
         assertEquals(R.drawable.ic_settings_nova, NovaMainTab.SETTINGS.iconRes)
-        assertEquals(24.dp, NovaMainTab.SETTINGS.iconSize)
+        assertEquals(22.dp, NovaMainTab.SETTINGS.iconSize)
     }
 }
