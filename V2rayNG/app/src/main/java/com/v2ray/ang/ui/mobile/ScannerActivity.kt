@@ -197,8 +197,8 @@ fun ScannerScreen(
                         ) {
                             Icon(
                                 painterResource(
-                                    if (torchEnabled) R.drawable.ic_flash_on_scanner
-                                    else R.drawable.ic_flash_off_scanner
+                                    if (torchEnabled) R.drawable.ic_flash_off_scanner
+                                    else R.drawable.ic_flash_on_scanner
                                 ),
                                 contentDescription = stringResource(
                                     if (torchEnabled) R.string.acc_turn_torch_off

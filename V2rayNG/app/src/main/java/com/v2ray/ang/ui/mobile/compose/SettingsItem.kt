@@ -401,7 +401,7 @@ fun SettingsListItem(
     var showDialog by remember { mutableStateOf(false) }
     val options = entries.zip(values)
     val selectedOption = options.find { it.second == selectedValue } ?: options.firstOrNull()
-    val summary = selectedOption?.first.orEmpty()
+    val summary = selectedOption?.first?.let(::formatOptionDisplayLabel).orEmpty()
 
     SettingsItemRow(
         icon = icon,
@@ -420,7 +420,7 @@ fun SettingsListItem(
         SelectListDialog(
             title = title,
             options = options,
-            optionText = { it.first },
+            optionText = { formatOptionDisplayLabel(it.first) },
             selectedOption = selectedOption,
             onSelected = { option ->
                 showDialog = false

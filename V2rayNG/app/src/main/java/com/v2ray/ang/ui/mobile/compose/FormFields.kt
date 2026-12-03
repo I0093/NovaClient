@@ -209,6 +209,7 @@ fun FormDropdownField(
     val visibleOptions = remember(value, options, editable) {
         if (editable) filterDropdownOptions(options, value) else options
     }
+    val displayValue = if (!editable) formatDropdownDisplay(value) else value
 
     ExposedDropdownMenuBox(
         expanded = expanded,
@@ -224,7 +225,7 @@ fun FormDropdownField(
             .padding(horizontal = 16.dp, vertical = 4.dp)
     ) {
         OutlinedTextField(
-            value = value,
+            value = displayValue,
             onValueChange = {
                 if (editable) {
                     onValueChange(it)
@@ -326,12 +327,13 @@ fun FormDropdownField(
             }
             visibleOptions.forEach { option ->
                 val isSelected = option == value
+                val displayOption = if (!editable) formatDropdownDisplay(option) else option
                 DropdownMenuItem(
                     text = {
                         Text(
-                            text = option,
+                            text = displayOption,
                             style = NovaTheme.optionTextStyle(
-                                text = option,
+                                text = displayOption,
                                 selected = isSelected,
                                 baseStyle = MaterialTheme.typography.bodyLarge,
                                 color = colors.textPrimary,
@@ -373,5 +375,28 @@ internal fun filterDropdownOptions(options: List<String>, query: String): List<S
  * PattNG: whether a dropdown's menu has anything to list, its default entry or an option [visibleOptions] keeps. A tap
  * opens no empty menu, as typing never does.
  */
+private val HUMAN_READABLE_LOWERCASE_OPTIONS = setOf(
+    "auto",
+    "none",
+    "zero",
+    "plain",
+    "default",
+    "reject",
+    "allow",
+    "skip",
+    "warn",
+    "error",
+    "info",
+    "debug",
+    "warning",
+)
+
+private fun formatDropdownDisplay(option: String): String =
+    if (option in HUMAN_READABLE_LOWERCASE_OPTIONS || option.contains(' ')) {
+        formatOptionDisplayLabel(option)
+    } else {
+        option
+    }
+
 internal fun dropdownHasEntries(visibleOptions: List<String>, defaultOption: String?): Boolean =
     defaultOption != null || visibleOptions.isNotEmpty()

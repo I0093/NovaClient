@@ -1,6 +1,7 @@
 package com.v2ray.ang.ui.mobile.compose
 
 import android.graphics.Bitmap
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -10,12 +11,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
@@ -24,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -43,7 +48,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import com.v2ray.ang.R
 
 @Composable
@@ -67,42 +75,142 @@ fun ConfirmDialog(
     }
 
     val colors = NovaTheme.colors
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = title?.let { { Text(it) } },
-        text = {
-            Text(
-                text = message,
-                modifier = Modifier.fillMaxWidth(),
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = messageTextAlign
-            )
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onConfirm(); onDismiss() },
-                modifier = Modifier.focusRequester(confirmFocusRequester)
+    val dialogShape = RoundedCornerShape(28.dp)
+    val isDestructive = confirmColor == colors.errorRed
+    val confirmBg = if (isDestructive) colors.errorRed.copy(alpha = 0.14f) else colors.lime
+    val confirmFg = if (isDestructive) colors.errorRed else colors.onLime
+
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = 16.dp,
+                    shape = dialogShape,
+                    ambientColor = colors.cardShadow,
+                    spotColor = colors.cardShadow,
+                ),
+            shape = dialogShape,
+            color = colors.cardElevated,
+            border = BorderStroke(1.dp, colors.cardBorder),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                confirmIcon?.invoke()
-                if (confirmIcon != null) Spacer(Modifier.width(8.dp))
-                Text(confirmText, color = confirmColor)
-            }
-        },
-        dismissButton = dismissText?.let { text ->
-            {
-                TextButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.focusRequester(dismissFocusRequester)
+                if (title != null) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontFamily = NovaTheme.fontFamilyFor(title),
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 16.sp,
+                        ),
+                        color = colors.textPrimary,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (message.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = message,
+                            style = NovaTheme.displayedValueStyle(
+                                text = message,
+                                isSelectedValue = true,
+                                baseStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.5.sp),
+                                color = colors.textSecondary,
+                            ),
+                            textAlign = messageTextAlign,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                } else {
+                    Text(
+                        text = message,
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontFamily = NovaTheme.fontFamilyFor(message),
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 16.sp,
+                        ),
+                        color = colors.textPrimary,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(18.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(text)
+                    dismissText?.let { text ->
+                        Surface(
+                            onClick = onDismiss,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .focusRequester(dismissFocusRequester),
+                            shape = CircleShape,
+                            color = colors.chipSurface,
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = text,
+                                    style = MaterialTheme.typography.labelLarge.copy(
+                                        fontFamily = NovaTheme.fontFamilyFor(text),
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 14.sp,
+                                    ),
+                                    color = colors.textPrimary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
+                    Surface(
+                        onClick = { onConfirm(); onDismiss() },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .focusRequester(confirmFocusRequester),
+                        shape = CircleShape,
+                        color = confirmBg,
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            confirmIcon?.invoke()
+                            if (confirmIcon != null) Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = confirmText,
+                                style = MaterialTheme.typography.labelLarge.copy(
+                                    fontFamily = NovaTheme.fontFamilyFor(confirmText),
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 14.sp,
+                                ),
+                                color = confirmFg,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
                 }
             }
-        },
-        containerColor = colors.cardElevated,
-        titleContentColor = colors.textPrimary,
-        textContentColor = colors.textSecondary,
-        shape = RoundedCornerShape(24.dp),
-    )
+        }
+    }
 }
 
 @Composable
@@ -113,8 +221,10 @@ fun DeleteConfirmDialog(
     itemName: String? = null,
 ) {
     val errorColor = NovaTheme.colors.errorRed
+    val hasItemName = !itemName.isNullOrBlank()
     ConfirmDialog(
-        message = if (itemName.isNullOrBlank()) message else "$message\n\n$itemName",
+        title = if (hasItemName) message else null,
+        message = if (hasItemName) itemName.orEmpty() else message,
         messageTextAlign = TextAlign.Center,
         confirmText = stringResource(R.string.action_delete),
         confirmColor = errorColor,

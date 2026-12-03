@@ -6,6 +6,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -97,14 +98,16 @@ fun NovaBottomBar(
                     val tint = if (selected) colors.navActiveContent else colors.textSecondary
                     val pillColor = if (selected) colors.navActivePill else Color.Transparent
                     val pillShape = RoundedCornerShape(28.dp)
+                    val interactionSource = remember { MutableInteractionSource() }
+                    val pressed = interactionSource.collectIsPressedAsState().value
+                    val pressTint = if (pressed && !selected) colors.textSecondary.copy(alpha = 0.08f) else Color.Transparent
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(pillShape)
                             .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = ripple(bounded = true),
+                                interactionSource = interactionSource,
+                                indication = null,
                                 role = Role.Tab,
                                 onClick = { onSelectTab(tab) },
                             ),
@@ -115,6 +118,7 @@ fun NovaBottomBar(
                                 .height(56.dp)
                                 .clip(pillShape)
                                 .background(pillColor)
+                                .background(pressTint)
                                 .padding(horizontal = 20.dp),
                             contentAlignment = Alignment.Center,
                         ) {

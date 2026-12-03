@@ -135,6 +135,15 @@ private fun buildNovaTypography(fontFamily: FontFamily): Typography = Typography
     ),
 )
 
+internal fun formatOptionDisplayLabel(label: String): String {
+    if (label.isEmpty()) return label
+    val first = label[0]
+    if (first !in 'a'..'z') return label
+    if (label.contains("://") || label.contains('/')) return label
+    if (!label.contains(' ') && label.contains('.')) return label
+    return first.uppercaseChar() + label.substring(1)
+}
+
 internal fun containsPersianOrArabic(text: String): Boolean {
     for (ch in text) {
         val code = ch.code

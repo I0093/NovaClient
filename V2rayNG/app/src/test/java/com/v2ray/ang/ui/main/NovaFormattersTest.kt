@@ -8,6 +8,7 @@ import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.handler.UpdateCheckerManager
 import com.v2ray.ang.ui.mobile.compose.containsPersianOrArabic
+import com.v2ray.ang.ui.mobile.compose.formatOptionDisplayLabel
 import com.v2ray.ang.ui.mobile.compose.isNumericOrIpText
 import com.v2ray.ang.ui.mobile.main.MainStatus
 import com.v2ray.ang.vm.formatCoreVersionForDisplay
@@ -288,5 +289,17 @@ class NovaFormattersTest {
         assertEquals(22.dp, NovaMainTab.CONFIGS.iconSize)
         assertEquals(R.drawable.ic_settings_nova, NovaMainTab.SETTINGS.iconRes)
         assertEquals(22.dp, NovaMainTab.SETTINGS.iconSize)
+    }
+
+    @Test
+    fun optionDisplayLabelCapitalizesHumanLabelsOnly() {
+        assertEquals("Auto", formatOptionDisplayLabel("auto"))
+        assertEquals("Warn", formatOptionDisplayLabel("warn"))
+        assertEquals("Reject", formatOptionDisplayLabel("reject"))
+        assertEquals("Bridgedb and public relays", formatOptionDisplayLabel("bridgedb and public relays"))
+        assertEquals("10.10.14.x", formatOptionDisplayLabel("10.10.14.x"))
+        assertEquals("cloudflare-ech.com", formatOptionDisplayLabel("cloudflare-ech.com"))
+        assertEquals("udp://1.1.1.1", formatOptionDisplayLabel("udp://1.1.1.1"))
+        assertEquals("http/1.1", formatOptionDisplayLabel("http/1.1"))
     }
 }
