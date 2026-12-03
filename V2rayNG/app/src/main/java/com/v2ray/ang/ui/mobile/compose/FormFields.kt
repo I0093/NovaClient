@@ -5,9 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenu
@@ -15,9 +13,7 @@ import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,9 +23,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
@@ -55,24 +51,38 @@ fun FormTextField(
         OutlinedTextField(
             value = value,
             onValueChange = onValueChange,
-            label = { Text(label) },
-            placeholder = placeholder?.let { { Text(it) } },
+            label = {
+                Text(
+                    text = label,
+                    fontFamily = NovaTheme.fontFamilyFor(label),
+                    fontWeight = FontWeight.SemiBold,
+                )
+            },
+            placeholder = placeholder?.let {
+                {
+                    Text(
+                        text = it,
+                        fontFamily = NovaTheme.fontFamilyFor(it),
+                    )
+                }
+            },
             isError = isError,
-            supportingText = supportingText?.let { { Text(it) } },
+            supportingText = supportingText?.let {
+                {
+                    Text(
+                        text = it,
+                        fontFamily = NovaTheme.fontFamilyFor(it),
+                    )
+                }
+            },
             trailingIcon = trailingIcon,
             singleLine = false,
             maxLines = maxLines,
             enabled = enabled,
+            textStyle = NovaTheme.fieldTextStyle(value, keyboardType),
+            shape = NovaFieldShape,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                cursorColor = MaterialTheme.colorScheme.secondary,
-                selectionColors = TextSelectionColors(
-                    handleColor = MaterialTheme.colorScheme.secondary,
-                    backgroundColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)
-                )
-            ),
+            colors = novaOutlinedTextFieldColors(),
             modifier = Modifier.fillMaxWidth().then(LocalEditorFocus.current?.target() ?: Modifier)
         )
     }
@@ -127,20 +137,34 @@ fun FormDropdownField(
             },
             readOnly = !editable,
             enabled = enabled,
-            label = { Text(label) },
-            placeholder = { if (placeholder != null) Text(placeholder) },
-            supportingText = supportingText?.let { { Text(it) } },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                cursorColor = MaterialTheme.colorScheme.secondary,
-                selectionColors = TextSelectionColors(
-                    handleColor = MaterialTheme.colorScheme.secondary,
-                    backgroundColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)
+            label = {
+                Text(
+                    text = label,
+                    fontFamily = NovaTheme.fontFamilyFor(label),
+                    fontWeight = FontWeight.SemiBold,
                 )
-            ),
+            },
+            placeholder = placeholder?.let {
+                {
+                    Text(
+                        text = it,
+                        fontFamily = NovaTheme.fontFamilyFor(it),
+                    )
+                }
+            },
+            supportingText = supportingText?.let {
+                {
+                    Text(
+                        text = it,
+                        fontFamily = NovaTheme.fontFamilyFor(it),
+                    )
+                }
+            },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            textStyle = NovaTheme.fieldTextStyle(value, keyboardType),
+            shape = NovaFieldShape,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            colors = novaOutlinedTextFieldColors(),
             modifier = Modifier
                 .then(LocalEditorFocus.current?.target() ?: Modifier)
                 .menuAnchor(
@@ -160,7 +184,7 @@ fun FormDropdownField(
             onDismissRequest = { expanded = false },
             modifier = Modifier.verticalScrollbar(menuScrollState),
             scrollState = menuScrollState,
-            shape = RoundedCornerShape(20.dp),
+            shape = NovaDropdownMenuShape,
             containerColor = colors.cardElevated,
             border = BorderStroke(1.dp, colors.cardBorder),
             tonalElevation = 0.dp,

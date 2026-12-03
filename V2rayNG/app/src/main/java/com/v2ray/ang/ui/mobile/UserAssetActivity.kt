@@ -8,14 +8,19 @@ import android.text.format.DateFormat
 import android.text.format.Formatter
 import androidx.activity.viewModels
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
@@ -23,7 +28,6 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -43,9 +47,11 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
@@ -59,8 +65,9 @@ import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
 import com.v2ray.ang.ui.mobile.compose.AppDropdownMenuItems
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
-import com.v2ray.ang.ui.mobile.compose.ItemDivider
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
+import com.v2ray.ang.ui.mobile.compose.NovaDropdownMenu
+import com.v2ray.ang.ui.mobile.compose.NovaListCard
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.SettingsListItem
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import com.v2ray.ang.util.LogUtil
@@ -222,8 +229,11 @@ internal fun UserAssetScreen(
     var showAddMenu by rememberSaveable { mutableStateOf(false) }
     var deleteTarget by rememberSaveable(stateSaver = AssetDeleteTarget.Saver) { mutableStateOf<AssetDeleteTarget?>(null) }
     val listState = rememberLazyListState()
+    val colors = NovaTheme.colors
+    val bottomBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     Scaffold(
+        containerColor = colors.background,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             AppTopBar(
@@ -235,10 +245,9 @@ internal fun UserAssetScreen(
                         IconButton(onClick = { showAddMenu = true }) {
                             Icon(painterResource(R.drawable.ic_add_24dp), contentDescription = stringResource(R.string.acc_add_asset))
                         }
-                        DropdownMenu(
+                        NovaDropdownMenu(
                             expanded = showAddMenu,
                             onDismissRequest = { showAddMenu = false },
-                            containerColor = MaterialTheme.colorScheme.surface,
                             offset = DpOffset(x = 0.dp, y = 0.dp),
                             modifier = Modifier.wrapContentWidth(Alignment.End)
                         ) {
@@ -265,7 +274,8 @@ internal fun UserAssetScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScrollbar(listState),
-            contentPadding = NavigationBarsBottomPadding()
+            contentPadding = PaddingValues(top = 4.dp, bottom = bottomBarPadding + 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             item(key = "geo_source") {
                 SettingsListItem(
@@ -277,10 +287,15 @@ internal fun UserAssetScreen(
                 )
             }
             item {
+                val sectionTitle = stringResource(R.string.title_user_asset_setting)
                 Text(
-                    text = stringResource(R.string.title_user_asset_setting),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.padding(16.dp)
+                    text = sectionTitle,
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontFamily = NovaTheme.fontFamilyFor(sectionTitle),
+                        fontWeight = FontWeight.Bold,
+                    ),
+                    color = colors.textPrimary,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)
                 )
             }
             itemsIndexed(items = uiState.assets, key = { _, item -> item.guid }) { _, item ->
@@ -293,7 +308,6 @@ internal fun UserAssetScreen(
                         deleteTarget = AssetDeleteTarget(item.guid, item.assetUrl.remarks)
                     }
                 )
-                ItemDivider()
             }
         }
     }
@@ -332,56 +346,66 @@ private fun UserAssetItem(
         stringResource(R.string.msg_file_not_found)
     }
     val showEditButton = item.assetUrl.locked != true && item.assetUrl.url != "file"
+    val colors = NovaTheme.colors
 
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(
+    NovaListCard(modifier = Modifier.padding(horizontal = 16.dp)) {
+        Row(
             modifier = Modifier
-                .weight(1f)
-                .padding(8.dp)
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 48.dp)
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = item.assetUrl.remarks,
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = propertiesText,
-                style = MaterialTheme.typography.bodySmall,
-                maxLines = 1,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            if (isDownloading) {
-                Spacer(modifier = Modifier.height(4.dp))
-                LinearProgressIndicator(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 2.dp),
-                    color = MaterialTheme.colorScheme.secondary
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = item.assetUrl.remarks,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = NovaTheme.fontFamilyFor(item.assetUrl.remarks),
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.5.sp,
+                    ),
+                    color = colors.textPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = propertiesText,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontFamily = NovaTheme.fontFamilyFor(propertiesText),
+                        fontSize = 11.5.sp,
+                    ),
+                    maxLines = 1,
+                    color = colors.textSecondary
+                )
+                if (isDownloading) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    LinearProgressIndicator(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 2.dp),
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                }
             }
-        }
-        if (showEditButton) {
-            IconButton(onClick = onEdit) {
+            if (showEditButton) {
+                IconButton(onClick = onEdit, modifier = Modifier.size(36.dp)) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_edit_24dp),
+                        contentDescription = stringResource(R.string.acc_edit),
+                        tint = colors.textSecondary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+            IconButton(onClick = onDeleteClick, modifier = Modifier.size(36.dp)) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_edit_24dp),
-                    contentDescription = stringResource(R.string.acc_edit),
-                    modifier = Modifier.size(24.dp)
+                    painter = painterResource(R.drawable.ic_delete_24dp),
+                    contentDescription = stringResource(R.string.acc_delete),
+                    tint = colors.textSecondary,
+                    modifier = Modifier.size(20.dp)
                 )
             }
-        }
-        IconButton(onClick = onDeleteClick) {
-            Icon(
-                painter = painterResource(R.drawable.ic_delete_24dp),
-                contentDescription = stringResource(R.string.acc_delete),
-                modifier = Modifier.size(24.dp)
-            )
         }
     }
 }

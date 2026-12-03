@@ -4,7 +4,13 @@ import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SwitchColors
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -26,6 +32,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.v2ray.ang.AppConfig
@@ -142,6 +151,26 @@ internal fun containsPersianOrArabic(text: String): Boolean {
     return false
 }
 
+internal fun isNumericOrIpText(value: String): Boolean {
+    val trimmed = value.trim()
+    if (trimmed.isEmpty() || containsPersianOrArabic(trimmed) || trimmed.contains("://")) {
+        return false
+    }
+    var hasDigit = false
+    var hasHexLetter = false
+    var colonCount = 0
+    for (ch in trimmed) {
+        when (ch) {
+            in '0'..'9' -> hasDigit = true
+            in 'a'..'f', in 'A'..'F' -> hasHexLetter = true
+            ':' -> colonCount++
+            '.', '-', '/', ',', '[', ']', ' ' -> Unit
+            else -> return false
+        }
+    }
+    return hasDigit && (!hasHexLetter || colonCount >= 2)
+}
+
 @Immutable
 data class NovaColorPalette(
     val isDark: Boolean,
@@ -176,6 +205,7 @@ data class NovaColorPalette(
     val accentChipFg: Color,
     val errorRed: Color,
     val connectingAmber: Color,
+    val pingFairOrange: Color,
     val connectedGreen: Color,
 )
 
@@ -204,14 +234,15 @@ private val NovaLightPalette = NovaColorPalette(
     wavePrimary = Color(0xFFC8F73C).copy(alpha = 0.28f),
     waveSecondary = Color(0xFF22C55E).copy(alpha = 0.14f),
     chipSurface = Color(0xFFF0F4FA),
-    disconnectedButton = Color(0xFFE5E2DC),
-    connectingButton = Color(0xFFE5E2DC),
-    disconnectingButton = Color(0xFFDCD9D3),
+    disconnectedButton = Color(0xFFFFFFFF),
+    connectingButton = Color(0xFFFFFFFF),
+    disconnectingButton = Color(0xFFF1F5F9),
     onNeutralButton = Color(0xFF0F172A),
     accentChipBg = Color(0xFFEDF2FA),
     accentChipFg = Color(0xFF1E293B),
     errorRed = Color(0xFFDC2626),
     connectingAmber = Color(0xFFD97706),
+    pingFairOrange = Color(0xFFF28C28),
     connectedGreen = Color(0xFF16A34A),
 )
 
@@ -240,19 +271,48 @@ private val NovaDarkPalette = NovaColorPalette(
     wavePrimary = Color(0xFFC8F73C).copy(alpha = 0.18f),
     waveSecondary = Color(0xFF22C55E).copy(alpha = 0.16f),
     chipSurface = Color(0xFF1E293B),
-    disconnectedButton = Color(0xFFD6D3CE),
-    connectingButton = Color(0xFFD6D3CE),
-    disconnectingButton = Color(0xFFCECBC5),
-    onNeutralButton = Color(0xFF0F172A),
+    disconnectedButton = Color(0xF71A263D),
+    connectingButton = Color(0xF71A263D),
+    disconnectingButton = Color(0xFF1E293B),
+    onNeutralButton = Color(0xFFF1F5F9),
     accentChipBg = Color(0xFF23304A),
     accentChipFg = Color(0xFFE2E8F0),
     errorRed = Color(0xFFF87171),
     connectingAmber = Color(0xFFFBBF24),
+    pingFairOrange = Color(0xFFFDBA74),
     connectedGreen = Color(0xFF4ADE80),
 )
 
 val LocalNovaColors = staticCompositionLocalOf { NovaLightPalette }
 val LocalPersianLocale = compositionLocalOf { false }
+
+val NovaFieldShape = RoundedCornerShape(18.dp)
+val NovaCardItemShape = RoundedCornerShape(18.dp)
+val NovaDropdownMenuShape = RoundedCornerShape(18.dp)
+
+@Composable
+fun novaSwitchColors(): SwitchColors {
+    val colors = NovaTheme.colors
+    return SwitchDefaults.colors(
+        checkedThumbColor = colors.onLime,
+        checkedTrackColor = colors.lime,
+        checkedBorderColor = colors.selectedCardBorder,
+        uncheckedThumbColor = colors.textSecondary,
+        uncheckedTrackColor = colors.chipSurface,
+        uncheckedBorderColor = colors.cardBorder,
+    )
+}
+
+@Composable
+fun novaOutlinedTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
+    focusedContainerColor = Color.Transparent,
+    unfocusedContainerColor = Color.Transparent,
+    cursorColor = MaterialTheme.colorScheme.secondary,
+    selectionColors = TextSelectionColors(
+        handleColor = MaterialTheme.colorScheme.secondary,
+        backgroundColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)
+    )
+)
 
 object NovaTheme {
     val colors: NovaColorPalette
@@ -276,6 +336,39 @@ object NovaTheme {
         } else {
             ManropeFontFamily
         }
+
+    @Composable
+    fun fieldTextStyle(
+        value: String,
+        keyboardType: KeyboardType = KeyboardType.Text,
+    ): TextStyle {
+        val hasPersian = containsPersianOrArabic(value)
+        val isNumeric = !hasPersian && (
+            keyboardType == KeyboardType.Number ||
+                keyboardType == KeyboardType.Decimal ||
+                keyboardType == KeyboardType.Phone ||
+                isNumericOrIpText(value)
+            )
+        val fontFamily = when {
+            hasPersian -> VazirmatnFontFamily
+            isNumeric -> InterFontFamily
+            value.isEmpty() && LocalPersianLocale.current -> VazirmatnFontFamily
+            else -> ManropeFontFamily
+        }
+        return MaterialTheme.typography.bodyLarge.copy(
+            fontFamily = fontFamily,
+            fontWeight = if (isNumeric) FontWeight.SemiBold else FontWeight.Normal,
+            textDirection = TextDirection.Content,
+        )
+    }
+
+    @Composable
+    @ReadOnlyComposable
+    fun fieldLabelStyle(label: String): TextStyle = MaterialTheme.typography.bodySmall.copy(
+        fontFamily = fontFamilyFor(label),
+        fontWeight = FontWeight.SemiBold,
+        textDirection = TextDirection.Content,
+    )
 }
 
 private val LightColor = lightColorScheme(

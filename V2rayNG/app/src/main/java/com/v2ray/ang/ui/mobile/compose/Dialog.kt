@@ -16,13 +16,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.selection.TextSelectionColors
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
@@ -39,6 +38,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -133,7 +134,8 @@ data class InputField(
     val label: String,
     val value: String,
     val singleLine: Boolean = true,
-    val visualTransformation: VisualTransformation = VisualTransformation.None
+    val visualTransformation: VisualTransformation = VisualTransformation.None,
+    val keyboardType: KeyboardType = KeyboardType.Text,
 )
 
 @Composable
@@ -149,7 +151,12 @@ fun InputDialog(
     val colors = NovaTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title) },
+        title = {
+            Text(
+                text = title,
+                fontFamily = NovaTheme.fontFamilyFor(title),
+            )
+        },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -159,19 +166,20 @@ fun InputDialog(
                     OutlinedTextField(
                         value = field.value,
                         onValueChange = { onFieldChange(index, it) },
-                        label = { Text(field.label) },
+                        label = {
+                            Text(
+                                text = field.label,
+                                fontFamily = NovaTheme.fontFamilyFor(field.label),
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        },
                         singleLine = false,
                         maxLines = 5,
+                        textStyle = NovaTheme.fieldTextStyle(field.value, field.keyboardType),
+                        shape = NovaFieldShape,
+                        keyboardOptions = KeyboardOptions(keyboardType = field.keyboardType),
                         visualTransformation = field.visualTransformation,
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = Color.Transparent,
-                            unfocusedContainerColor = Color.Transparent,
-                            cursorColor = MaterialTheme.colorScheme.secondary,
-                            selectionColors = TextSelectionColors(
-                                handleColor = MaterialTheme.colorScheme.secondary,
-                                backgroundColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)
-                            )
-                        ),
+                        colors = novaOutlinedTextFieldColors(),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }

@@ -3,6 +3,7 @@ package com.v2ray.ang.ui.mobile.server
 import android.os.Bundle
 import android.view.WindowManager.LayoutParams
 import androidx.activity.viewModels
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
@@ -28,6 +29,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -71,6 +73,8 @@ import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
+import com.v2ray.ang.ui.mobile.compose.NovaFieldShape
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.horizontalScrollbar
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import kotlinx.coroutines.flow.collectLatest
@@ -287,7 +291,9 @@ fun ServerCustomConfigScreen(
         }
     }
 
+    val colors = NovaTheme.colors
     Scaffold(
+        containerColor = colors.background,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             AppTopBar(
@@ -337,11 +343,20 @@ fun ServerCustomConfigScreen(
                 isError = isRemarksError
             )
 
-            Box(
+            Surface(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                shape = NovaFieldShape,
+                color = colors.cardTranslucent,
+                border = BorderStroke(1.dp, colors.cardBorder),
             ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(vertical = 8.dp)
+                ) {
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
@@ -471,6 +486,7 @@ fun ServerCustomConfigScreen(
                         )
                         .horizontalScrollbar(scrollState = horizontalScroll)
                 )
+                }
             }
             NavigationBarsSpacer()
         }

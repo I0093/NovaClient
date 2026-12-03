@@ -17,7 +17,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,6 +33,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -251,7 +251,8 @@ fun SettingsEditItem(
                 InputField(
                     label = title,
                     value = text,
-                    visualTransformation = VisualTransformation.None
+                    visualTransformation = VisualTransformation.None,
+                    keyboardType = if (keyboardNumber) KeyboardType.Number else KeyboardType.Text,
                 )
             ),
             onFieldChange = { _, v -> text = v },
@@ -344,19 +345,11 @@ fun SettingsSwitchItem(
         } else null,
         modifier = modifier.then(LocalEditorFocus.current?.target() ?: Modifier),
         trailing = {
-            val colors = NovaTheme.colors
             Switch(
                 checked = checked,
                 onCheckedChange = if (enabled) onCheckedChange else null,
                 modifier = Modifier.scale(0.84f).then(LocalEditorFocus.current?.target() ?: Modifier),
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = colors.onLime,
-                    checkedTrackColor = colors.lime,
-                    checkedBorderColor = colors.selectedCardBorder,
-                    uncheckedThumbColor = colors.textSecondary,
-                    uncheckedTrackColor = colors.chipSurface,
-                    uncheckedBorderColor = colors.cardBorder,
-                ),
+                colors = novaSwitchColors(),
                 enabled = enabled
             )
         }

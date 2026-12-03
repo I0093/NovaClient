@@ -2,6 +2,7 @@ package com.v2ray.ang.ui.mobile.server
 
 import androidx.activity.viewModels
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -50,6 +51,8 @@ import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
+import com.v2ray.ang.ui.mobile.compose.NovaCardItemShape
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.ServerSelectListDialog
 import com.v2ray.ang.ui.mobile.compose.reorderableDragHandle
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
@@ -156,7 +159,9 @@ fun ProxyChainScreen(
         }
     }
 
+    val colors = NovaTheme.colors
     Scaffold(
+        containerColor = colors.background,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             AppTopBar(
@@ -226,13 +231,14 @@ fun ProxyChainScreen(
             itemsIndexed(items = members, key = { index, _ -> memberKeys[index] }) { index, member ->
                 val memberKey = memberKeys[index]
                 ReorderableItem(reorderableState, key = memberKey) { isDragging ->
-                    val elevation by animateDpAsState(if (isDragging) 4.dp else 0.dp)
+                    val elevation by animateDpAsState(if (isDragging) 8.dp else if (colors.isDark) 3.dp else 4.dp)
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 4.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        shape = NovaCardItemShape,
+                        color = colors.cardTranslucent,
+                        border = BorderStroke(1.dp, colors.cardBorder),
                         shadowElevation = elevation
                     ) {
                         Row(
@@ -249,21 +255,24 @@ fun ProxyChainScreen(
                                 Icon(
                                     painter = painterResource(R.drawable.ic_menu_24dp),
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                    tint = colors.textSecondary
                                 )
                             }
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
                                     .clickable { editingMemberKey = memberKey },
-                                shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                                shape = RoundedCornerShape(14.dp),
+                                color = colors.chipSurface,
                             ) {
+                                val memberText = member.ifBlank { stringResource(R.string.server_proxy_chain_member_unselected) }
                                 Text(
-                                    text = member.ifBlank { stringResource(R.string.server_proxy_chain_member_unselected) },
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = if (member.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                                    else MaterialTheme.colorScheme.onSurface,
+                                    text = memberText,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontFamily = NovaTheme.fontFamilyFor(memberText),
+                                    ),
+                                    color = if (member.isBlank()) colors.textSecondary
+                                    else colors.textPrimary,
                                     fontWeight = if (member.isBlank()) FontWeight.Normal else FontWeight.Medium,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
@@ -287,7 +296,7 @@ fun ProxyChainScreen(
                                 Icon(
                                     painterResource(R.drawable.ic_delete_24dp),
                                     contentDescription = stringResource(R.string.acc_remove),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    tint = colors.textSecondary,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }

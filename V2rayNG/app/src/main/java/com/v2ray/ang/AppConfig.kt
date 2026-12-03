@@ -113,6 +113,15 @@ object AppConfig {
     const val PREF_AUTO_SORT_AFTER_TEST = "pref_auto_sort_after_test"
     const val PREF_REAL_PING_CONCURRENCY = "pref_real_ping_concurrency"
 
+    const val PREF_SETTINGS_SECTION_TOOLS_EXPANDED = "pref_settings_section_tools_expanded"
+    const val PREF_SETTINGS_SECTION_UI_EXPANDED = "pref_settings_section_ui_expanded"
+    const val PREF_SETTINGS_SECTION_VPN_EXPANDED = "pref_settings_section_vpn_expanded"
+    const val PREF_SETTINGS_SECTION_CORE_EXPANDED = "pref_settings_section_core_expanded"
+    const val PREF_SETTINGS_SECTION_MUX_EXPANDED = "pref_settings_section_mux_expanded"
+    const val PREF_SETTINGS_SECTION_OBSERVATORY_EXPANDED = "pref_settings_section_observatory_expanded"
+    const val PREF_SETTINGS_SECTION_ADVANCED_EXPANDED = "pref_settings_section_advanced_expanded"
+    const val PREF_SETTINGS_SECTION_MODE_EXPANDED = "pref_settings_section_mode_expanded"
+
     /** Cache keys. */
     const val CACHE_SUBSCRIPTION_ID = "cache_subscription_id"
 

@@ -48,6 +48,7 @@ import com.v2ray.ang.ui.mobile.compose.FormDropdownField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.LocalEditorFocus
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
 import com.v2ray.ang.ui.mobile.compose.rememberEditorFocus
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
@@ -524,6 +525,7 @@ abstract class BaseServerActivity : BaseComponentActivity() {
             onDeleted = { finishDeleted(editGuid) }
         )
         Scaffold(
+            containerColor = NovaTheme.colors.background,
             contentWindowInsets = WindowInsets(0),
             topBar = {
                 AppTopBar(

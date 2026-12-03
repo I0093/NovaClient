@@ -210,7 +210,6 @@ class MainViewModel(
                 clearLiveConnectionTelemetry()
             }
             MainServiceEvent.StateStartSuccess -> {
-                toastSuccess(R.string.toast_services_success)
                 _uiState.update { current ->
                     if (current.connectedAtMillis == 0L) {
                         current.copy(connectedAtMillis = System.currentTimeMillis())

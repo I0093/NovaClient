@@ -2,6 +2,7 @@ package com.v2ray.ang.ui.mobile
 
 import android.text.TextUtils
 import androidx.activity.viewModels
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -47,6 +49,8 @@ import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
+import com.v2ray.ang.ui.mobile.compose.NovaFieldShape
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.ServerSelectListDialog
 import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
@@ -198,6 +202,7 @@ fun SubEditScreen(
     }
 
     Scaffold(
+        containerColor = NovaTheme.colors.background,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             AppTopBar(
@@ -362,34 +367,54 @@ private fun ProfileSelectDialogField(
     onClear: () -> Unit,
     supportingText: String
 ) {
+    val colors = NovaTheme.colors
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(
+        Surface(
             modifier = Modifier
                 .weight(1f)
                 .clickable(role = Role.Button, onClick = onClick),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            shape = NovaFieldShape,
+            color = colors.cardTranslucent,
+            border = BorderStroke(1.dp, colors.cardBorder),
         ) {
-            Text(label, style = MaterialTheme.typography.labelMedium)
-            Text(
-                text = value.ifEmpty { placeholder },
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Text(
-                text = supportingText,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            Column(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp)
+            ) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        fontFamily = NovaTheme.fontFamilyFor(label),
+                    ),
+                    color = colors.textSecondary,
+                )
+                val shown = value.ifEmpty { placeholder }
+                Text(
+                    text = shown,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = NovaTheme.fontFamilyFor(shown),
+                    ),
+                    color = if (value.isEmpty()) colors.textSecondary else colors.textPrimary,
+                )
+                Text(
+                    text = supportingText,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontFamily = NovaTheme.fontFamilyFor(supportingText),
+                    ),
+                    color = colors.textSecondary,
+                )
+            }
         }
         IconButton(onClick = onClear) {
             Icon(
                 painterResource(R.drawable.ic_delete_24dp),
-                contentDescription = "${stringResource(R.string.logcat_clear)}, $label"
+                contentDescription = "${stringResource(R.string.logcat_clear)}, $label",
+                tint = colors.textSecondary,
             )
         }
     }

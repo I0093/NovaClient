@@ -6,6 +6,7 @@ import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.handler.UpdateCheckerManager
 import com.v2ray.ang.ui.mobile.compose.containsPersianOrArabic
+import com.v2ray.ang.ui.mobile.compose.isNumericOrIpText
 import com.v2ray.ang.ui.mobile.main.MainStatus
 import com.v2ray.ang.vm.formatCoreVersionForDisplay
 import com.v2ray.ang.ui.mobile.main.component.ConnectVisualState
@@ -237,10 +238,28 @@ class NovaFormattersTest {
         assertEquals(PingTier.NONE, resolvePingTier(pingMillis = null, isTesting = false))
         assertEquals(PingTier.NONE, resolvePingTier(pingMillis = 90L, isTesting = true))
         assertEquals(PingTier.GOOD, resolvePingTier(pingMillis = 0L, isTesting = false))
-        assertEquals(PingTier.GOOD, resolvePingTier(pingMillis = 150L, isTesting = false))
-        assertEquals(PingTier.FAIR, resolvePingTier(pingMillis = 151L, isTesting = false))
-        assertEquals(PingTier.FAIR, resolvePingTier(pingMillis = 300L, isTesting = false))
-        assertEquals(PingTier.POOR, resolvePingTier(pingMillis = 301L, isTesting = false))
+        assertEquals(PingTier.GOOD, resolvePingTier(pingMillis = 200L, isTesting = false))
+        assertEquals(PingTier.FAIR, resolvePingTier(pingMillis = 201L, isTesting = false))
+        assertEquals(PingTier.FAIR, resolvePingTier(pingMillis = 350L, isTesting = false))
+        assertEquals(PingTier.POOR, resolvePingTier(pingMillis = 351L, isTesting = false))
         assertEquals(PingTier.POOR, resolvePingTier(pingMillis = -1L, isTesting = false))
+    }
+
+    @Test
+    fun numericOrIpFieldDetectionMatchesPortsAndIpsOnly() {
+        assertTrue(isNumericOrIpText("443"))
+        assertTrue(isNumericOrIpText("185.243.115.92"))
+        assertTrue(isNumericOrIpText("1.1.1.1:2408"))
+        assertTrue(isNumericOrIpText("2606:4700:4700::1111"))
+        assertTrue(isNumericOrIpText("[2606:4700::1]:443"))
+        assertTrue(isNumericOrIpText("10.0.0.1/24"))
+        assertTrue(isNumericOrIpText("1000-2000"))
+
+        assertFalse(isNumericOrIpText(""))
+        assertFalse(isNumericOrIpText("   "))
+        assertFalse(isNumericOrIpText("Frankfurt 01"))
+        assertFalse(isNumericOrIpText("example.com"))
+        assertFalse(isNumericOrIpText("https://example.com/sub"))
+        assertFalse(isNumericOrIpText("تهران ۱"))
     }
 }

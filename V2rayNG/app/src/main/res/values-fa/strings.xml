@@ -844,7 +844,7 @@
     <string name="nova_label_connection_time">مدت اتصال</string>
     <string name="nova_label_download">دانلود</string>
     <string name="nova_label_upload">آپلود</string>
-    <string name="nova_label_total_usage">مصرف کل (نشست)</string>
+    <string name="nova_label_total_usage">مصرف کل</string>
     <string name="nova_label_downloaded">دانلودشده</string>
     <string name="nova_label_uploaded">آپلودشده</string>
     <string name="nova_label_current_config">کانفیگ فعلی</string>

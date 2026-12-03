@@ -32,6 +32,7 @@ import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.util.Utils
 import com.v2ray.ang.vm.UserAssetUrlViewModel
 import kotlinx.coroutines.launch
@@ -119,6 +120,7 @@ fun UserAssetUrlScreen(
     var showDeleteConfirm by rememberSaveable(editAssetId) { mutableStateOf(false) }
 
     Scaffold(
+        containerColor = NovaTheme.colors.background,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             AppTopBar(

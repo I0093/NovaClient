@@ -295,7 +295,6 @@ private fun NovaConfigsTopBar(
                         NovaOverflowMenuItem(
                             iconRes = R.drawable.ic_subscriptions_24dp,
                             label = stringResource(R.string.title_sub_setting),
-                            trailingChevron = true,
                             onClick = {
                                 showMenu = false
                                 onOpenSubscriptions()

@@ -111,8 +111,8 @@ fun AppNotificationBridge() {
 
 // Standard TopAppBar height (56.dp) + 8.dp padding below TopAppBar to prevent blocking back button
 private val NotificationTopOffset = 64.dp
-// Bottom offset (80.dp) to elevate card above navigation bar and bottom action bars
-private val NotificationBottomOffset = 80.dp
+// Bottom offset (176.dp) to elevate card cleanly above bottom navigation bar and Home connect button
+private val NotificationBottomOffset = 176.dp
 
 // Notification Colors
 private val notificationNormalBgLight = Color(0xD9353A3E)
@@ -200,9 +200,11 @@ fun AppNotificationHost(
                                     .heightIn(max = maxTextScrollHeight)
                                     .verticalScroll(textScrollState)
                             ) {
+                                val notificationText = data.message.toString()
                                 Text(
-                                    text = data.message.toString(),
+                                    text = notificationText,
                                     style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontFamily = NovaTheme.fontFamilyFor(notificationText),
                                         fontSize = 14.sp,
                                         lineHeight = 19.sp
                                     ),

@@ -367,7 +367,6 @@ private fun NovaHomeHeader(
                     NovaOverflowMenuItem(
                         iconRes = MainDestination.Subscriptions.iconRes,
                         label = stringResource(MainDestination.Subscriptions.labelRes),
-                        trailingChevron = true,
                         onClick = {
                             showOverflow = false
                             onNavigate(MainDestination.Subscriptions)
@@ -384,7 +383,6 @@ private fun NovaHomeHeader(
                     NovaOverflowMenuItem(
                         iconRes = MainDestination.PerAppProxy.iconRes,
                         label = stringResource(MainDestination.PerAppProxy.labelRes),
-                        trailingChevron = true,
                         onClick = {
                             showOverflow = false
                             onNavigate(MainDestination.PerAppProxy)
@@ -393,19 +391,9 @@ private fun NovaHomeHeader(
                     NovaOverflowMenuItem(
                         iconRes = MainDestination.Routing.iconRes,
                         label = stringResource(MainDestination.Routing.labelRes),
-                        trailingChevron = true,
                         onClick = {
                             showOverflow = false
                             onNavigate(MainDestination.Routing)
-                        },
-                    )
-                    NovaOverflowMenuItem(
-                        iconRes = MainDestination.UserAssets.iconRes,
-                        label = stringResource(MainDestination.UserAssets.labelRes),
-                        trailingChevron = true,
-                        onClick = {
-                            showOverflow = false
-                            onNavigate(MainDestination.UserAssets)
                         },
                     )
 
@@ -427,15 +415,6 @@ private fun NovaHomeHeader(
                             onMoreMenuAction(MainMoreMenuAction.TestAllRealPing)
                         },
                     )
-                    NovaOverflowMenuItem(
-                        iconRes = MainDestination.Logcat.iconRes,
-                        label = stringResource(MainDestination.Logcat.labelRes),
-                        trailingChevron = true,
-                        onClick = {
-                            showOverflow = false
-                            onNavigate(MainDestination.Logcat)
-                        },
-                    )
 
                     NovaOverflowDivider()
 
@@ -445,33 +424,6 @@ private fun NovaHomeHeader(
                         onClick = {
                             showOverflow = false
                             onMoreMenuAction(MainMoreMenuAction.RestartService)
-                        },
-                    )
-                    NovaOverflowMenuItem(
-                        iconRes = MainDestination.BackupRestore.iconRes,
-                        label = stringResource(MainDestination.BackupRestore.labelRes),
-                        trailingChevron = true,
-                        onClick = {
-                            showOverflow = false
-                            onNavigate(MainDestination.BackupRestore)
-                        },
-                    )
-                    NovaOverflowMenuItem(
-                        iconRes = MainDestination.CheckUpdate.iconRes,
-                        label = stringResource(MainDestination.CheckUpdate.labelRes),
-                        trailingChevron = true,
-                        onClick = {
-                            showOverflow = false
-                            onNavigate(MainDestination.CheckUpdate)
-                        },
-                    )
-                    NovaOverflowMenuItem(
-                        iconRes = MainDestination.About.iconRes,
-                        label = stringResource(MainDestination.About.labelRes),
-                        trailingChevron = true,
-                        onClick = {
-                            showOverflow = false
-                            onNavigate(MainDestination.About)
                         },
                     )
 
@@ -877,13 +829,13 @@ private fun NovaServerCard(
                             val pingTier = resolvePingTier(pingMillis = pingMillis, isTesting = isTestingPing)
                             val pingColor = when (pingTier) {
                                 PingTier.GOOD -> colors.connectedGreen
-                                PingTier.FAIR -> colors.connectingAmber
+                                PingTier.FAIR -> colors.pingFairOrange
                                 PingTier.POOR -> colors.errorRed
                                 PingTier.NONE -> colors.textSecondary
                             }
                             val pingBg = when (pingTier) {
                                 PingTier.NONE -> colors.chipSurface.copy(alpha = 0.94f)
-                                else -> pingColor.copy(alpha = if (colors.isDark) 0.19f else 0.12f)
+                                else -> pingColor.copy(alpha = if (colors.isDark) 0.19f else 0.13f)
                             }
                             val pingBorder = when (pingTier) {
                                 PingTier.NONE -> colors.cardBorder
@@ -915,9 +867,9 @@ private fun NovaServerCard(
                                     SignalStrengthBars(
                                         activeBars = when {
                                             pingMillis == null || pingMillis < 0L -> 0
-                                            pingMillis < 120L -> 4
-                                            pingMillis < 250L -> 3
-                                            pingMillis < 450L -> 2
+                                            pingMillis <= 120L -> 4
+                                            pingMillis <= 200L -> 3
+                                            pingMillis <= 350L -> 2
                                             else -> 1
                                         },
                                         activeColor = pingColor,
@@ -962,8 +914,8 @@ internal enum class PingTier {
 internal fun resolvePingTier(pingMillis: Long?, isTesting: Boolean): PingTier = when {
     isTesting || pingMillis == null -> PingTier.NONE
     pingMillis < 0L -> PingTier.POOR
-    pingMillis <= 150L -> PingTier.GOOD
-    pingMillis <= 300L -> PingTier.FAIR
+    pingMillis <= 200L -> PingTier.GOOD
+    pingMillis <= 350L -> PingTier.FAIR
     else -> PingTier.POOR
 }
 

@@ -4,7 +4,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
@@ -21,8 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.TextSelectionColors
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -32,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -41,6 +43,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -50,9 +54,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -124,6 +130,7 @@ private fun SearchInputField(
     onQueryChange: (String) -> Unit,
     placeholder: String?
 ) {
+    val colors = NovaTheme.colors
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -131,8 +138,21 @@ private fun SearchInputField(
             value = query,
             onValueChange = onQueryChange,
             singleLine = true,
-            textStyle = TextStyle(color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp),
-            placeholder = { if (placeholder != null) Text(placeholder, style = TextStyle(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 16.sp)) },
+            shape = NovaFieldShape,
+            textStyle = NovaTheme.fieldTextStyle(query, KeyboardType.Text).copy(
+                color = colors.textPrimary,
+                fontSize = 16.sp,
+            ),
+            placeholder = placeholder?.let {
+                {
+                    Text(
+                        text = it,
+                        fontFamily = NovaTheme.fontFamilyFor(it),
+                        fontSize = 16.sp,
+                        color = colors.textSecondary,
+                    )
+                }
+            },
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
@@ -158,6 +178,30 @@ private fun SearchInputField(
 }
 
 @Composable
+fun NovaListCard(
+    modifier: Modifier = Modifier,
+    elevation: Dp? = null,
+    content: @Composable () -> Unit,
+) {
+    val colors = NovaTheme.colors
+    val resolvedElevation = elevation ?: if (colors.isDark) 4.dp else 5.dp
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .shadow(
+                elevation = resolvedElevation,
+                shape = NovaCardItemShape,
+                ambientColor = colors.cardShadow,
+                spotColor = colors.cardShadow,
+            ),
+        shape = NovaCardItemShape,
+        color = colors.cardTranslucent,
+        border = BorderStroke(1.dp, colors.cardBorder),
+        content = content,
+    )
+}
+
+@Composable
 fun AppListItem(
     appName: String,
     packageName: String,
@@ -167,55 +211,69 @@ fun AppListItem(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable { onCheckedChange(!checked) }
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        val model = remember(icon, packageName) {
-            if (icon != null) {
-                icon
-            } else {
-                val data = "appicon:$packageName"
-                ImageRequest.Builder(context)
-                    .data(data)
-                    .fetcherFactory(AppIconFetcher.Factory(context))
-                    .build()
+    val colors = NovaTheme.colors
+    NovaListCard(modifier = modifier) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 48.dp)
+                .clickable { onCheckedChange(!checked) }
+                .padding(horizontal = 14.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val model = remember(icon, packageName) {
+                if (icon != null) {
+                    icon
+                } else {
+                    val data = "appicon:$packageName"
+                    ImageRequest.Builder(context)
+                        .data(data)
+                        .fetcherFactory(AppIconFetcher.Factory(context))
+                        .build()
+                }
             }
-        }
 
-        AsyncImage(
-            model = model,
-            contentDescription = null,
-            modifier = Modifier.size(40.dp),
-            contentScale = ContentScale.Fit,
-            error = painterResource(R.drawable.ic_image_24dp),
-            fallback = painterResource(R.drawable.ic_image_24dp)
-        )
-        Spacer(modifier = Modifier.width(16.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = appName,
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+            AsyncImage(
+                model = model,
+                contentDescription = null,
+                modifier = Modifier.size(34.dp),
+                contentScale = ContentScale.Fit,
+                error = painterResource(R.drawable.ic_image_24dp),
+                fallback = painterResource(R.drawable.ic_image_24dp)
             )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = packageName,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = appName,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = NovaTheme.fontFamilyFor(appName),
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.5.sp,
+                    ),
+                    color = colors.textPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(1.dp))
+                Text(
+                    text = packageName,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontFamily = NovaTheme.fontFamilyFor(packageName),
+                        fontSize = 11.5.sp,
+                    ),
+                    color = colors.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            Switch(
+                checked = checked,
+                onCheckedChange = onCheckedChange,
+                modifier = Modifier.scale(0.82f),
+                colors = novaSwitchColors(),
             )
         }
-        Checkbox(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            colors = CheckboxDefaults.colors(checkedColor = MaterialTheme.colorScheme.secondary)
-        )
     }
 }
 
@@ -262,10 +320,14 @@ fun VersionInfoBlock(
 }
 
 @Composable
-private fun reorderableElevation(isDragging: Boolean) = animateDpAsState(
-    targetValue = if (isDragging) 4.dp else 0.dp,
-    label = "ReorderableElevation"
-)
+private fun reorderableElevation(isDragging: Boolean): Dp {
+    val colors = NovaTheme.colors
+    val idle = if (colors.isDark) 4.dp else 5.dp
+    return animateDpAsState(
+        targetValue = if (isDragging) 10.dp else idle,
+        label = "ReorderableElevation"
+    ).value
+}
 
 @Composable
 fun ReorderableCollectionItemScope.reorderableDragHandle(): Modifier {
@@ -284,18 +346,24 @@ fun ReorderableListItem(
     isDragging: Boolean,
     content: @Composable RowScope.() -> Unit
 ) {
-    val elevation by reorderableElevation(isDragging)
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shadowElevation = elevation
+    val elevation = reorderableElevation(isDragging)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .then(with(scope) { reorderableDragHandle() }),
-            verticalAlignment = Alignment.CenterVertically,
-            content = content
-        )
+        NovaListCard(
+            elevation = elevation,
+            modifier = Modifier.then(with(scope) { reorderableDragHandle() }),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                content = content
+            )
+        }
     }
 }
 
@@ -305,7 +373,7 @@ fun ReorderableGridItem(
     isDragging: Boolean,
     content: @Composable () -> Unit
 ) {
-    val elevation by reorderableElevation(isDragging)
+    val elevation = reorderableElevation(isDragging)
     Surface(
         modifier = Modifier
             .fillMaxWidth()

@@ -15,10 +15,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -93,13 +93,13 @@ fun SettingsScreen(
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
     val systemVpnSettingsAvailable by viewModel.systemVpnSettingsAvailable.collectAsStateWithLifecycle()
     val aetherListenPort by viewModel.aetherListenPort.collectAsStateWithLifecycle()
-    var uiSettingsExpanded by rememberSaveable { mutableStateOf(true) }
-    var vpnSettingsExpanded by rememberSaveable { mutableStateOf(true) }
-    var coreSettingsExpanded by rememberSaveable { mutableStateOf(true) }
-    var muxSettingsExpanded by rememberSaveable { mutableStateOf(false) }
-    var observatorySettingsExpanded by rememberSaveable { mutableStateOf(false) }
-    var advancedSettingsExpanded by rememberSaveable { mutableStateOf(true) }
-    var modeSettingsExpanded by rememberSaveable { mutableStateOf(true) }
+    var uiSettingsExpanded by rememberPersistedSectionExpanded(AppConfig.PREF_SETTINGS_SECTION_UI_EXPANDED, true)
+    var vpnSettingsExpanded by rememberPersistedSectionExpanded(AppConfig.PREF_SETTINGS_SECTION_VPN_EXPANDED, true)
+    var coreSettingsExpanded by rememberPersistedSectionExpanded(AppConfig.PREF_SETTINGS_SECTION_CORE_EXPANDED, true)
+    var muxSettingsExpanded by rememberPersistedSectionExpanded(AppConfig.PREF_SETTINGS_SECTION_MUX_EXPANDED, false)
+    var observatorySettingsExpanded by rememberPersistedSectionExpanded(AppConfig.PREF_SETTINGS_SECTION_OBSERVATORY_EXPANDED, false)
+    var advancedSettingsExpanded by rememberPersistedSectionExpanded(AppConfig.PREF_SETTINGS_SECTION_ADVANCED_EXPANDED, true)
+    var modeSettingsExpanded by rememberPersistedSectionExpanded(AppConfig.PREF_SETTINGS_SECTION_MODE_EXPANDED, true)
 
     var localDns by rememberMmkvBool(AppConfig.PREF_LOCAL_DNS_ENABLED, true)
     var fakeDns by rememberMmkvBool(AppConfig.PREF_FAKE_DNS_ENABLED, true)
@@ -713,6 +713,31 @@ fun SettingsScreen(
             if (includeNavigationBarsSpacer) {
                 NavigationBarsSpacer()
             }
+        }
+    }
+}
+
+@Composable
+internal fun rememberPersistedSectionExpanded(
+    key: String,
+    defaultExpanded: Boolean,
+): MutableState<Boolean> {
+    val state = remember(key) {
+        mutableStateOf(MmkvManager.decodeSettingsBool(key, defaultExpanded))
+    }
+    return remember(state, key) {
+        object : MutableState<Boolean> {
+            override var value: Boolean
+                get() = state.value
+                set(value) {
+                    if (state.value != value) {
+                        state.value = value
+                        MmkvManager.encodeSettings(key, value)
+                    }
+                }
+
+            override fun component1(): Boolean = value
+            override fun component2(): (Boolean) -> Unit = { value = it }
         }
     }
 }

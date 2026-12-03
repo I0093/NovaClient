@@ -859,7 +859,7 @@
     <string name="nova_label_connection_time">Connection Time</string>
     <string name="nova_label_download">Download</string>
     <string name="nova_label_upload">Upload</string>
-    <string name="nova_label_total_usage">Total Usage (Session)</string>
+    <string name="nova_label_total_usage">Total Usage</string>
     <string name="nova_label_downloaded">Downloaded</string>
     <string name="nova_label_uploaded">Uploaded</string>
     <string name="nova_label_current_config">Current Config</string>

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.v2ray.ang.ui.mobile.compose.NovaDropdownMenuShape
 import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 
@@ -52,7 +53,7 @@ internal fun NovaOverflowDropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
         scrollState = scrollState,
-        shape = RoundedCornerShape(20.dp),
+        shape = NovaDropdownMenuShape,
         containerColor = colors.cardElevated,
         tonalElevation = 0.dp,
         shadowElevation = if (colors.isDark) 8.dp else 10.dp,
@@ -71,7 +72,6 @@ internal fun NovaOverflowMenuItem(
     label: String,
     onClick: () -> Unit,
     tint: Color = NovaTheme.colors.textPrimary,
-    trailingChevron: Boolean = false,
 ) {
     val colors = NovaTheme.colors
     Row(
@@ -93,6 +93,7 @@ internal fun NovaOverflowMenuItem(
             text = label,
             modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.bodyMedium.copy(
+                fontFamily = NovaTheme.fontFamilyFor(label),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
                 color = tint,
@@ -100,15 +101,6 @@ internal fun NovaOverflowMenuItem(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        if (trailingChevron) {
-            Spacer(modifier = Modifier.width(8.dp))
-            Icon(
-                painter = painterResource(com.v2ray.ang.R.drawable.ic_chevron_end_24dp),
-                contentDescription = null,
-                tint = colors.textSecondary.copy(alpha = 0.7f),
-                modifier = Modifier.size(16.dp),
-            )
-        }
     }
 }
 

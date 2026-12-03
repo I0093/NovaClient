@@ -52,6 +52,7 @@ import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.FormDropdownField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.PreferenceGroupHeader
 import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
@@ -105,6 +106,7 @@ class ServerAetherKeysActivity : BaseComponentActivity() {
         }
 
         Scaffold(
+            containerColor = NovaTheme.colors.background,
             contentWindowInsets = WindowInsets(0),
             topBar = {
                 AppTopBar(

@@ -7,12 +7,16 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -42,8 +46,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.v2ray.ang.R
 import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.ItemDivider
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
+import com.v2ray.ang.ui.mobile.compose.NovaListCard
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import com.v2ray.ang.util.Utils
 import com.v2ray.ang.vm.LogcatViewModel
@@ -115,8 +119,11 @@ fun LogcatScreen(
     var showSearch by remember { mutableStateOf(false) }
 
     val listState = rememberLazyListState()
+    val colors = NovaTheme.colors
+    val bottomBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     Scaffold(
+        containerColor = colors.background,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             AppTopBar(
@@ -185,11 +192,11 @@ fun LogcatScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScrollbar(listState),
-                contentPadding = NavigationBarsBottomPadding()
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = bottomBarPadding + 12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 items(items = logs, key = { it.key }) { log ->
                     LogcatItem(log = log.text, onLongClick = { Utils.setClipboard(context, log.text) })
-                    ItemDivider()
                 }
             }
         }
@@ -208,16 +215,19 @@ private fun LogcatItem(log: String, onLongClick: () -> Unit) {
         tagPart to contentPart
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .combinedClickable(onClick = {}, onLongClick = onLongClick)
-            .padding(8.dp)
-    ) {
-        Text(text = tag, style = MaterialTheme.typography.bodySmall)
-        if (content.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(text = content, style = MaterialTheme.typography.bodySmall)
+    val colors = NovaTheme.colors
+    NovaListCard {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .combinedClickable(onClick = {}, onLongClick = onLongClick)
+                .padding(horizontal = 14.dp, vertical = 8.dp)
+        ) {
+            Text(text = tag, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
+            if (content.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(text = content, style = MaterialTheme.typography.bodySmall, color = colors.textPrimary)
+            }
         }
     }
 }

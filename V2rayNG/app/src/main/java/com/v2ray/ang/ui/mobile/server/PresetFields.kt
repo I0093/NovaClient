@@ -2,12 +2,10 @@ package com.v2ray.ang.ui.mobile.server
 
 import androidx.annotation.ArrayRes
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import com.v2ray.ang.R
 import com.v2ray.ang.ui.mobile.compose.ConfirmDialog
 import com.v2ray.ang.ui.mobile.compose.FormTextField
+import com.v2ray.ang.ui.mobile.compose.NovaDropdownMenu
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.v2ray.ang.vm.pick
@@ -167,20 +167,32 @@ private fun PresetField(
             }
         )
         // Below the field, lined up with its edge inside the padding FormTextField gives it.
-        DropdownMenu(
+        val colors = NovaTheme.colors
+        NovaDropdownMenu(
             expanded = expanded && enabled,
             onDismissRequest = { expanded = false },
             offset = DpOffset(16.dp, 0.dp),
-            containerColor = MaterialTheme.colorScheme.surface
         ) {
             DropdownMenuItem(
-                text = { Text(defaultName) },
+                text = {
+                    Text(
+                        text = defaultName,
+                        fontFamily = NovaTheme.fontFamilyFor(defaultName),
+                        color = colors.textPrimary,
+                    )
+                },
                 onClick = { choose(FieldPresets.DEFAULT) }
             )
-            HorizontalDivider()
+            HorizontalDivider(thickness = 0.75.dp, color = colors.hairline)
             names.forEachIndexed { index, name ->
                 DropdownMenuItem(
-                    text = { Text(name) },
+                    text = {
+                        Text(
+                            text = name,
+                            fontFamily = NovaTheme.fontFamilyFor(name),
+                            color = colors.textPrimary,
+                        )
+                    },
                     onClick = { choose(index) }
                 )
             }

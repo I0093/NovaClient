@@ -7,11 +7,13 @@ import android.util.Log
 import androidx.activity.viewModels
 import androidx.annotation.ArrayRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,13 +24,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -39,6 +42,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -76,7 +80,11 @@ import com.v2ray.ang.fmt.AetherFmt
 import com.v2ray.ang.ui.mobile.compose.CollapsiblePreferenceGroupHeader
 import com.v2ray.ang.ui.mobile.compose.FormDropdownField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
+import com.v2ray.ang.ui.mobile.compose.NovaFieldShape
+import com.v2ray.ang.ui.mobile.compose.NovaListCard
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
+import com.v2ray.ang.ui.mobile.compose.novaSwitchColors
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import com.v2ray.ang.util.Utils
 import kotlinx.coroutines.launch
@@ -396,17 +404,33 @@ class ServerAetherActivity : BaseServerActivity() {
                         )
                         AetherPsiphonCdnSet.entries.forEach { set ->
                             val chosen = set in chosenSets
-                            // One node per row: the row toggles, the box only shows.
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .toggleable(value = chosen, role = Role.Checkbox, onValueChange = { uiState.setPsiphonCdnSet(set, it) })
-                                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Checkbox(checked = chosen, onCheckedChange = null)
-                                Spacer(modifier = Modifier.width(12.dp))
-                                Text(text = cdnSetLabels.getOrElse(set.ordinal) { _ -> set.type }, style = MaterialTheme.typography.bodyMedium)
+                            val setLabel = cdnSetLabels.getOrElse(set.ordinal) { _ -> set.type }
+                            // One node per row: the row toggles, the switch only shows.
+                            NovaListCard(modifier = Modifier.padding(horizontal = 16.dp, vertical = 3.dp)) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .defaultMinSize(minHeight = 46.dp)
+                                        .toggleable(value = chosen, role = Role.Switch, onValueChange = { uiState.setPsiphonCdnSet(set, it) })
+                                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = setLabel,
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            fontFamily = NovaTheme.fontFamilyFor(setLabel),
+                                        ),
+                                        color = NovaTheme.colors.textPrimary,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Switch(
+                                        checked = chosen,
+                                        onCheckedChange = null,
+                                        modifier = Modifier.scale(0.82f),
+                                        colors = novaSwitchColors(),
+                                    )
+                                }
                             }
                         }
                     }
@@ -769,6 +793,7 @@ private fun AetherRegionField(value: String, regions: List<String>, onValueChang
  */
 @Composable
 private fun AetherKeysMissingDialog(anywayText: String, onGetKeys: () -> Unit, onAnyway: () -> Unit, onDismiss: () -> Unit) {
+    val colors = NovaTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
         text = {
@@ -787,7 +812,10 @@ private fun AetherKeysMissingDialog(anywayText: String, onGetKeys: () -> Unit, o
                 Text(stringResource(R.string.aether_action_renew_key))
             }
         },
-        containerColor = MaterialTheme.colorScheme.surface
+        containerColor = colors.cardElevated,
+        titleContentColor = colors.textPrimary,
+        textContentColor = colors.textSecondary,
+        shape = RoundedCornerShape(24.dp),
     )
 }
 
@@ -831,9 +859,11 @@ internal fun AetherLogPanel(entries: List<AetherLogEntry>, @StringRes emptyText:
                 Text(stringResource(R.string.logcat_copy))
             }
         }
+        val colors = NovaTheme.colors
         Surface(
-            color = MaterialTheme.colorScheme.surfaceContainerHighest,
-            shape = MaterialTheme.shapes.medium,
+            color = colors.cardTranslucent,
+            border = BorderStroke(1.dp, colors.cardBorder),
+            shape = NovaFieldShape,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(280.dp)

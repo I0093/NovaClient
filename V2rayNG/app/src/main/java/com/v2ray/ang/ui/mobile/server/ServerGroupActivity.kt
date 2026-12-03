@@ -1,6 +1,7 @@
 package com.v2ray.ang.ui.mobile.server
 
 import androidx.activity.viewModels
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -52,6 +53,8 @@ import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
 import com.v2ray.ang.ui.mobile.compose.FormDropdownField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
+import com.v2ray.ang.ui.mobile.compose.NovaFieldShape
+import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.ServerSelectListDialog
 import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
 import com.v2ray.ang.vm.PolicyGroupEdit
@@ -197,7 +200,9 @@ fun ServerGroupScreen(
     val selectedType = typeEntries.indexOf(typeValue).coerceAtLeast(0).toString()
     val supportsObservatory = BalancerStrategyType.from(selectedType).supportsObservatory
 
+    val colors = NovaTheme.colors
     Scaffold(
+        containerColor = colors.background,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             AppTopBar(
@@ -279,20 +284,23 @@ fun ServerGroupScreen(
                                     stateDescription = fallbackDisplay
                                 }
                                 .clickable(role = Role.Button) { showFallbackDialog = true },
-                            shape = RoundedCornerShape(8.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                            shape = NovaFieldShape,
+                            color = colors.cardTranslucent,
+                            border = BorderStroke(1.dp, colors.cardBorder),
                         ) {
                             Text(
                                 text = fallbackDisplay,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = if (fallbackTag.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                                else MaterialTheme.colorScheme.onSurface,
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontFamily = NovaTheme.fontFamilyFor(fallbackDisplay),
+                                ),
+                                color = if (fallbackTag.isBlank()) colors.textSecondary
+                                else colors.textPrimary,
                                 fontWeight = if (fallbackTag.isBlank()) FontWeight.Normal else FontWeight.Medium,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier
                                     .clearAndSetSemantics {}
-                                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                                    .padding(horizontal = 14.dp, vertical = 12.dp)
                             )
                         }
                         IconButton(onClick = { fallbackTag = "" }) {

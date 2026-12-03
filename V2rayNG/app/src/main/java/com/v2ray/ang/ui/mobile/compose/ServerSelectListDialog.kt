@@ -13,14 +13,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
@@ -39,12 +37,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.core.view.ViewCompat
@@ -104,10 +102,16 @@ fun ServerSelectListDialog(
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val searchPlaceholder = stringResource(R.string.menu_item_search)
                 OutlinedTextField(
                     value = search,
                     onValueChange = { search = it },
-                    placeholder = { Text(stringResource(R.string.menu_item_search)) },
+                    placeholder = {
+                        Text(
+                            text = searchPlaceholder,
+                            fontFamily = NovaTheme.fontFamilyFor(searchPlaceholder),
+                        )
+                    },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(R.drawable.ic_search_24dp),
@@ -125,15 +129,9 @@ fun ServerSelectListDialog(
                         }
                     },
                     singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        cursorColor = MaterialTheme.colorScheme.secondary,
-                        selectionColors = TextSelectionColors(
-                            handleColor = MaterialTheme.colorScheme.secondary,
-                            backgroundColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)
-                        )
-                    ),
+                    textStyle = NovaTheme.fieldTextStyle(search.text, KeyboardType.Text),
+                    shape = NovaFieldShape,
+                    colors = novaOutlinedTextFieldColors(),
                     modifier = Modifier.fillMaxWidth().focusRequester(searchFocus)
                         .onFocusChanged { searchFocused = it.isFocused }
                 )

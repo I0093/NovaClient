@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.core.LauncherManager
 import com.v2ray.ang.dto.entities.ProfileItem
@@ -64,6 +65,7 @@ import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.QRCodeDialog
 import com.v2ray.ang.ui.mobile.compose.SubscriptionUpdateDialog
 import com.v2ray.ang.ui.mobile.main.MainAction
+import com.v2ray.ang.ui.mobile.rememberPersistedSectionExpanded
 import com.v2ray.ang.vm.MainViewModel
 import com.v2ray.ang.vm.SettingsViewModel
 
@@ -340,7 +342,7 @@ private fun NovaSettingsToolsCard(
         )
     }
 
-    var expanded by rememberSaveable { mutableStateOf(true) }
+    var expanded by rememberPersistedSectionExpanded(AppConfig.PREF_SETTINGS_SECTION_TOOLS_EXPANDED, true)
 
     Column(
         modifier = Modifier
@@ -397,12 +399,6 @@ private fun NovaSettingsToolsCard(
                             color = colors.textPrimary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                        )
-                        Icon(
-                            painter = painterResource(R.drawable.ic_chevron_end_24dp),
-                            contentDescription = null,
-                            tint = colors.textSecondary,
-                            modifier = Modifier.size(18.dp),
                         )
                     }
                 }
