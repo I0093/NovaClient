@@ -1,17 +1,13 @@
 package com.v2ray.ang.ui.mobile.main.component
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -37,14 +33,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -131,13 +134,20 @@ fun MainScreen(
         }
     }
 
+    val selectTab: (NovaMainTab) -> Unit = { newTab ->
+        if (selectedTab == NovaMainTab.SETTINGS && newTab != NovaMainTab.SETTINGS) {
+            applyPendingSettingsChanges(context, mainViewModel)
+        }
+        selectedTab = newTab
+    }
+
     // Back from Settings/Configs tabs returns to Home before moving app to background.
     BackHandler(enabled = !showAddConfig && selectedTab != NovaMainTab.HOME) {
         if (showSearch) {
             onAction(MainAction.Search(""))
             showSearch = false
         } else {
-            selectedTab = NovaMainTab.HOME
+            selectTab(NovaMainTab.HOME)
         }
     }
 
@@ -181,6 +191,11 @@ fun MainScreen(
     }
 
     val colors = NovaTheme.colors
+    var retainAllTabs by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        withFrameNanos { }
+        retainAllTabs = true
+    }
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             contentWindowInsets = WindowInsets.statusBars,
@@ -188,63 +203,93 @@ fun MainScreen(
             bottomBar = {
                 NovaBottomBar(
                     selectedTab = selectedTab,
-                    onSelectTab = { newTab ->
-                        if (selectedTab == NovaMainTab.SETTINGS && newTab != NovaMainTab.SETTINGS) {
-                            applyPendingSettingsChanges(context, mainViewModel)
-                        }
-                        selectedTab = newTab
-                    },
+                    onSelectTab = selectTab,
                 )
             },
         ) { innerPadding ->
-            AnimatedContent(
-                targetState = selectedTab,
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-                transitionSpec = {
-                    val direction = if (targetState.ordinal >= initialState.ordinal) 1 else -1
-                    (fadeIn(tween(180)) + slideInHorizontally(tween(180)) { direction * (it / 16) }) togetherWith
-                        (fadeOut(tween(140)) + slideOutHorizontally(tween(140)) { -direction * (it / 16) }) using
-                        SizeTransform(clip = false)
-                },
-                label = "NovaTabTransition",
-            ) { tab ->
-                when (tab) {
-                    NovaMainTab.HOME -> {
-                        NovaHomeScreen(
-                            mainViewModel = mainViewModel,
-                            uiState = uiState,
-                            onAction = onAction,
-                            onMoreMenuAction = handleMoreMenuAction,
-                            onNavigate = onNavigate,
-                            onOpenAddConfig = { showAddConfig = true },
-                            onOpenConfigsTab = { selectedTab = NovaMainTab.CONFIGS },
-                        )
-                    }
+            ) {
+                NovaMainTab.entries.forEach { tab ->
+                    if (tab == selectedTab || retainAllTabs) {
+                        key(tab) {
+                            val isActive = tab == selectedTab
+                            val alpha by animateFloatAsState(
+                                targetValue = if (isActive) 1f else 0f,
+                                animationSpec = tween(durationMillis = if (isActive) 180 else 140),
+                                label = "NovaTabAlpha",
+                            )
+                            val slideFactor by animateFloatAsState(
+                                targetValue = (tab.ordinal - selectedTab.ordinal).coerceIn(-1, 1).toFloat(),
+                                animationSpec = tween(durationMillis = if (isActive) 180 else 140),
+                                label = "NovaTabSlide",
+                            )
+                            val inactiveModifier = if (isActive) {
+                                Modifier
+                            } else {
+                                Modifier
+                                    .clearAndSetSemantics { }
+                                    .pointerInput(Unit) {
+                                        awaitPointerEventScope {
+                                            while (true) {
+                                                val event = awaitPointerEvent(PointerEventPass.Initial)
+                                                event.changes.forEach { it.consume() }
+                                            }
+                                        }
+                                    }
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .zIndex(if (isActive) 1f else 0f)
+                                    .graphicsLayer {
+                                        this.alpha = alpha
+                                        translationX = slideFactor * (size.width / 16f)
+                                    }
+                                    .then(inactiveModifier),
+                            ) {
+                                when (tab) {
+                                    NovaMainTab.HOME -> {
+                                        NovaHomeScreen(
+                                            mainViewModel = mainViewModel,
+                                            uiState = uiState,
+                                            onAction = onAction,
+                                            onMoreMenuAction = handleMoreMenuAction,
+                                            onNavigate = onNavigate,
+                                            onOpenAddConfig = { showAddConfig = true },
+                                            onOpenConfigsTab = { selectTab(NovaMainTab.CONFIGS) },
+                                        )
+                                    }
 
-                    NovaMainTab.CONFIGS -> {
-                        NovaConfigsScreen(
-                            mainViewModel = mainViewModel,
-                            uiState = uiState,
-                            isLoading = isLoading,
-                            showSearch = showSearch,
-                            onSearchToggle = { showSearch = it },
-                            onOpenAddConfig = { showAddConfig = true },
-                            onMoreMenuAction = handleMoreMenuAction,
-                            onOpenSubscriptions = { onNavigate(MainDestination.Subscriptions) },
-                            onShareOrMoreServer = { guid, profile ->
-                                shareTarget = Triple(guid, profile, true)
-                            },
-                            onAction = onAction,
-                        )
-                    }
+                                    NovaMainTab.CONFIGS -> {
+                                        NovaConfigsScreen(
+                                            mainViewModel = mainViewModel,
+                                            uiState = uiState,
+                                            isLoading = isLoading,
+                                            showSearch = showSearch,
+                                            onSearchToggle = { showSearch = it },
+                                            onOpenAddConfig = { showAddConfig = true },
+                                            onMoreMenuAction = handleMoreMenuAction,
+                                            onOpenSubscriptions = { onNavigate(MainDestination.Subscriptions) },
+                                            onShareOrMoreServer = { guid, profile ->
+                                                shareTarget = Triple(guid, profile, true)
+                                            },
+                                            onAction = onAction,
+                                        )
+                                    }
 
-                    NovaMainTab.SETTINGS -> {
-                        NovaSettingsTab(
-                            mainViewModel = mainViewModel,
-                            onNavigate = onNavigate,
-                        )
+                                    NovaMainTab.SETTINGS -> {
+                                        NovaSettingsTab(
+                                            mainViewModel = mainViewModel,
+                                            isActive = isActive,
+                                            onNavigate = onNavigate,
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -277,14 +322,17 @@ private fun applyPendingSettingsChanges(
 @Composable
 private fun NovaSettingsTab(
     mainViewModel: MainViewModel,
+    isActive: Boolean,
     onNavigate: (MainDestination) -> Unit,
 ) {
     val context = LocalContext.current
     val settingsViewModel: SettingsViewModel = viewModel()
     val colors = NovaTheme.colors
 
-    LaunchedEffect(Unit) {
-        settingsViewModel.refreshSystemVpnSettingsAvailability()
+    LaunchedEffect(isActive) {
+        if (isActive) {
+            settingsViewModel.refreshSystemVpnSettingsAvailability()
+        }
     }
     DisposableEffect(Unit) {
         onDispose {

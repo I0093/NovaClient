@@ -28,7 +28,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,6 +68,10 @@ fun NovaBottomBar(
     val colors = NovaTheme.colors
     val containerShape = RoundedCornerShape(30.dp)
     val shadowColor = colors.cardShadow.copy(alpha = if (colors.isDark) 0.55f else 0.22f)
+    var visualSelectedTab by remember { mutableStateOf(selectedTab) }
+    LaunchedEffect(selectedTab) {
+        visualSelectedTab = selectedTab
+    }
 
     Box(
         modifier = modifier
@@ -94,13 +102,13 @@ fun NovaBottomBar(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 NovaMainTab.entries.forEach { tab ->
-                    val selected = tab == selectedTab
+                    val selected = tab == visualSelectedTab
                     val tint = if (selected) colors.navActiveContent else colors.textSecondary
                     val pillColor = if (selected) colors.navActivePill else Color.Transparent
                     val pillShape = RoundedCornerShape(28.dp)
                     val interactionSource = remember { MutableInteractionSource() }
                     val pressed = interactionSource.collectIsPressedAsState().value
-                    val pressTint = if (pressed && !selected) colors.textSecondary.copy(alpha = 0.08f) else Color.Transparent
+                    val pressTint = if (pressed && !selected) colors.textSecondary.copy(alpha = 0.06f) else Color.Transparent
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -109,7 +117,10 @@ fun NovaBottomBar(
                                 interactionSource = interactionSource,
                                 indication = null,
                                 role = Role.Tab,
-                                onClick = { onSelectTab(tab) },
+                                onClick = {
+                                    visualSelectedTab = tab
+                                    onSelectTab(tab)
+                                },
                             ),
                         contentAlignment = Alignment.Center,
                     ) {
