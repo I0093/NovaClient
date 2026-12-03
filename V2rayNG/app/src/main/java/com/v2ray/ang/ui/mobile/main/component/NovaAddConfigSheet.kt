@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -35,7 +34,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -203,7 +201,6 @@ fun NovaAddConfigSheet(
             ) {
                 AddConfigGroupCard(
                     items = importSourceItems,
-                    highlightFirstRow = true,
                     onSelect = { item ->
                         onDismiss()
                         onAction(item.action)
@@ -212,7 +209,6 @@ fun NovaAddConfigSheet(
 
                 AddConfigGroupCard(
                     items = compositeConfigItems,
-                    highlightFirstRow = false,
                     onSelect = { item ->
                         onDismiss()
                         onAction(item.action)
@@ -221,7 +217,6 @@ fun NovaAddConfigSheet(
 
                 AddConfigGroupCard(
                     items = manualProtocolItems,
-                    highlightFirstRow = false,
                     onSelect = { item ->
                         onDismiss()
                         onAction(item.action)
@@ -237,7 +232,6 @@ fun NovaAddConfigSheet(
 @Composable
 private fun AddConfigGroupCard(
     items: List<ImportMenuAction>,
-    highlightFirstRow: Boolean,
     onSelect: (ImportMenuAction) -> Unit,
 ) {
     val colors = NovaTheme.colors
@@ -246,22 +240,8 @@ private fun AddConfigGroupCard(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        items.forEachIndexed { index, item ->
+        items.forEach { item ->
             val chip = item.chipSpec(colors)
-            val rowModifier = if (highlightFirstRow && index == 0) {
-                Modifier
-                    .fillMaxWidth()
-                    .background(
-                        Brush.horizontalGradient(
-                            listOf(
-                                colors.navActivePill.copy(alpha = 0.42f),
-                                Color.Transparent,
-                            )
-                        )
-                    )
-            } else {
-                Modifier.fillMaxWidth()
-            }
             val label = stringResource(item.labelRes)
 
             Surface(
@@ -278,7 +258,8 @@ private fun AddConfigGroupCard(
                 border = BorderStroke(1.dp, colors.cardBorder),
             ) {
                 Row(
-                    modifier = rowModifier
+                    modifier = Modifier
+                        .fillMaxWidth()
                         .defaultMinSize(minHeight = 48.dp)
                         .clickable { onSelect(item) }
                         .padding(horizontal = 14.dp, vertical = 7.dp),

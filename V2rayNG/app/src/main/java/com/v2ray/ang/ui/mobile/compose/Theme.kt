@@ -151,24 +151,75 @@ internal fun containsPersianOrArabic(text: String): Boolean {
     return false
 }
 
+private val NUMERIC_WITH_UNIT_REGEX = Regex(
+    """^[+-]?\d+(?:\.\d+)?(?:(?:ns|us|µs|ms|s|m|h|d|w|b|kb|mb|gb|tb|kib|mib|gib|bps|kbps|mbps|gbps|k|x|%)+)?$""",
+    RegexOption.IGNORE_CASE,
+)
+private val COMPOUND_DURATION_REGEX = Regex(
+    """^(?:\d+(?:\.\d+)?(?:ns|us|µs|ms|s|m|h|d))+$""",
+    RegexOption.IGNORE_CASE,
+)
+private val STANDALONE_UNIT_REGEX = Regex(
+    """^(?:ns|us|µs|ms|s|m|h|d|w|b|kb|mb|gb|tb|kib|mib|gib|bps|kbps|mbps|gbps|x|%)$""",
+    RegexOption.IGNORE_CASE,
+)
+private val IPV4_OR_RANGE_REGEX = Regex(
+    """^\d{1,3}(?:\.(?:\d{1,3}|[xX])){2,3}(?:/\d{1,2})?(?::\d{1,5})?$"""
+)
+private val WHITESPACE_REGEX = Regex("""\s+""")
+
+private fun isSingleNumericToken(token: String): Boolean {
+    if (token.isEmpty()) return false
+    return NUMERIC_WITH_UNIT_REGEX.matches(token) || COMPOUND_DURATION_REGEX.matches(token)
+}
+
+private fun isNumericPart(part: String): Boolean {
+    if (IPV4_OR_RANGE_REGEX.matches(part)) return true
+    if (isSingleNumericToken(part)) return true
+    val dashIndex = part.indexOf('-', startIndex = 1)
+    if (dashIndex > 0 && dashIndex < part.lastIndex && part.indexOf('-', startIndex = dashIndex + 1) == -1) {
+        val left = part.substring(0, dashIndex).trim()
+        val right = part.substring(dashIndex + 1).trim()
+        if (isSingleNumericToken(left) && isSingleNumericToken(right)) {
+            return true
+        }
+    }
+    val words = part.split(WHITESPACE_REGEX).filter { it.isNotEmpty() }
+    if (words.size >= 2) {
+        var index = 0
+        while (index < words.size) {
+            val current = words[index]
+            val next = words.getOrNull(index + 1)
+            if (isSingleNumericToken(current) && next != null && STANDALONE_UNIT_REGEX.matches(next)) {
+                index += 2
+            } else if (isSingleNumericToken(current)) {
+                index += 1
+            } else {
+                return false
+            }
+        }
+        return true
+    }
+    return false
+}
+
 internal fun isNumericOrIpText(value: String): Boolean {
     val trimmed = value.trim()
     if (trimmed.isEmpty() || containsPersianOrArabic(trimmed) || trimmed.contains("://")) {
         return false
     }
-    var hasDigit = false
-    var hasHexLetter = false
-    var colonCount = 0
-    for (ch in trimmed) {
-        when (ch) {
-            in '0'..'9' -> hasDigit = true
-            in 'a'..'f', in 'A'..'F' -> hasHexLetter = true
-            ':' -> colonCount++
-            '.', '-', '/', ',', '[', ']', ' ' -> Unit
-            else -> return false
+    if (trimmed.count { it == ':' } >= 2) {
+        val hasDigit = trimmed.any { it in '0'..'9' }
+        val validIpv6 = trimmed.all {
+            it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' ||
+                it == ':' || it == '.' || it == '/' || it == '[' || it == ']' || it == ',' || it == ' '
         }
+        if (hasDigit && validIpv6) return true
     }
-    return hasDigit && (!hasHexLetter || colonCount >= 2)
+    val parts = trimmed.split(',').map { it.trim() }
+    if (parts.dropLast(1).any { it.isEmpty() }) return false
+    val nonEmpty = parts.filter { it.isNotEmpty() }
+    return nonEmpty.isNotEmpty() && nonEmpty.all(::isNumericPart)
 }
 
 @Immutable
@@ -224,7 +275,7 @@ private val NovaLightPalette = NovaColorPalette(
     limePressed = Color(0xFFB5E628),
     onLime = Color(0xFF0F172A),
     navActivePill = Color(0xFFE7FBAD),
-    navActiveContent = Color(0xFF0F172A),
+    navActiveContent = Color(0xFF17243A),
     selectedCardSurface = Color(0xFFF6FDE5),
     selectedCardBorder = Color(0xFF9EDB14),
     downloadBlue = Color(0xFF3B82F6),
@@ -361,6 +412,40 @@ object NovaTheme {
             textDirection = TextDirection.Content,
         )
     }
+
+    @Composable
+    @ReadOnlyComposable
+    fun optionTextStyle(
+        text: String,
+        selected: Boolean,
+        baseStyle: TextStyle = MaterialTheme.typography.bodyMedium,
+        color: Color = colors.textPrimary,
+    ): TextStyle {
+        val hasPersian = containsPersianOrArabic(text)
+        val isNumeric = !hasPersian && isNumericOrIpText(text)
+        val fontFamily = if (isNumeric) InterFontFamily else fontFamilyFor(text)
+        val fontWeight = if (isNumeric || selected) FontWeight.SemiBold else FontWeight.Normal
+        return baseStyle.copy(
+            fontFamily = fontFamily,
+            fontWeight = fontWeight,
+            color = color,
+            textDirection = TextDirection.Content,
+        )
+    }
+
+    @Composable
+    @ReadOnlyComposable
+    fun displayedValueStyle(
+        text: String,
+        isSelectedValue: Boolean,
+        baseStyle: TextStyle = MaterialTheme.typography.bodySmall,
+        color: Color = colors.textSecondary,
+    ): TextStyle = optionTextStyle(
+        text = text,
+        selected = isSelectedValue,
+        baseStyle = baseStyle,
+        color = color,
+    )
 
     @Composable
     @ReadOnlyComposable

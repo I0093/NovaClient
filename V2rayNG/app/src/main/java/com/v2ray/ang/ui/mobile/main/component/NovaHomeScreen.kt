@@ -397,27 +397,6 @@ private fun NovaHomeHeader(
                         },
                     )
 
-                    NovaOverflowDivider()
-
-                    NovaOverflowMenuItem(
-                        iconRes = R.drawable.ic_swap_24dp,
-                        label = stringResource(MainMoreMenuAction.TestAll.labelRes),
-                        onClick = {
-                            showOverflow = false
-                            onMoreMenuAction(MainMoreMenuAction.TestAll)
-                        },
-                    )
-                    NovaOverflowMenuItem(
-                        iconRes = R.drawable.ic_play_24dp,
-                        label = stringResource(MainMoreMenuAction.TestAllRealPing.labelRes),
-                        onClick = {
-                            showOverflow = false
-                            onMoreMenuAction(MainMoreMenuAction.TestAllRealPing)
-                        },
-                    )
-
-                    NovaOverflowDivider()
-
                     NovaOverflowMenuItem(
                         iconRes = R.drawable.ic_refresh_24dp,
                         label = stringResource(MainMoreMenuAction.RestartService.labelRes),
@@ -426,8 +405,6 @@ private fun NovaHomeHeader(
                             onMoreMenuAction(MainMoreMenuAction.RestartService)
                         },
                     )
-
-                    NovaOverflowDivider()
 
                     NovaOverflowMenuItem(
                         iconRes = R.drawable.ic_power_24dp,

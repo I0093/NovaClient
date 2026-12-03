@@ -268,12 +268,13 @@ fun ProxyChainScreen(
                                 val memberText = member.ifBlank { stringResource(R.string.server_proxy_chain_member_unselected) }
                                 Text(
                                     text = memberText,
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontFamily = NovaTheme.fontFamilyFor(memberText),
+                                    style = NovaTheme.displayedValueStyle(
+                                        text = memberText,
+                                        isSelectedValue = member.isNotBlank(),
+                                        baseStyle = MaterialTheme.typography.bodyMedium,
+                                        color = if (member.isBlank()) colors.textSecondary
+                                        else colors.textPrimary,
                                     ),
-                                    color = if (member.isBlank()) colors.textSecondary
-                                    else colors.textPrimary,
-                                    fontWeight = if (member.isBlank()) FontWeight.Normal else FontWeight.Medium,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)

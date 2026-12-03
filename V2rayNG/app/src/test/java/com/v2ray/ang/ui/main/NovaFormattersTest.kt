@@ -1,6 +1,8 @@
 package com.v2ray.ang.ui.main
 
+import androidx.compose.ui.unit.dp
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.R
 import com.v2ray.ang.dto.TrafficStatsSnapshot
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
@@ -246,9 +248,18 @@ class NovaFormattersTest {
     }
 
     @Test
-    fun numericOrIpFieldDetectionMatchesPortsAndIpsOnly() {
+    fun numericOrIpFieldDetectionMatchesPortsUnitsAndRanges() {
+        assertTrue(isNumericOrIpText("2"))
         assertTrue(isNumericOrIpText("443"))
+        assertTrue(isNumericOrIpText("3m"))
+        assertTrue(isNumericOrIpText("5m"))
+        assertTrue(isNumericOrIpText("30s"))
+        assertTrue(isNumericOrIpText("100ms"))
+        assertTrue(isNumericOrIpText("100 ms"))
+        assertTrue(isNumericOrIpText("1h30m"))
         assertTrue(isNumericOrIpText("185.243.115.92"))
+        assertTrue(isNumericOrIpText("10.10.14.x"))
+        assertTrue(isNumericOrIpText("192.168.100.x"))
         assertTrue(isNumericOrIpText("1.1.1.1:2408"))
         assertTrue(isNumericOrIpText("2606:4700:4700::1111"))
         assertTrue(isNumericOrIpText("[2606:4700::1]:443"))
@@ -257,9 +268,25 @@ class NovaFormattersTest {
 
         assertFalse(isNumericOrIpText(""))
         assertFalse(isNumericOrIpText("   "))
+        assertFalse(isNumericOrIpText("HEAD"))
+        assertFalse(isNumericOrIpText("GET"))
+        assertFalse(isNumericOrIpText("h2"))
+        assertFalse(isNumericOrIpText("http/1.1"))
+        assertFalse(isNumericOrIpText("X25519"))
+        assertFalse(isNumericOrIpText("2022-blake3-aes-128-gcm"))
         assertFalse(isNumericOrIpText("Frankfurt 01"))
         assertFalse(isNumericOrIpText("example.com"))
         assertFalse(isNumericOrIpText("https://example.com/sub"))
         assertFalse(isNumericOrIpText("تهران ۱"))
+    }
+
+    @Test
+    fun bottomNavTabsUseExpectedNovaIconsAndSizes() {
+        assertEquals(R.drawable.ic_home_nova, NovaMainTab.HOME.iconRes)
+        assertEquals(24.dp, NovaMainTab.HOME.iconSize)
+        assertEquals(R.drawable.ic_configs_nova, NovaMainTab.CONFIGS.iconRes)
+        assertEquals(24.dp, NovaMainTab.CONFIGS.iconSize)
+        assertEquals(R.drawable.ic_settings_24dp, NovaMainTab.SETTINGS.iconRes)
+        assertEquals(21.dp, NovaMainTab.SETTINGS.iconSize)
     }
 }

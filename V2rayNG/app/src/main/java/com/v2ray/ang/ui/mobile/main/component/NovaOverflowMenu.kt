@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -102,13 +101,4 @@ internal fun NovaOverflowMenuItem(
             overflow = TextOverflow.Ellipsis,
         )
     }
-}
-
-@Composable
-internal fun NovaOverflowDivider() {
-    HorizontalDivider(
-        modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
-        thickness = 0.8.dp,
-        color = NovaTheme.colors.cardBorder,
-    )
 }

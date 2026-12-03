@@ -2,6 +2,7 @@ package com.v2ray.ang.ui.mobile.compose
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,7 +19,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -31,6 +31,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -244,13 +245,17 @@ fun <T> SelectListDialog(
         onDismissRequest = onDismiss,
         title = title?.let { { Text(it) } },
         text = {
-            LazyColumn {
-                itemsIndexed(options) { index, option ->
-                    val isSelected = option == selectedOption
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                itemsIndexed(options) { _, option ->
+                    val isSelected = showRadio && option == selectedOption
                     val label = optionText(option)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(if (isSelected) colors.chipSurface.copy(alpha = 0.75f) else Color.Transparent)
                             .then(
                                 if (showRadio) Modifier.selectable(
                                     selected = isSelected,
@@ -258,7 +263,7 @@ fun <T> SelectListDialog(
                                     role = Role.RadioButton
                                 ) else Modifier.clickable { onSelected(option) }
                             )
-                            .padding(vertical = 12.dp, horizontal = 4.dp),
+                            .padding(vertical = 11.dp, horizontal = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (showRadio) {
@@ -274,15 +279,13 @@ fun <T> SelectListDialog(
                         }
                         Text(
                             text = label,
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontFamily = NovaTheme.fontFamilyFor(label),
+                            style = NovaTheme.optionTextStyle(
+                                text = label,
+                                selected = isSelected,
                                 color = colors.textPrimary,
                             ),
                             modifier = Modifier.weight(1f)
                         )
-                    }
-                    if (index < options.lastIndex) {
-                        HorizontalDivider(thickness = 0.75.dp, color = colors.hairline)
                     }
                 }
             }

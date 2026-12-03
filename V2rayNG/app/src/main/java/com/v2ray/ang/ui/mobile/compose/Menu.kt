@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -38,6 +39,7 @@ fun NovaDropdownMenu(
 fun <T> AppDropdownMenuItems(
     items: List<T>,
     labelRes: (T) -> Int,
+    selectedItem: T? = null,
     onSelected: (T) -> Unit
 ) {
     val colors = NovaTheme.colors
@@ -47,8 +49,12 @@ fun <T> AppDropdownMenuItems(
             text = {
                 Text(
                     text = label,
-                    fontFamily = NovaTheme.fontFamilyFor(label),
-                    color = colors.textPrimary,
+                    style = NovaTheme.optionTextStyle(
+                        text = label,
+                        selected = item == selectedItem,
+                        baseStyle = MaterialTheme.typography.bodyLarge,
+                        color = colors.textPrimary,
+                    ),
                 )
             },
             onClick = { onSelected(item) }

@@ -1,11 +1,14 @@
 package com.v2ray.ang.ui.mobile.server
 
 import androidx.annotation.ArrayRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -15,7 +18,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -168,31 +173,49 @@ private fun PresetField(
         )
         // Below the field, lined up with its edge inside the padding FormTextField gives it.
         val colors = NovaTheme.colors
+        val selectedIndex = if (value.isBlank()) FieldPresets.DEFAULT else held?.takeIf { it.first == value }?.second
         NovaDropdownMenu(
             expanded = expanded && enabled,
             onDismissRequest = { expanded = false },
             offset = DpOffset(16.dp, 0.dp),
         ) {
+            val defaultSelected = selectedIndex == FieldPresets.DEFAULT
             DropdownMenuItem(
                 text = {
                     Text(
                         text = defaultName,
-                        fontFamily = NovaTheme.fontFamilyFor(defaultName),
-                        color = colors.textPrimary,
+                        style = NovaTheme.optionTextStyle(
+                            text = defaultName,
+                            selected = defaultSelected,
+                            baseStyle = MaterialTheme.typography.bodyLarge,
+                            color = colors.textPrimary,
+                        ),
                     )
                 },
+                modifier = Modifier
+                    .padding(horizontal = 4.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (defaultSelected) colors.chipSurface.copy(alpha = 0.75f) else Color.Transparent),
                 onClick = { choose(FieldPresets.DEFAULT) }
             )
-            HorizontalDivider(thickness = 0.75.dp, color = colors.hairline)
             names.forEachIndexed { index, name ->
+                val isSelected = selectedIndex == index
                 DropdownMenuItem(
                     text = {
                         Text(
                             text = name,
-                            fontFamily = NovaTheme.fontFamilyFor(name),
-                            color = colors.textPrimary,
+                            style = NovaTheme.optionTextStyle(
+                                text = name,
+                                selected = isSelected,
+                                baseStyle = MaterialTheme.typography.bodyLarge,
+                                color = colors.textPrimary,
+                            ),
                         )
                     },
+                    modifier = Modifier
+                        .padding(horizontal = 4.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (isSelected) colors.chipSurface.copy(alpha = 0.75f) else Color.Transparent),
                     onClick = { choose(index) }
                 )
             }

@@ -165,21 +165,7 @@ fun ShareMethodDialog(
                     )
                 }
 
-                menuActions.forEachIndexed { index, action ->
-                    val prev = menuActions.getOrNull(index - 1)
-                    if (prev != null && prev.isShareAction != action.isShareAction) {
-                        HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                            thickness = 0.75.dp,
-                            color = colors.hairline,
-                        )
-                    } else if (action == ServerMenuAction.Delete && index > 0) {
-                        HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                            thickness = 0.75.dp,
-                            color = colors.hairline,
-                        )
-                    }
+                menuActions.forEach { action ->
                     val isDelete = action == ServerMenuAction.Delete
                     val label = stringResource(action.labelRes)
                     val tint = if (isDelete) colors.errorRed else colors.textPrimary

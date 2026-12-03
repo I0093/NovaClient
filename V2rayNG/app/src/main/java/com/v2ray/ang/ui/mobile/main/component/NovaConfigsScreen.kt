@@ -308,7 +308,6 @@ private fun NovaConfigsTopBar(
                                 onMoreMenuAction(MainMoreMenuAction.UpdateSubscriptions)
                             },
                         )
-                        NovaOverflowDivider()
                         NovaOverflowMenuItem(
                             iconRes = R.drawable.ic_swap_24dp,
                             label = stringResource(MainMoreMenuAction.TestAll.labelRes),
@@ -341,7 +340,6 @@ private fun NovaConfigsTopBar(
                                 onMoreMenuAction(MainMoreMenuAction.LocateSelected)
                             },
                         )
-                        NovaOverflowDivider()
                         NovaOverflowMenuItem(
                             iconRes = R.drawable.ic_share_24dp,
                             label = stringResource(MainMoreMenuAction.ExportAll.labelRes),
@@ -358,7 +356,6 @@ private fun NovaConfigsTopBar(
                                 onMoreMenuAction(MainMoreMenuAction.RestartService)
                             },
                         )
-                        NovaOverflowDivider()
                         NovaOverflowMenuItem(
                             iconRes = R.drawable.ic_delete_24dp,
                             label = stringResource(MainMoreMenuAction.DeleteDuplicate.labelRes),

@@ -290,12 +290,13 @@ fun ServerGroupScreen(
                         ) {
                             Text(
                                 text = fallbackDisplay,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    fontFamily = NovaTheme.fontFamilyFor(fallbackDisplay),
+                                style = NovaTheme.displayedValueStyle(
+                                    text = fallbackDisplay,
+                                    isSelectedValue = fallbackTag.isNotBlank(),
+                                    baseStyle = MaterialTheme.typography.bodyMedium,
+                                    color = if (fallbackTag.isBlank()) colors.textSecondary
+                                    else colors.textPrimary,
                                 ),
-                                color = if (fallbackTag.isBlank()) colors.textSecondary
-                                else colors.textPrimary,
-                                fontWeight = if (fallbackTag.isBlank()) FontWeight.Normal else FontWeight.Medium,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier

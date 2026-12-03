@@ -163,9 +163,14 @@ class ServerAetherKeysActivity : BaseComponentActivity() {
                 ) {
                     RadioButton(selected = selected, onClick = null, enabled = enabled)
                     Spacer(modifier = Modifier.width(12.dp))
+                    val kindLabel = if (kind == AetherKeyKind.ALL) all else protocolLabels.getOrElse(protocolValues.indexOf(kind.type)) { kind.type }
                     Text(
-                        text = if (kind == AetherKeyKind.ALL) all else protocolLabels.getOrElse(protocolValues.indexOf(kind.type)) { kind.type },
-                        style = MaterialTheme.typography.bodyLarge
+                        text = kindLabel,
+                        style = NovaTheme.optionTextStyle(
+                            text = kindLabel,
+                            selected = selected,
+                            baseStyle = MaterialTheme.typography.bodyLarge,
+                        ),
                     )
                 }
             }

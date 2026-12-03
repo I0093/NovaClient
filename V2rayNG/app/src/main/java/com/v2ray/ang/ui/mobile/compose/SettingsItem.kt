@@ -127,6 +127,7 @@ private fun SettingsItemRow(
     enabled: Boolean,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    isValueDescription: Boolean = false,
     trailing: @Composable (() -> Unit)? = null
 ) {
     val colors = NovaTheme.colors
@@ -196,12 +197,15 @@ private fun SettingsItemRow(
                         Spacer(modifier = Modifier.height(3.dp))
                         Text(
                             text = description,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                fontFamily = NovaTheme.fontFamilyFor(description),
-                                fontSize = 12.5.sp,
-                                lineHeight = 17.sp,
+                            style = NovaTheme.displayedValueStyle(
+                                text = description,
+                                isSelectedValue = isValueDescription,
+                                baseStyle = MaterialTheme.typography.bodySmall.copy(
+                                    fontSize = 12.5.sp,
+                                    lineHeight = 17.sp,
+                                ),
+                                color = descriptionColor,
                             ),
-                            color = descriptionColor
                         )
                     }
                 }
@@ -240,7 +244,8 @@ fun SettingsEditItem(
         onClick = if (enabled) {
             { showDialog = true }
         } else null,
-        modifier = modifier
+        modifier = modifier,
+        isValueDescription = true,
     )
 
     if (showDialog) {
@@ -288,7 +293,8 @@ fun SettingsListItem(
         onClick = if (enabled) {
             { showDialog = true }
         } else null,
-        modifier = modifier
+        modifier = modifier,
+        isValueDescription = true,
     )
 
     if (showDialog) {

@@ -36,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.v2ray.ang.R
@@ -44,10 +45,11 @@ import com.v2ray.ang.ui.mobile.compose.NovaTheme
 enum class NovaMainTab(
     @DrawableRes val iconRes: Int,
     @StringRes val labelRes: Int,
+    val iconSize: Dp,
 ) {
-    HOME(R.drawable.ic_home_24dp, R.string.nav_home),
-    CONFIGS(R.drawable.ic_layers_24dp, R.string.nav_configs),
-    SETTINGS(R.drawable.ic_settings_24dp, R.string.nav_settings),
+    HOME(R.drawable.ic_home_nova, R.string.nav_home, 24.dp),
+    CONFIGS(R.drawable.ic_configs_nova, R.string.nav_configs, 24.dp),
+    SETTINGS(R.drawable.ic_settings_24dp, R.string.nav_settings, 21.dp),
 }
 
 @Composable
@@ -114,7 +116,7 @@ fun NovaBottomBar(
                                 painter = painterResource(tab.iconRes),
                                 contentDescription = stringResource(tab.labelRes),
                                 tint = tint,
-                                modifier = Modifier.size(21.dp),
+                                modifier = Modifier.size(tab.iconSize),
                             )
                             Spacer(modifier = Modifier.height(3.dp))
                             Text(
@@ -124,7 +126,7 @@ fun NovaBottomBar(
                                     fontFamily = NovaTheme.uiFontFamily,
                                     fontSize = 11.sp,
                                     lineHeight = 14.sp,
-                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                                 ),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,

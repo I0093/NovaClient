@@ -63,6 +63,7 @@ import com.v2ray.ang.ui.mobile.SettingsScreen
 import com.v2ray.ang.ui.mobile.compose.CollapsiblePreferenceGroupHeader
 import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.QRCodeDialog
+import com.v2ray.ang.ui.mobile.compose.SettingsMenuItem
 import com.v2ray.ang.ui.mobile.compose.SubscriptionUpdateDialog
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.ui.mobile.rememberPersistedSectionExpanded
@@ -328,7 +329,6 @@ private fun NovaSettingsTab(
 private fun NovaSettingsToolsCard(
     onNavigate: (MainDestination) -> Unit,
 ) {
-    val colors = NovaTheme.colors
     val destinations = remember {
         listOf(
             MainDestination.Subscriptions,
@@ -344,11 +344,7 @@ private fun NovaSettingsToolsCard(
 
     var expanded by rememberPersistedSectionExpanded(AppConfig.PREF_SETTINGS_SECTION_TOOLS_EXPANDED, true)
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         CollapsiblePreferenceGroupHeader(
             title = stringResource(R.string.nova_tools_section),
             expanded = expanded,
@@ -356,54 +352,13 @@ private fun NovaSettingsToolsCard(
             icon = painterResource(R.drawable.ic_tools_24dp),
         )
         if (expanded) {
-            val cardShape = RoundedCornerShape(22.dp)
             destinations.forEach { dest ->
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                    shape = cardShape,
-                    color = colors.cardTranslucent,
-                    border = BorderStroke(1.dp, colors.cardBorder),
-                    shadowElevation = if (colors.isDark) 4.dp else 5.dp,
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onNavigate(dest) }
-                            .padding(horizontal = 14.dp, vertical = 13.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(36.dp)
-                                .clip(RoundedCornerShape(11.dp))
-                                .background(colors.accentChipBg),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                painter = painterResource(dest.iconRes),
-                                contentDescription = null,
-                                tint = colors.accentChipFg,
-                                modifier = Modifier.size(19.dp),
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        val destLabel = stringResource(dest.labelRes)
-                        Text(
-                            text = destLabel,
-                            modifier = Modifier.weight(1f),
-                            fontFamily = NovaTheme.fontFamilyFor(destLabel),
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.textPrimary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
+                SettingsMenuItem(
+                    icon = painterResource(dest.iconRes),
+                    title = stringResource(dest.labelRes),
+                    onClick = { onNavigate(dest) },
+                )
             }
         }
-        Spacer(modifier = Modifier.height(6.dp))
     }
 }

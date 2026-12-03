@@ -1,10 +1,12 @@
 package com.v2ray.ang.ui.mobile.compose
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -12,7 +14,7 @@ import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +24,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
@@ -192,31 +196,48 @@ fun FormDropdownField(
         ) {
             // A first entry, by its name, whose pick blanks the field, as the default of a preset field does.
             defaultOption?.let { name ->
+                val isSelected = value.isBlank()
                 DropdownMenuItem(
                     text = {
                         Text(
                             text = name,
-                            fontFamily = NovaTheme.fontFamilyFor(name),
-                            color = colors.textPrimary,
+                            style = NovaTheme.optionTextStyle(
+                                text = name,
+                                selected = isSelected,
+                                baseStyle = MaterialTheme.typography.bodyLarge,
+                                color = colors.textPrimary,
+                            ),
                         )
                     },
+                    modifier = Modifier
+                        .padding(horizontal = 4.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (isSelected) colors.chipSurface.copy(alpha = 0.75f) else Color.Transparent),
                     onClick = {
                         onValueChange("")
                         expanded = false
                         focusManager.clearFocus()
                     }
                 )
-                HorizontalDivider(thickness = 0.75.dp, color = colors.hairline)
             }
             visibleOptions.forEach { option ->
+                val isSelected = option == value
                 DropdownMenuItem(
                     text = {
                         Text(
                             text = option,
-                            fontFamily = NovaTheme.fontFamilyFor(option),
-                            color = colors.textPrimary,
+                            style = NovaTheme.optionTextStyle(
+                                text = option,
+                                selected = isSelected,
+                                baseStyle = MaterialTheme.typography.bodyLarge,
+                                color = colors.textPrimary,
+                            ),
                         )
                     },
+                    modifier = Modifier
+                        .padding(horizontal = 4.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (isSelected) colors.chipSurface.copy(alpha = 0.75f) else Color.Transparent),
                     onClick = {
                         onValueChange(option)
                         expanded = false
