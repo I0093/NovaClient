@@ -96,11 +96,6 @@ fun AboutScreen(
         ) {
             Spacer(modifier = Modifier.height(6.dp))
             SettingsMenuItem(
-                icon = painterResource(R.drawable.ic_source_code_24dp),
-                title = stringResource(R.string.title_source_code),
-                onClick = { viewModel.openSourceCodeUrl(context) }
-            )
-            SettingsMenuItem(
                 icon = painterResource(R.drawable.license_24px),
                 title = stringResource(R.string.title_oss_license),
                 onClick = { showOssDialog = true }
@@ -163,22 +158,39 @@ fun AboutScreen(
                         Column(modifier = Modifier.padding(12.dp)) {
                             val gplTitle = stringResource(R.string.nova_license_gpl3_title)
                             val gplSummary = stringResource(R.string.nova_license_gpl3_summary)
-                            Text(
-                                text = gplTitle,
-                                style = MaterialTheme.typography.labelLarge.copy(
-                                    fontFamily = NovaTheme.fontFamilyFor(gplTitle),
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = colors.textPrimary,
-                                ),
-                            )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = gplSummary,
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontFamily = NovaTheme.fontFamilyFor(gplSummary),
-                                    color = colors.textSecondary,
-                                ),
-                            )
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .clickable { viewModel.openSourceCodeUrl(context) }
+                                    .padding(vertical = 2.dp),
+                            ) {
+                                Text(
+                                    text = gplTitle,
+                                    style = MaterialTheme.typography.labelLarge.copy(
+                                        fontFamily = NovaTheme.fontFamilyFor(gplTitle),
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = colors.textPrimary,
+                                    ),
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = gplSummary,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontFamily = NovaTheme.fontFamilyFor(gplSummary),
+                                        color = colors.textSecondary,
+                                    ),
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = AppConfig.APP_URL,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontFamily = NovaTheme.numericFontFamily,
+                                        fontSize = 11.sp,
+                                        color = colors.downloadBlue,
+                                    ),
+                                )
+                            }
                             HorizontalDivider(
                                 modifier = Modifier.padding(vertical = 8.dp),
                                 thickness = 0.75.dp,

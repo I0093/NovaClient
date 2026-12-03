@@ -828,4 +828,8 @@
     <string name="connection_connected_tv">منپیز هڌ</string>
     <string name="nova_license_gpl3_title">مجوز عمومی همگانی گنو نسخه ۳ (GPL-3.0)</string>
     <string name="nova_license_gpl3_summary">کد برنامه Nova Client / v2rayNG تحت مجوز GNU GPLv3 منتشر شده است.</string>
+    <string name="connection_connecting">در هال ایتسال…</string>
+    <string name="connection_disconnecting">در هال گت…</string>
+    <string name="connection_status_connected">متصل</string>
+    <string name="connection_status_disconnected">گت</string>
 </resources>

@@ -165,7 +165,16 @@ fun FormDropdownField(
                 }
             },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            textStyle = NovaTheme.fieldTextStyle(value, keyboardType),
+            textStyle = if (!editable || value in options) {
+                NovaTheme.displayedValueStyle(
+                    text = value,
+                    isSelectedValue = true,
+                    baseStyle = MaterialTheme.typography.bodyLarge,
+                    color = NovaTheme.colors.textPrimary,
+                )
+            } else {
+                NovaTheme.fieldTextStyle(value, keyboardType)
+            },
             shape = NovaFieldShape,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             colors = novaOutlinedTextFieldColors(),

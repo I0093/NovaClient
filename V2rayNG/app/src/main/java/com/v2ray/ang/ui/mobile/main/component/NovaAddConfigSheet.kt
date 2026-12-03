@@ -82,53 +82,53 @@ private fun ImportMenuAction.chipSpec(colors: NovaColorPalette): AddChipSpec = w
     )
     ImportMenuAction.Vmess -> AddChipSpec(
         badgeText = "VM",
-        chipBackground = Color(0xFF7E57C2),
-        chipForeground = Color.White,
+        chipBackground = if (colors.isDark) Color(0xFF282047) else Color(0xFFF0EBFE),
+        chipForeground = if (colors.isDark) Color(0xFFA78BFA) else Color(0xFF7B4DF2),
     )
     ImportMenuAction.Vless -> AddChipSpec(
         badgeText = "VL",
-        chipBackground = colors.downloadBlue,
-        chipForeground = Color.White,
+        chipBackground = colors.downloadBadgeBg,
+        chipForeground = colors.downloadBlue,
     )
     ImportMenuAction.Shadowsocks -> AddChipSpec(
         badgeText = "SS",
-        chipBackground = Color(0xFF00ACC1),
-        chipForeground = Color.White,
+        chipBackground = if (colors.isDark) Color(0xFF133344) else Color(0xFFE0F7FA),
+        chipForeground = if (colors.isDark) Color(0xFF22D3EE) else Color(0xFF00838F),
     )
     ImportMenuAction.Socks -> AddChipSpec(
         badgeText = "S",
-        chipBackground = Color(0xFF43A047),
-        chipForeground = Color.White,
+        chipBackground = colors.uploadBadgeBg,
+        chipForeground = colors.uploadGreen,
     )
     ImportMenuAction.Http -> AddChipSpec(
         badgeText = "H",
-        chipBackground = Color(0xFFF59E0B),
-        chipForeground = Color.White,
+        chipBackground = if (colors.isDark) Color(0xFF3A2914) else Color(0xFFFEF3C7),
+        chipForeground = if (colors.isDark) Color(0xFFFBBF24) else Color(0xFFD97706),
     )
     ImportMenuAction.Trojan -> AddChipSpec(
         badgeText = "TR",
-        chipBackground = colors.errorRed,
-        chipForeground = Color.White,
+        chipBackground = if (colors.isDark) Color(0xFF3E1C26) else Color(0xFFFEE2E2),
+        chipForeground = colors.errorRed,
     )
     ImportMenuAction.WireGuard -> AddChipSpec(
         badgeText = "WG",
-        chipBackground = Color(0xFF1E88E5),
-        chipForeground = Color.White,
+        chipBackground = if (colors.isDark) Color(0xFF183153) else Color(0xFFE3F2FD),
+        chipForeground = if (colors.isDark) Color(0xFF60A5FA) else Color(0xFF1565C0),
     )
     ImportMenuAction.Hysteria2 -> AddChipSpec(
         badgeText = "H2",
-        chipBackground = Color(0xFF6B4C9A),
-        chipForeground = Color.White,
+        chipBackground = if (colors.isDark) Color(0xFF2C1F42) else Color(0xFFF3E8FF),
+        chipForeground = if (colors.isDark) Color(0xFFC084FC) else Color(0xFF6B21A8),
     )
     ImportMenuAction.Masque -> AddChipSpec(
         badgeText = "MQ",
-        chipBackground = colors.connectingAmber,
-        chipForeground = Color.White,
+        chipBackground = if (colors.isDark) Color(0xFF3A2914) else Color(0xFFFFF4E5),
+        chipForeground = colors.connectingAmber,
     )
     ImportMenuAction.Aether -> AddChipSpec(
         badgeText = "AT",
-        chipBackground = Color(0xFF009688),
-        chipForeground = Color.White,
+        chipBackground = if (colors.isDark) Color(0xFF123632) else Color(0xFFE0F2F1),
+        chipForeground = if (colors.isDark) Color(0xFF2DD4BF) else Color(0xFF00796B),
     )
 }
 

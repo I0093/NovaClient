@@ -66,6 +66,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -1185,7 +1187,7 @@ private fun UsageColumnItem(
 @Composable
 private fun NovaConnectButtonCard(
     connectState: ConnectVisualState,
-    connectingMessage: String?,
+    @Suppress("UNUSED_PARAMETER") connectingMessage: String?,
     durationText: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -1200,15 +1202,14 @@ private fun NovaConnectButtonCard(
         label = "ConnectButtonScale",
     )
 
-    val statusText = when (connectState) {
+    val stateLabel = when (connectState) {
         ConnectVisualState.CONNECTED -> stringResource(R.string.connection_status_connected)
         ConnectVisualState.DISCONNECTED -> stringResource(R.string.connection_status_disconnected)
-        ConnectVisualState.CONNECTING -> connectingMessage?.takeIf { it.isNotBlank() }
-            ?: stringResource(R.string.connection_connecting)
+        ConnectVisualState.CONNECTING -> stringResource(R.string.connection_connecting)
         ConnectVisualState.DISCONNECTING -> stringResource(R.string.connection_disconnecting)
     }
 
-    val actionLabel = when (connectState) {
+    val accessibilityLabel = when (connectState) {
         ConnectVisualState.CONNECTED -> stringResource(R.string.action_disconnect)
         ConnectVisualState.DISCONNECTED -> stringResource(R.string.action_connect)
         ConnectVisualState.CONNECTING -> stringResource(R.string.connection_connecting)
@@ -1254,6 +1255,7 @@ private fun NovaConnectButtonCard(
         modifier = modifier
             .height(72.dp)
             .graphicsLayer(scaleX = scale, scaleY = scale)
+            .semantics { contentDescription = accessibilityLabel }
             .shadow(
                 elevation = elevation,
                 shape = CircleShape,
@@ -1316,20 +1318,10 @@ private fun NovaConnectButtonCard(
                     color = contentColor.copy(alpha = 0.22f),
                 )
 
-                Column(
+                Box(
                     modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        text = statusText,
-                        fontFamily = NovaTheme.uiFontFamily,
-                        fontSize = 12.sp,
-                        lineHeight = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = contentColor.copy(alpha = 0.80f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         Text(
                             text = durationText,
@@ -1347,24 +1339,23 @@ private fun NovaConnectButtonCard(
                     }
                 }
 
-                if (enabled) {
-                    VerticalDivider(
-                        modifier = Modifier
-                            .padding(horizontal = 14.dp)
-                            .height(34.dp),
-                        thickness = 0.8.dp,
-                        color = contentColor.copy(alpha = 0.22f),
-                    )
-                    Text(
-                        text = actionLabel,
-                        fontFamily = NovaTheme.uiFontFamily,
-                        fontSize = 15.sp,
-                        lineHeight = 20.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = contentColor,
-                        maxLines = 1,
-                    )
-                }
+                VerticalDivider(
+                    modifier = Modifier
+                        .padding(horizontal = 14.dp)
+                        .height(34.dp),
+                    thickness = 0.8.dp,
+                    color = contentColor.copy(alpha = 0.22f),
+                )
+                Text(
+                    text = stateLabel,
+                    fontFamily = NovaTheme.uiFontFamily,
+                    fontSize = 15.sp,
+                    lineHeight = 20.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = contentColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

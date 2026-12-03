@@ -423,8 +423,9 @@ object NovaTheme {
     ): TextStyle {
         val hasPersian = containsPersianOrArabic(text)
         val isNumeric = !hasPersian && isNumericOrIpText(text)
-        val fontFamily = if (isNumeric) InterFontFamily else fontFamilyFor(text)
-        val fontWeight = if (isNumeric || selected) FontWeight.SemiBold else FontWeight.Normal
+        // Inter has only SemiBold/Bold assets, so unselected numeric options use Manrope Regular.
+        val fontFamily = if (isNumeric && selected) InterFontFamily else fontFamilyFor(text)
+        val fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
         return baseStyle.copy(
             fontFamily = fontFamily,
             fontWeight = fontWeight,

@@ -63,8 +63,11 @@ import com.v2ray.ang.ui.mobile.SettingsScreen
 import com.v2ray.ang.ui.mobile.compose.CollapsiblePreferenceGroupHeader
 import com.v2ray.ang.ui.mobile.compose.NovaTheme
 import com.v2ray.ang.ui.mobile.compose.QRCodeDialog
+import com.v2ray.ang.ui.mobile.compose.SettingsCardDivider
 import com.v2ray.ang.ui.mobile.compose.SettingsMenuItem
+import com.v2ray.ang.ui.mobile.compose.SettingsSectionCard
 import com.v2ray.ang.ui.mobile.compose.SubscriptionUpdateDialog
+import com.v2ray.ang.ui.mobile.compose.novaSettingsChipColors
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.ui.mobile.rememberPersistedSectionExpanded
 import com.v2ray.ang.vm.MainViewModel
@@ -329,6 +332,8 @@ private fun NovaSettingsTab(
 private fun NovaSettingsToolsCard(
     onNavigate: (MainDestination) -> Unit,
 ) {
+    val colors = NovaTheme.colors
+    val headerChip = novaSettingsChipColors(0, colors.isDark)
     val destinations = remember {
         listOf(
             MainDestination.Subscriptions,
@@ -350,14 +355,22 @@ private fun NovaSettingsToolsCard(
             expanded = expanded,
             onExpandedChange = { expanded = it },
             icon = painterResource(R.drawable.ic_tools_24dp),
+            iconTint = headerChip.iconTint,
+            iconChipColor = headerChip.chipBackground,
         )
         if (expanded) {
-            destinations.forEach { dest ->
-                SettingsMenuItem(
-                    icon = painterResource(dest.iconRes),
-                    title = stringResource(dest.labelRes),
-                    onClick = { onNavigate(dest) },
-                )
+            SettingsSectionCard {
+                destinations.forEachIndexed { index, dest ->
+                    if (index > 0) {
+                        SettingsCardDivider()
+                    }
+                    SettingsMenuItem(
+                        icon = painterResource(dest.iconRes),
+                        title = stringResource(dest.labelRes),
+                        onClick = { onNavigate(dest) },
+                        chipColors = novaSettingsChipColors(index, colors.isDark),
+                    )
+                }
             }
         }
     }

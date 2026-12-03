@@ -832,4 +832,8 @@
     <string name="connection_connected_tv">Соединено</string>
     <string name="nova_license_gpl3_title">GNU General Public License v3.0 (GPL-3.0)</string>
     <string name="nova_license_gpl3_summary">Код приложения Nova Client / v2rayNG распространяется под лицензией GNU GPLv3.</string>
+    <string name="connection_connecting">Подключение…</string>
+    <string name="connection_disconnecting">Отключение…</string>
+    <string name="connection_status_connected">Подключено</string>
+    <string name="connection_status_disconnected">Отключено</string>
 </resources>

@@ -811,4 +811,8 @@
     <string name="nova_license_gpl3_title">GNU General Public License v3.0 (GPL-3.0)</string>
     <string name="nova_license_gpl3_summary">O código do aplicativo Nova Client / v2rayNG é licenciado sob a GNU GPLv3.</string>
 
+    <string name="connection_connecting">Conectando…</string>
+    <string name="connection_disconnecting">Desconectando…</string>
+    <string name="connection_status_connected">Conectado</string>
+    <string name="connection_status_disconnected">Desconectado</string>
 </resources>
