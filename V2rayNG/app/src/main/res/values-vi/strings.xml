@@ -825,7 +825,7 @@
     <string name="action_clear">Xoá</string>
     <string name="connection_connected_tv">Đã kết nối</string>
     <string name="nova_license_gpl3_title">GNU General Public License v3.0 (GPL-3.0)</string>
-    <string name="nova_license_gpl3_summary">Mã nguồn ứng dụng Nova Client / v2rayNG được cấp phép theo GNU GPLv3.</string>
+    <string name="nova_license_gpl3_summary">Mã nguồn ứng dụng Nova Client được cấp phép theo GNU GPLv3.</string>
     <string name="connection_connecting">Đang kết nối…</string>
     <string name="connection_disconnecting">Đang ngắt kết nối…</string>
     <string name="connection_status_connected">Đã kết nối</string>

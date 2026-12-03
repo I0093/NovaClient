@@ -809,7 +809,7 @@
     <string name="sub_info_traffic" translatable="false">%1$s / %2$s</string>
     <string name="sub_info_unlimited">Ilimitado</string>
     <string name="nova_license_gpl3_title">GNU General Public License v3.0 (GPL-3.0)</string>
-    <string name="nova_license_gpl3_summary">O código do aplicativo Nova Client / v2rayNG é licenciado sob a GNU GPLv3.</string>
+    <string name="nova_license_gpl3_summary">O código do aplicativo Nova Client é licenciado sob a GNU GPLv3.</string>
 
     <string name="connection_connecting">Conectando…</string>
     <string name="connection_disconnecting">Desconectando…</string>

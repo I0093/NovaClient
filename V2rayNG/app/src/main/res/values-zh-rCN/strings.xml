@@ -825,7 +825,7 @@
     <string name="action_clear">清除</string>
     <string name="connection_connected_tv">已连接</string>
     <string name="nova_license_gpl3_title">GNU 通用公共许可证 v3.0 (GPL-3.0)</string>
-    <string name="nova_license_gpl3_summary">Nova Client / v2rayNG 应用代码基于 GNU GPLv3 协议授权。</string>
+    <string name="nova_license_gpl3_summary">Nova Client 应用代码基于 GNU GPLv3 协议授权。</string>
     <string name="connection_connecting">正在连接…</string>
     <string name="connection_disconnecting">正在断开…</string>
     <string name="connection_status_connected">已连接</string>
