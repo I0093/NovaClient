@@ -286,7 +286,7 @@ class NovaFormattersTest {
         assertEquals(24.dp, NovaMainTab.HOME.iconSize)
         assertEquals(R.drawable.ic_configs_nova, NovaMainTab.CONFIGS.iconRes)
         assertEquals(24.dp, NovaMainTab.CONFIGS.iconSize)
-        assertEquals(R.drawable.ic_settings_24dp, NovaMainTab.SETTINGS.iconRes)
-        assertEquals(21.dp, NovaMainTab.SETTINGS.iconSize)
+        assertEquals(R.drawable.ic_settings_nova, NovaMainTab.SETTINGS.iconRes)
+        assertEquals(24.dp, NovaMainTab.SETTINGS.iconSize)
     }
 }

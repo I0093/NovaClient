@@ -664,8 +664,8 @@ private fun NovaConfigCard(
                 .padding(
                     start = if (singleColumn) 14.dp else 12.dp,
                     end = 6.dp,
-                    top = 10.dp,
-                    bottom = 10.dp,
+                    top = if (singleColumn) 7.dp else 9.dp,
+                    bottom = if (singleColumn) 7.dp else 9.dp,
                 ),
         ) {
             Row(
@@ -679,10 +679,12 @@ private fun NovaConfigCard(
                 Text(
                     text = row.remarks,
                     modifier = Modifier.weight(1f),
-                    fontFamily = NovaTheme.fontFamilyFor(row.remarks),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.textPrimary,
+                    style = NovaTheme.displayedValueStyle(
+                        text = row.remarks,
+                        isSelectedValue = true,
+                        baseStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
+                        color = colors.textPrimary,
+                    ),
                     maxLines = if (singleColumn) 1 else 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -699,46 +701,50 @@ private fun NovaConfigCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            if (row.subscriptionBadge.isNotBlank() || row.statistics.isNotBlank()) {
+                Spacer(modifier = Modifier.height(if (singleColumn) 4.dp else 5.dp))
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(end = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (row.subscriptionBadge.isNotBlank()) {
-                    Box(
-                        modifier = Modifier
-                            .size(20.dp)
-                            .clip(CircleShape)
-                            .background(colors.accentChipBg),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = row.subscriptionBadge.uppercase(),
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.accentChipFg,
-                        )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(end = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (row.subscriptionBadge.isNotBlank()) {
+                        Box(
+                            modifier = Modifier
+                                .size(20.dp)
+                                .clip(CircleShape)
+                                .background(colors.accentChipBg),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = row.subscriptionBadge.uppercase(),
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.accentChipFg,
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(6.dp))
                     }
-                    Spacer(modifier = Modifier.width(6.dp))
-                }
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                    Text(
-                        text = toLatinDigits(row.statistics),
-                        modifier = Modifier.weight(1f),
-                        fontFamily = NovaTheme.numericFontFamily,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.textSecondary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    if (row.statistics.isNotBlank()) {
+                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                            Text(
+                                text = toLatinDigits(row.statistics),
+                                modifier = Modifier.weight(1f),
+                                fontFamily = NovaTheme.numericFontFamily,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(if (singleColumn) 5.dp else 7.dp))
 
             Row(
                 modifier = Modifier

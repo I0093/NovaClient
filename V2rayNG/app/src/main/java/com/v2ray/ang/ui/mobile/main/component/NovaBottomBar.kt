@@ -49,7 +49,7 @@ enum class NovaMainTab(
 ) {
     HOME(R.drawable.ic_home_nova, R.string.nav_home, 24.dp),
     CONFIGS(R.drawable.ic_configs_nova, R.string.nav_configs, 24.dp),
-    SETTINGS(R.drawable.ic_settings_24dp, R.string.nav_settings, 21.dp),
+    SETTINGS(R.drawable.ic_settings_nova, R.string.nav_settings, 24.dp),
 }
 
 @Composable

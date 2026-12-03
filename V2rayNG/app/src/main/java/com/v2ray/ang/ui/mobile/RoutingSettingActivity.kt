@@ -272,7 +272,7 @@ private fun RoutingRulesetItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = 14.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -300,12 +300,12 @@ private fun RoutingRulesetItem(
             }
             val domainIpInfo = (ruleset.domain ?: ruleset.ip ?: ruleset.process ?: ruleset.port)?.toString() ?: ""
             if (domainIpInfo.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(1.dp))
                 Text(
                     text = domainIpInfo,
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontFamily = NovaTheme.fontFamilyFor(domainIpInfo),
-                        fontSize = 12.sp,
+                        fontSize = 11.5.sp,
                     ),
                     color = colors.textSecondary,
                     maxLines = 1,
@@ -313,7 +313,7 @@ private fun RoutingRulesetItem(
                 )
             }
             if (!ruleset.outboundTag.isNullOrEmpty()) {
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(1.dp))
                 Text(
                     text = ruleset.outboundTag,
                     style = MaterialTheme.typography.labelMedium.copy(
@@ -324,11 +324,11 @@ private fun RoutingRulesetItem(
             }
         }
 
-        Column(
-            horizontalAlignment = Alignment.End,
-            modifier = Modifier.padding(start = 8.dp)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(start = 6.dp)
         ) {
-            IconButton(onClick = onEdit, modifier = Modifier.size(34.dp)) {
+            IconButton(onClick = onEdit, modifier = Modifier.size(36.dp)) {
                 Icon(
                     painter = painterResource(R.drawable.ic_edit_24dp),
                     contentDescription = stringResource(R.string.acc_edit),
@@ -336,7 +336,6 @@ private fun RoutingRulesetItem(
                     modifier = Modifier.size(19.dp)
                 )
             }
-            Spacer(modifier = Modifier.height(2.dp))
             Switch(
                 checked = ruleset.enabled ?: false,
                 onCheckedChange = onEnabledChange,

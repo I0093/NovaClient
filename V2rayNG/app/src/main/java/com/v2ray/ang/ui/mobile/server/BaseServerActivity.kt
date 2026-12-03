@@ -45,6 +45,7 @@ import com.v2ray.ang.ui.mobile.base.EditorOutcomeEffect
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
 import com.v2ray.ang.ui.mobile.compose.FormDropdownField
+import com.v2ray.ang.ui.mobile.compose.FormSwitchField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.LocalEditorFocus
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
@@ -150,7 +151,8 @@ abstract class BaseServerActivity : BaseComponentActivity() {
                 label = stringResource(R.string.server_lab_remarks),
                 value = state.remarks,
                 onValueChange = { state.remarks = it },
-                isError = state.isRemarksError
+                isError = state.isRemarksError,
+                isBoldValue = true,
             )
             FormTextField(
                 label = stringResource(R.string.server_lab_address),
@@ -392,7 +394,7 @@ abstract class BaseServerActivity : BaseComponentActivity() {
 
             if (state.streamSecurity == TLS) {
                 if (showAllowInsecure) {
-                    SettingsSwitchItem(
+                    FormSwitchField(
                         title = stringResource(R.string.server_lab_allow_insecure),
                         checked = state.allowInsecure,
                         onCheckedChange = { state.allowInsecure = it }
@@ -419,7 +421,7 @@ abstract class BaseServerActivity : BaseComponentActivity() {
                     options.curvePreferencesOptions,
                     { state.curvePreferences = it }
                 )
-                SettingsSwitchItem(
+                FormSwitchField(
                     title = stringResource(R.string.server_lab_enable_session_resumption),
                     checked = state.enableSessionResumption,
                     onCheckedChange = { state.enableSessionResumption = it }

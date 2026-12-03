@@ -238,7 +238,7 @@ private fun AddConfigGroupCard(
     val cardShape = RoundedCornerShape(18.dp)
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         items.forEach { item ->
             val chip = item.chipSpec(colors)
@@ -262,7 +262,7 @@ private fun AddConfigGroupCard(
                         .fillMaxWidth()
                         .defaultMinSize(minHeight = 48.dp)
                         .clickable { onSelect(item) }
-                        .padding(horizontal = 14.dp, vertical = 7.dp),
+                        .padding(horizontal = 14.dp, vertical = 5.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(

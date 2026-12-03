@@ -216,7 +216,8 @@ fun ProxyChainScreen(
                     label = stringResource(R.string.server_lab_remarks),
                     value = remarks,
                     onValueChange = { remarks = it },
-                    isError = isRemarksError
+                    isError = isRemarksError,
+                    isBoldValue = true,
                 )
             }
 

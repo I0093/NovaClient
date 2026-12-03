@@ -51,6 +51,7 @@ import com.v2ray.ang.ui.mobile.base.EditorOutcomeEffect
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
 import com.v2ray.ang.ui.mobile.compose.FormDropdownField
+import com.v2ray.ang.ui.mobile.compose.FormSwitchField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
 import com.v2ray.ang.ui.mobile.compose.NovaFieldShape
@@ -243,7 +244,8 @@ fun ServerGroupScreen(
                 label = stringResource(R.string.server_lab_remarks),
                 value = remarks,
                 onValueChange = { remarks = it },
-                isError = isRemarksError
+                isError = isRemarksError,
+                isBoldValue = true,
             )
             FormDropdownField(
                 label = stringResource(R.string.title_policy_group_type),
@@ -259,7 +261,7 @@ fun ServerGroupScreen(
             )
             FormTextField(stringResource(R.string.title_policy_group_subscription_filter), filter, { filter = it })
             if (supportsObservatory) {
-                SettingsSwitchItem(
+                FormSwitchField(
                     title = stringResource(R.string.title_policy_group_test_outbounds),
                     checked = testOutbounds,
                     onCheckedChange = { testOutbounds = it }

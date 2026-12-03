@@ -715,11 +715,15 @@ private fun NovaServerCard(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = titleText,
-                            fontFamily = NovaTheme.fontFamilyFor(titleText),
-                            fontSize = 18.sp,
-                            lineHeight = 23.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.textPrimary,
+                            style = NovaTheme.displayedValueStyle(
+                                text = titleText,
+                                isSelectedValue = true,
+                                baseStyle = MaterialTheme.typography.titleMedium.copy(
+                                    fontSize = 18.sp,
+                                    lineHeight = 23.sp,
+                                ),
+                                color = colors.textPrimary,
+                            ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )

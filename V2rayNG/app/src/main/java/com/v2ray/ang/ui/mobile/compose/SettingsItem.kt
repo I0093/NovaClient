@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -148,7 +149,7 @@ fun SettingsSectionCard(
 @Composable
 fun SettingsCardDivider() {
     HorizontalDivider(
-        modifier = Modifier.padding(start = 62.dp, end = 14.dp),
+        modifier = Modifier.padding(start = 58.dp, end = 14.dp),
         thickness = 0.75.dp,
         color = NovaTheme.colors.hairline,
     )
@@ -243,6 +244,7 @@ private fun SettingsItemRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 48.dp)
                 .then(
                     if (onClick != null) {
                         Modifier.clickable(enabled = enabled, onClick = onClick)
@@ -250,20 +252,20 @@ private fun SettingsItemRow(
                         Modifier
                     }
                 )
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = 14.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
-                    .size(36.dp)
-                    .clip(RoundedCornerShape(11.dp))
+                    .size(32.dp)
+                    .clip(RoundedCornerShape(10.dp))
                     .background(chipBackground),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     painter = resolvedIcon,
                     contentDescription = null,
-                    modifier = Modifier.size(19.dp),
+                    modifier = Modifier.size(17.dp),
                     tint = iconTint,
                 )
             }

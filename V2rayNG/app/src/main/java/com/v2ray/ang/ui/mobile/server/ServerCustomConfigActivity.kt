@@ -340,7 +340,8 @@ fun ServerCustomConfigScreen(
                 modifier = Modifier.focusRequester(remarksFocus).onFocusChanged {
                     if (it.hasFocus) focusedField = CustomEditorField.Remarks
                 },
-                isError = isRemarksError
+                isError = isRemarksError,
+                isBoldValue = true,
             )
 
             Surface(

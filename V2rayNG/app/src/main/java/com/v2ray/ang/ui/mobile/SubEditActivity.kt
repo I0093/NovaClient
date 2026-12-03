@@ -47,6 +47,7 @@ import com.v2ray.ang.ui.mobile.base.EditorLoading
 import com.v2ray.ang.ui.mobile.base.EditorOutcomeEffect
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
+import com.v2ray.ang.ui.mobile.compose.FormSwitchField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
 import com.v2ray.ang.ui.mobile.compose.NovaFieldShape
@@ -253,7 +254,8 @@ fun SubEditScreen(
                 label = stringResource(R.string.sub_setting_remarks),
                 value = remarks,
                 onValueChange = { remarks = it },
-                isError = isRemarksError
+                isError = isRemarksError,
+                isBoldValue = true,
             )
             FormTextField(
                 label = stringResource(R.string.sub_setting_url),
@@ -278,13 +280,13 @@ fun SubEditScreen(
                 keyboardType = KeyboardType.Number,
                 placeholder = stringResource(R.string.sub_setting_override_tip)
             )
-            SettingsSwitchItem(
+            FormSwitchField(
                 title = stringResource(R.string.sub_setting_enable),
                 checked = enabled,
                 onCheckedChange = { enabled = it }
             )
 
-            SettingsSwitchItem(
+            FormSwitchField(
                 title = stringResource(R.string.sub_auto_update),
                 checked = autoUpdate,
                 onCheckedChange = { autoUpdate = it }
@@ -299,7 +301,7 @@ fun SubEditScreen(
                 supportingText = if (isUpdateIntervalError) stringResource(R.string.toast_invalid_update_interval) else null
             )
 
-            SettingsSwitchItem(
+            FormSwitchField(
                 title = stringResource(R.string.sub_allow_insecure_url),
                 checked = allowInsecureUrl,
                 onCheckedChange = { allowInsecureUrl = it }

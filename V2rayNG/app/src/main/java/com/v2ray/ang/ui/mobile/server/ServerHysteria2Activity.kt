@@ -18,9 +18,9 @@ import com.v2ray.ang.extension.toast
 import com.v2ray.ang.extension.toastSuccess
 import com.v2ray.ang.handler.CertificateFingerprintManager
 import com.v2ray.ang.ui.mobile.compose.FormDropdownField
+import com.v2ray.ang.ui.mobile.compose.FormSwitchField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.LocalEditorFocus
-import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -121,7 +121,7 @@ class ServerHysteria2Activity : BaseServerActivity() {
             { state.bandwidthUp = it }
         )
 
-        SettingsSwitchItem(
+        FormSwitchField(
             title = stringResource(R.string.server_lab_allow_insecure),
             checked = state.allowInsecure,
             onCheckedChange = { state.allowInsecure = it }

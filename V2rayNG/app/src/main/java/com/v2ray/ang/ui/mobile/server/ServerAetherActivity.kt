@@ -79,6 +79,7 @@ import com.v2ray.ang.extension.toastSuccess
 import com.v2ray.ang.fmt.AetherFmt
 import com.v2ray.ang.ui.mobile.compose.CollapsiblePreferenceGroupHeader
 import com.v2ray.ang.ui.mobile.compose.FormDropdownField
+import com.v2ray.ang.ui.mobile.compose.FormSwitchField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NovaFieldShape
 import com.v2ray.ang.ui.mobile.compose.NovaListCard
@@ -210,7 +211,8 @@ class ServerAetherActivity : BaseServerActivity() {
             FormTextField(
                 stringResource(R.string.server_lab_remarks),
                 uiState.remarks,
-                { uiState.remarks = it }
+                { uiState.remarks = it },
+                isBoldValue = true,
             )
             if (warpUsed) {
                 AetherDropdownField(
@@ -239,7 +241,7 @@ class ServerAetherActivity : BaseServerActivity() {
                     )
                 }
                 if (usesHttp2) {
-                    SettingsSwitchItem(
+                    FormSwitchField(
                         title = stringResource(R.string.aether_lab_fragment),
                         checked = uiState.aetherFragment,
                         onCheckedChange = { uiState.aetherFragment = it }
@@ -260,7 +262,7 @@ class ServerAetherActivity : BaseServerActivity() {
                     }
                 }
                 if (protocol.overMasque) {
-                    SettingsSwitchItem(
+                    FormSwitchField(
                         title = stringResource(R.string.aether_lab_ech),
                         summary = stringResource(R.string.aether_hint_ech),
                         checked = uiState.aetherEch,
@@ -440,7 +442,7 @@ class ServerAetherActivity : BaseServerActivity() {
                     regions = psiphonRegions,
                     onValueChange = { uiState.aetherPsiphonRegion = it }
                 )
-                SettingsSwitchItem(
+                FormSwitchField(
                     title = stringResource(R.string.aether_lab_psiphon_bundled_list),
                     summary = stringResource(R.string.aether_hint_psiphon_bundled_list),
                     checked = uiState.aetherPsiphonBundledList,

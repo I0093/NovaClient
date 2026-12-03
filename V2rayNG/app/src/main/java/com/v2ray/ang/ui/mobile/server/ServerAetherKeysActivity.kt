@@ -50,6 +50,7 @@ import com.v2ray.ang.extension.toastSuccess
 import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.FormDropdownField
+import com.v2ray.ang.ui.mobile.compose.FormSwitchField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
 import com.v2ray.ang.ui.mobile.compose.NovaTheme
@@ -221,7 +222,7 @@ class ServerAetherKeysActivity : BaseComponentActivity() {
         )
         // --fragment, which in a run that only registers keys sends the ClientHello of the calls to the WARP API in
         // pieces, as the editor's fragmenting of MASQUE over HTTP/2 does for those calls and the handshake.
-        SettingsSwitchItem(
+        FormSwitchField(
             title = stringResource(R.string.aether_lab_fragment),
             summary = stringResource(R.string.aether_keys_hint_fragment),
             checked = settings.fragment,
@@ -244,7 +245,7 @@ class ServerAetherKeysActivity : BaseComponentActivity() {
                 placeholder = stringResource(R.string.aether_hint_fragment_delay)
             )
         }
-        SettingsSwitchItem(
+        FormSwitchField(
             title = stringResource(R.string.aether_lab_ech),
             summary = stringResource(R.string.aether_keys_hint_ech),
             checked = settings.ech,

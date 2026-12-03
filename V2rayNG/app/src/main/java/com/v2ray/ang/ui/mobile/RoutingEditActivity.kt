@@ -49,6 +49,7 @@ import com.v2ray.ang.ui.mobile.base.EditorOutcomeEffect
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
 import com.v2ray.ang.ui.mobile.compose.FormDropdownField
+import com.v2ray.ang.ui.mobile.compose.FormSwitchField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
 import com.v2ray.ang.ui.mobile.compose.NovaTheme
@@ -253,9 +254,10 @@ fun RoutingEditScreen(
                 label = stringResource(R.string.sub_setting_remarks),
                 value = remarks,
                 onValueChange = { remarks = it },
-                isError = isRemarksError
+                isError = isRemarksError,
+                isBoldValue = true,
             )
-            SettingsSwitchItem(
+            FormSwitchField(
                 title = stringResource(R.string.routing_settings_locked),
                 checked = locked,
                 onCheckedChange = { locked = it }
