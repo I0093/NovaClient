@@ -830,4 +830,5 @@
     <string name="connection_disconnecting">正在断开…</string>
     <string name="connection_status_connected">已连接</string>
     <string name="connection_status_disconnected">未连接</string>
+    <string name="nova_acc_cancel_connection">取消连接</string>
 </resources>

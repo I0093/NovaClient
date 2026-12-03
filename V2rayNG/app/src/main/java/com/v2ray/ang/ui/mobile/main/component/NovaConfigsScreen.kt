@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -38,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -658,39 +660,107 @@ private fun NovaConfigCard(
             color = if (isSelected) colors.selectedCardBorder else colors.cardBorder,
         ),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(
-                    start = if (singleColumn) 14.dp else 12.dp,
-                    end = 6.dp,
-                    top = if (singleColumn) 7.dp else 9.dp,
-                    bottom = if (singleColumn) 7.dp else 9.dp,
-                ),
-        ) {
+        if (singleColumn) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 80.dp)
+                    .padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (flag != null) {
-                    Text(text = flag, fontSize = 15.sp)
-                    Spacer(modifier = Modifier.width(6.dp))
+                Column(
+                    modifier = Modifier.weight(0.45f),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (flag != null) {
+                            Text(text = flag, fontSize = 15.sp)
+                            Spacer(modifier = Modifier.width(6.dp))
+                        }
+                        Text(
+                            text = row.remarks,
+                            modifier = Modifier.weight(1f),
+                            style = NovaTheme.displayedValueStyle(
+                                text = row.remarks,
+                                isSelectedValue = true,
+                                baseStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.5.sp),
+                                color = colors.textPrimary,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(colors.accentChipBg)
+                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                    ) {
+                        Text(
+                            text = row.typeDescription,
+                            fontFamily = NovaTheme.fontFamilyFor(row.typeDescription),
+                            fontSize = 10.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.accentChipFg,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
-                Text(
-                    text = row.remarks,
-                    modifier = Modifier.weight(1f),
-                    style = NovaTheme.displayedValueStyle(
-                        text = row.remarks,
-                        isSelectedValue = true,
-                        baseStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
-                        color = colors.textPrimary,
-                    ),
-                    maxLines = if (singleColumn) 1 else 2,
-                    overflow = TextOverflow.Ellipsis,
+
+                VerticalDivider(
+                    modifier = Modifier
+                        .padding(horizontal = 10.dp)
+                        .height(44.dp),
+                    thickness = 0.75.dp,
+                    color = colors.hairline,
                 )
+
+                Column(
+                    modifier = Modifier.weight(0.55f),
+                ) {
+                    val hasAddress = row.statistics.isNotBlank()
+                    val addressText = if (hasAddress) toLatinDigits(row.statistics) else "-"
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Text(
+                            text = addressText,
+                            fontFamily = if (hasAddress) NovaTheme.numericFontFamily else NovaTheme.uiFontFamily,
+                            fontSize = 12.5.sp,
+                            fontWeight = if (hasAddress) FontWeight.Medium else FontWeight.Normal,
+                            color = if (hasAddress) colors.textPrimary else colors.textSecondary.copy(alpha = 0.7f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    if (hasAddress && testResult.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(5.dp))
+                        val pingColor = when (resolvePingTier(row.testDelayMillis, isTesting = false)) {
+                            PingTier.GOOD -> colors.connectedGreen
+                            PingTier.FAIR -> colors.pingFairOrange
+                            PingTier.POOR -> colors.errorRed
+                            PingTier.NONE -> colors.textSecondary
+                        }
+                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                            Text(
+                                text = testResult,
+                                fontFamily = NovaTheme.numericFontFamily,
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = pingColor,
+                                maxLines = 1,
+                            )
+                        }
+                    }
+                }
+
                 IconButton(
                     onClick = onMore,
-                    modifier = Modifier.size(30.dp),
+                    modifier = Modifier.size(32.dp),
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_more_vert_24dp),
@@ -700,86 +770,125 @@ private fun NovaConfigCard(
                     )
                 }
             }
+        } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 12.dp, end = 6.dp, top = 9.dp, bottom = 9.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (flag != null) {
+                        Text(text = flag, fontSize = 15.sp)
+                        Spacer(modifier = Modifier.width(6.dp))
+                    }
+                    Text(
+                        text = row.remarks,
+                        modifier = Modifier.weight(1f),
+                        style = NovaTheme.displayedValueStyle(
+                            text = row.remarks,
+                            isSelectedValue = true,
+                            baseStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
+                            color = colors.textPrimary,
+                        ),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    IconButton(
+                        onClick = onMore,
+                        modifier = Modifier.size(30.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_more_vert_24dp),
+                            contentDescription = stringResource(R.string.acc_more),
+                            tint = colors.textSecondary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                }
 
-            if (row.subscriptionBadge.isNotBlank() || row.statistics.isNotBlank()) {
-                Spacer(modifier = Modifier.height(if (singleColumn) 4.dp else 5.dp))
+                if (row.subscriptionBadge.isNotBlank() || row.statistics.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(5.dp))
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(end = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (row.subscriptionBadge.isNotBlank()) {
+                            Box(
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .clip(CircleShape)
+                                    .background(colors.accentChipBg),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = row.subscriptionBadge.uppercase(),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.accentChipFg,
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(6.dp))
+                        }
+                        if (row.statistics.isNotBlank()) {
+                            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                                Text(
+                                    text = toLatinDigits(row.statistics),
+                                    modifier = Modifier.weight(1f),
+                                    fontFamily = NovaTheme.numericFontFamily,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.textSecondary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(7.dp))
 
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(end = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    if (row.subscriptionBadge.isNotBlank()) {
-                        Box(
-                            modifier = Modifier
-                                .size(20.dp)
-                                .clip(CircleShape)
-                                .background(colors.accentChipBg),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text = row.subscriptionBadge.uppercase(),
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.accentChipFg,
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(6.dp))
+                    Box(
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(colors.chipSurface)
+                            .padding(horizontal = 7.dp, vertical = 3.dp),
+                    ) {
+                        Text(
+                            text = row.typeDescription,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
-                    if (row.statistics.isNotBlank()) {
+                    if (testResult.isNotEmpty()) {
+                        Spacer(modifier = Modifier.width(6.dp))
                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                             Text(
-                                text = toLatinDigits(row.statistics),
-                                modifier = Modifier.weight(1f),
+                                text = testResult,
                                 fontFamily = NovaTheme.numericFontFamily,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = colors.textSecondary,
+                                color = if (row.testDelayMillis < 0L) colors.errorRed else colors.connectedGreen,
                                 maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
                             )
                         }
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(if (singleColumn) 5.dp else 7.dp))
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(end = 6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f, fill = false)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(colors.chipSurface)
-                        .padding(horizontal = 7.dp, vertical = 3.dp),
-                ) {
-                    Text(
-                        text = row.typeDescription,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.textSecondary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                if (testResult.isNotEmpty()) {
-                    Spacer(modifier = Modifier.width(6.dp))
-                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                        Text(
-                            text = testResult,
-                            fontFamily = NovaTheme.numericFontFamily,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = if (row.testDelayMillis < 0L) colors.errorRed else colors.connectedGreen,
-                            maxLines = 1,
-                        )
                     }
                 }
             }

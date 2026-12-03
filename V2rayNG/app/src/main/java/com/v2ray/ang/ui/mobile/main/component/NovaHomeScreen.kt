@@ -1197,8 +1197,7 @@ private fun NovaConnectButtonCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = NovaTheme.colors
-    val enabled = connectState == ConnectVisualState.DISCONNECTED ||
-        connectState == ConnectVisualState.CONNECTED
+    val enabled = connectState != ConnectVisualState.DISCONNECTING
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -1216,7 +1215,7 @@ private fun NovaConnectButtonCard(
     val accessibilityLabel = when (connectState) {
         ConnectVisualState.CONNECTED -> stringResource(R.string.action_disconnect)
         ConnectVisualState.DISCONNECTED -> stringResource(R.string.action_connect)
-        ConnectVisualState.CONNECTING -> stringResource(R.string.connection_connecting)
+        ConnectVisualState.CONNECTING -> stringResource(R.string.nova_acc_cancel_connection)
         ConnectVisualState.DISCONNECTING -> stringResource(R.string.connection_disconnecting)
     }
 

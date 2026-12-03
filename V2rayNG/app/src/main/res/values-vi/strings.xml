@@ -830,4 +830,5 @@
     <string name="connection_disconnecting">Đang ngắt kết nối…</string>
     <string name="connection_status_connected">Đã kết nối</string>
     <string name="connection_status_disconnected">Đã ngắt kết nối</string>
+    <string name="nova_acc_cancel_connection">Hủy kết nối</string>
 </resources>

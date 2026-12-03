@@ -832,4 +832,5 @@
     <string name="connection_disconnecting">در هال گت…</string>
     <string name="connection_status_connected">متصل</string>
     <string name="connection_status_disconnected">گت</string>
+    <string name="nova_acc_cancel_connection">لغو ایتسال</string>
 </resources>

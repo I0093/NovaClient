@@ -167,6 +167,8 @@ class MainViewModel(
     private var bulkTestJob: Job? = null
     private var remoteIpJob: Job? = null
     private var autoPingJob: Job? = null
+    private var connectTimeoutJob: Job? = null
+    private var connectAttemptCancelled: Boolean = false
     private var selectedProfileJob: Job? = null
 
     private val initialPageReady = CompletableDeferred<Unit>()
@@ -198,18 +200,69 @@ class MainViewModel(
         }
     }
 
+    fun onConnectionStartRequested() {
+        connectAttemptCancelled = false
+        startConnectTimeoutWatchdog()
+    }
+
+    fun cancelConnecting() {
+        connectAttemptCancelled = true
+        connectTimeoutJob?.cancel()
+        connectTimeoutJob = null
+        autoPingJob?.cancel()
+        remoteIpJob?.cancel()
+        _uiState.update {
+            it.copy(
+                isRunning = false,
+                status = MainStatus.Disconnected,
+                connectedAtMillis = 0L,
+            )
+        }
+        clearLiveConnectionTelemetry()
+    }
+
+    private fun startConnectTimeoutWatchdog() {
+        connectTimeoutJob?.cancel()
+        connectTimeoutJob = viewModelScope.launch {
+            kotlinx.coroutines.delay(CONNECT_TIMEOUT_MS)
+            val current = _uiState.value
+            if (!current.isRunning && current.status is MainStatus.Connecting && !connectAttemptCancelled) {
+                connectAttemptCancelled = true
+                com.v2ray.ang.core.LauncherManager.stopService(getApplication())
+                updateRunningState(false)
+                clearLiveConnectionTelemetry()
+                toastError(R.string.toast_services_failure)
+            }
+        }
+    }
+
     private fun handleServiceEvent(event: MainServiceEvent) {
         when (event) {
             MainServiceEvent.StateRunning -> {
+                if (connectAttemptCancelled) {
+                    com.v2ray.ang.core.LauncherManager.stopService(getApplication())
+                    return
+                }
+                connectTimeoutJob?.cancel()
+                connectTimeoutJob = null
                 updateRunningState(true, clearTestingText = false)
                 refreshRemoteEndpointIfConnected()
                 startAutoPingLoop(immediate = _uiState.value.lastPingMillis == null)
             }
             MainServiceEvent.StateNotRunning -> {
+                connectAttemptCancelled = false
+                connectTimeoutJob?.cancel()
+                connectTimeoutJob = null
                 updateRunningState(false, clearTestingText = false)
                 clearLiveConnectionTelemetry()
             }
             MainServiceEvent.StateStartSuccess -> {
+                if (connectAttemptCancelled) {
+                    com.v2ray.ang.core.LauncherManager.stopService(getApplication())
+                    return
+                }
+                connectTimeoutJob?.cancel()
+                connectTimeoutJob = null
                 _uiState.update { current ->
                     if (current.connectedAtMillis == 0L) {
                         current.copy(connectedAtMillis = System.currentTimeMillis())
@@ -223,6 +276,9 @@ class MainViewModel(
             }
 
             is MainServiceEvent.StateStartFailure -> {
+                connectAttemptCancelled = false
+                connectTimeoutJob?.cancel()
+                connectTimeoutJob = null
                 // The daemon attaches a reason only when it is a localized resource string, e.g.
                 // the Aether core stopping or missing on this ABI; the generic text is the fallback.
                 if (!event.message.isNullOrBlank()) {
@@ -235,18 +291,27 @@ class MainViewModel(
             }
 
             is MainServiceEvent.StateConnecting -> {
+                if (connectAttemptCancelled) return
                 autoPingJob?.cancel()
                 remoteIpJob?.cancel()
+                if (connectTimeoutJob?.isActive != true) {
+                    startConnectTimeoutWatchdog()
+                }
                 _uiState.update { it.copy(status = MainStatus.Connecting(event.message), connectedAtMillis = 0L) }
             }
 
             MainServiceEvent.StateDisconnecting -> {
+                connectTimeoutJob?.cancel()
+                connectTimeoutJob = null
                 autoPingJob?.cancel()
                 remoteIpJob?.cancel()
                 _uiState.update { it.copy(status = MainStatus.Disconnecting) }
             }
 
             MainServiceEvent.StateStopSuccess -> {
+                connectAttemptCancelled = false
+                connectTimeoutJob?.cancel()
+                connectTimeoutJob = null
                 updateRunningState(false)
                 clearLiveConnectionTelemetry()
             }
@@ -1448,6 +1513,7 @@ class MainViewModel(
         private const val TEST_RESULT_FLUSH_INTERVAL_MS = 500L
         private const val AUTO_PING_INITIAL_DELAY_MS = 300L
         private const val AUTO_PING_REFRESH_INTERVAL_MS = 30_000L
+        private const val CONNECT_TIMEOUT_MS = 30_000L
         private const val ENDPOINT_RETRY_DELAY_MS = 1_500L
         internal const val TRAFFIC_HISTORY_LIMIT = 30
 

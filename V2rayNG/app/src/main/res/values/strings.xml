@@ -846,6 +846,7 @@
     <string name="connection_disconnecting">Disconnecting…</string>
     <string name="connection_status_connected">Connected</string>
     <string name="connection_status_disconnected">Disconnected</string>
+    <string name="nova_acc_cancel_connection">Cancel connection</string>
     <string name="nova_core_xray" translatable="false">Xray Core</string>
     <string name="nova_core_aether" translatable="false">Aether Core</string>
     <string name="nova_core_xray_short" translatable="false">Xray</string>

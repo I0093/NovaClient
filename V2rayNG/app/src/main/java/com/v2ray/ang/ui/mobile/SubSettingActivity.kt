@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -41,6 +42,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -209,88 +211,116 @@ fun SubSettingScreen(
                                 .fillMaxWidth()
                                 .padding(vertical = 8.dp)
                         ) {
+                        val colors = NovaTheme.colors
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                        ) {
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 14.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
+                                Text(
+                                    text = subCache.subscription.remarks,
+                                    modifier = Modifier.weight(1f),
+                                    style = NovaTheme.displayedValueStyle(
                                         text = subCache.subscription.remarks,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    if (subCache.subscription.url.isNotEmpty()) {
-                                        Spacer(modifier = Modifier.height(2.dp))
-                                        Text(
-                                            text = subCache.subscription.url,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
+                                        isSelectedValue = true,
+                                        baseStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp),
+                                        color = colors.textPrimary,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                if (subCache.subscription.url.isNotEmpty()) {
+                                    IconButton(
+                                        onClick = {
+                                            pendingUpdateSubId = subCache.guid
+                                            showUpdateDialog = true
+                                        },
+                                        modifier = Modifier.size(38.dp),
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.ic_refresh_24dp),
+                                            contentDescription = stringResource(R.string.title_sub_update),
+                                            tint = colors.textSecondary,
+                                            modifier = Modifier.size(19.dp),
+                                        )
+                                    }
+                                    IconButton(
+                                        onClick = {
+                                            shareTarget = Pair(subCache.guid, subCache.subscription.url)
+                                        },
+                                        modifier = Modifier.size(38.dp),
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.ic_share_24dp),
+                                            contentDescription = stringResource(R.string.acc_share_subscription),
+                                            tint = colors.textSecondary,
+                                            modifier = Modifier.size(19.dp),
                                         )
                                     }
                                 }
-
-                                Column(
-                                    horizontalAlignment = Alignment.End,
-                                    modifier = Modifier.padding(start = 8.dp)
+                                IconButton(
+                                    onClick = { onEditSub(subCache.guid) },
+                                    modifier = Modifier.size(38.dp),
                                 ) {
-                                    Row {
-                                        if (subCache.subscription.url.isNotEmpty()) {
-                                            IconButton(onClick = {
-                                                pendingUpdateSubId = subCache.guid
-                                                showUpdateDialog = true
-                                            }) {
-                                                Icon(
-                                                    painter = painterResource(R.drawable.ic_refresh_24dp),
-                                                    contentDescription = stringResource(R.string.title_sub_update)
-                                                )
-                                            }
-                                            IconButton(onClick = {
-                                                shareTarget = Pair(subCache.guid, subCache.subscription.url)
-                                            }) {
-                                                Icon(
-                                                    painter = painterResource(R.drawable.ic_share_24dp),
-                                                    contentDescription = stringResource(R.string.acc_share_subscription)
-                                                )
-                                            }
-                                        }
-                                        IconButton(onClick = { onEditSub(subCache.guid) }) {
-                                            Icon(
-                                                painter = painterResource(R.drawable.ic_edit_24dp),
-                                                contentDescription = stringResource(R.string.acc_edit)
-                                            )
-                                        }
-                                        IconButton(onClick = {
-                                            if (confirmRemove) removeTarget = SubscriptionDeleteTarget(subCache.guid, subCache.subscription.remarks)
-                                            else onRemoveSub(subCache.guid)
-                                        }) {
-                                            Icon(
-                                                painter = painterResource(R.drawable.ic_delete_24dp),
-                                                contentDescription = stringResource(R.string.acc_delete)
-                                            )
-                                        }
-                                    }
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Switch(
-                                        checked = subCache.subscription.enabled,
-                                        onCheckedChange = { checked -> viewModel.setEnabled(subCache.guid, checked) },
-                                        modifier = Modifier.scale(0.80f),
-                                        colors = novaSwitchColors(),
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_edit_24dp),
+                                        contentDescription = stringResource(R.string.acc_edit),
+                                        tint = colors.textSecondary,
+                                        modifier = Modifier.size(19.dp),
+                                    )
+                                }
+                                IconButton(
+                                    onClick = {
+                                        if (confirmRemove) removeTarget = SubscriptionDeleteTarget(subCache.guid, subCache.subscription.remarks)
+                                        else onRemoveSub(subCache.guid)
+                                    },
+                                    modifier = Modifier.size(38.dp),
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_delete_24dp),
+                                        contentDescription = stringResource(R.string.acc_delete),
+                                        tint = colors.errorRed,
+                                        modifier = Modifier.size(19.dp),
                                     )
                                 }
                             }
 
-                            Spacer(modifier = Modifier.height(6.dp))
+                            Spacer(modifier = Modifier.height(4.dp))
+
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 14.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = subCache.subscription.url,
+                                    modifier = Modifier.weight(1f),
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontFamily = NovaTheme.fontFamilyFor(subCache.subscription.url),
+                                        fontSize = 12.sp,
+                                    ),
+                                    color = colors.textSecondary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Switch(
+                                    checked = subCache.subscription.enabled,
+                                    onCheckedChange = { checked -> viewModel.setEnabled(subCache.guid, checked) },
+                                    modifier = Modifier.scale(0.80f),
+                                    colors = novaSwitchColors(),
+                                )
+                            }
+
+                            Spacer(modifier = Modifier.height(4.dp))
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 val usageInfo = subCache.subscription.usageInfo
                                 if (usageInfo != null) {
@@ -299,25 +329,34 @@ fun SubSettingScreen(
                                     } else {
                                         stringResource(R.string.sub_info_unlimited)
                                     }
+                                    val trafficText = stringResource(R.string.sub_info_traffic, usageInfo.used.toTrafficString(), totalText)
                                     Text(
-                                        text = stringResource(R.string.sub_info_traffic, usageInfo.used.toTrafficString(), totalText),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        text = trafficText,
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            fontFamily = NovaTheme.fontFamilyFor(trafficText),
+                                            fontSize = 11.sp,
+                                        ),
+                                        color = colors.textSecondary,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f, fill = false)
+                                        modifier = Modifier.weight(1f, fill = false),
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                 } else {
                                     Spacer(modifier = Modifier.weight(1f))
                                 }
+                                val dateText = Utils.formatTimestamp(subCache.subscription.lastUpdated)
                                 Text(
-                                    text = Utils.formatTimestamp(subCache.subscription.lastUpdated),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1
+                                    text = dateText,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontFamily = NovaTheme.numericFontFamily,
+                                        fontSize = 11.sp,
+                                    ),
+                                    color = colors.textSecondary,
+                                    maxLines = 1,
                                 )
                             }
+                        }
                         }
                     }
                 }

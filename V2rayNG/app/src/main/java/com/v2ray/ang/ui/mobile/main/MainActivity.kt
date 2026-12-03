@@ -182,7 +182,13 @@ open class MainActivity : HelperBaseComponentActivity() {
 
     private fun handleFabAction() {
         val status = mainViewModel.uiState.value.status
-        if (status is MainStatus.Connecting || status is MainStatus.Disconnecting) return
+        if (status is MainStatus.Disconnecting) return
+        if (status is MainStatus.Connecting) {
+            mainViewModel.cancelConnecting()
+            LauncherManager.stopService(this)
+            mainViewModel.onAction(MainAction.RefreshServiceState)
+            return
+        }
         if (mainViewModel.uiState.value.isRunning) {
             LauncherManager.stopService(this)
             // A service whose process died takes no stop and answers nothing; asking for its state right
@@ -217,6 +223,7 @@ open class MainActivity : HelperBaseComponentActivity() {
         ) {
             checkAndRequestPermission(PermissionType.ACCESS_LOCAL_NETWORK) {}
         }
+        mainViewModel.onConnectionStartRequested()
         LauncherManager.startService(this)
     }
 

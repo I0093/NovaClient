@@ -840,4 +840,5 @@
     <string name="connection_disconnecting">جارٍ قطع الاتصال…</string>
     <string name="connection_status_connected">متصل</string>
     <string name="connection_status_disconnected">غير متصل</string>
+    <string name="nova_acc_cancel_connection">إلغاء الاتصال</string>
 </resources>
