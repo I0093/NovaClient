@@ -261,13 +261,15 @@ open class MainActivity : HelperBaseComponentActivity() {
     private fun importConfigLocal() {
         launchFileChooser { uri ->
             if (uri == null) return@launchFileChooser
-            try {
-                contentResolver.openInputStream(uri)?.bufferedReader()?.use { reader ->
-                    mainViewModel.onAction(MainAction.ImportBatchConfig(reader.readText()))
-                }
+            val text = try {
+                contentResolver.openInputStream(uri)?.bufferedReader()?.use { reader -> reader.readText() }
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "Failed to read content from URI", e)
+                null
             }
+            // A file that cannot be read must still tell the user, never fail silently:
+            // empty text takes the normal import path, which reports the failure.
+            mainViewModel.onAction(MainAction.ImportBatchConfig(text ?: ""))
         }
     }
 
