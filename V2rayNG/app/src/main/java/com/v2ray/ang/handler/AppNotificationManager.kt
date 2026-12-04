@@ -26,11 +26,17 @@ data class AppNotificationData(
 
 object AppNotificationManager {
     private val _notifications = MutableSharedFlow<AppNotificationData>(
-        replay = 0,
+        // Replay the latest message so an error emitted while the UI collector
+        // restarts (for example right after the file picker returns) is not lost.
+        replay = 1,
         extraBufferCapacity = 16,
         onBufferOverflow = BufferOverflow.DROP_OLDEST
     )
     val notifications = _notifications.asSharedFlow()
+
+    fun clearReplay() {
+        _notifications.resetReplayCache()
+    }
 
     fun show(
         message: CharSequence,

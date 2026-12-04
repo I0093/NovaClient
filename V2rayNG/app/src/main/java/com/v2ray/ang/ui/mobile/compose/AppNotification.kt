@@ -84,6 +84,7 @@ fun AppNotificationBridge() {
                     queue.removeAt(0)
                 }
                 queue.add(data)
+                AppNotificationManager.clearReplay()
             }
         }
     }
