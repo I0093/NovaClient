@@ -17,6 +17,7 @@ import com.v2ray.ang.extension.isNotNullEmpty
 import com.v2ray.ang.fmt.AetherFmt
 import com.v2ray.ang.fmt.CustomFmt
 import com.v2ray.ang.fmt.CustomOutboundFmt
+import com.v2ray.ang.fmt.InvalidCustomConfigException
 import com.v2ray.ang.fmt.Hysteria2Fmt
 import com.v2ray.ang.fmt.MasqueFmt
 import com.v2ray.ang.fmt.ShadowsocksFmt
@@ -35,6 +36,11 @@ import okhttp3.Headers
 import java.net.URI
 
 object AngConfigManager {
+
+    @Volatile
+    private var lastImportError: String? = null
+
+    fun consumeLastImportError(): String? = lastImportError.also { lastImportError = null }
 
     private data class ParsedProfile(
         val profile: ProfileItem,
@@ -190,6 +196,7 @@ object AngConfigManager {
      * @return A pair containing the number of configurations and subscriptions imported.
      */
     fun importBatchConfig(server: String?, subid: String, append: Boolean): Pair<Int, Int> {
+        lastImportError = null
         return try {
             var count = parseBatchConfig(Utils.decode(server), subid, append)
             if (count <= 0) {
@@ -347,12 +354,12 @@ object AngConfigManager {
 
                 if (serverList.isNotEmpty()) {
                     val configs = serverList.reversed().map { srv ->
-                        val config = CustomFmt.parse(JsonUtil.toJson(srv))
+                        val (config, normalizedRaw) = CustomFmt.parseAndNormalize(JsonUtil.toJson(srv))
                         config.subscriptionId = subid
                         config.description = generateDescription(config)
                         ParsedProfile(
                             profile = config,
-                            rawConfig = JsonUtil.toJsonPretty(srv) ?: "",
+                            rawConfig = normalizedRaw,
                         )
                     }
                     commitProfiles(configs, subid, append)
@@ -360,23 +367,30 @@ object AngConfigManager {
                 }
             } catch (e: ProfileStorageException) {
                 throw e
+            } catch (e: InvalidCustomConfigException) {
+                lastImportError = e.detail
+                LogUtil.e(AppConfig.TAG, "Rejected invalid custom config in JSON array: ${e.detail}", e)
+                return 0
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "Failed to parse custom config server JSON array", e)
             }
 
             try {
                 // For compatibility
-                val config = CustomFmt.parse(server)
+                val (config, normalizedRaw) = CustomFmt.parseAndNormalize(server)
                 config.subscriptionId = subid
                 config.description = generateDescription(config)
                 commitProfiles(
-                    configs = listOf(ParsedProfile(config, server)),
+                    configs = listOf(ParsedProfile(config, normalizedRaw)),
                     subid = subid,
                     append = append,
                 )
                 return 1
             } catch (e: ProfileStorageException) {
                 throw e
+            } catch (e: InvalidCustomConfigException) {
+                lastImportError = e.detail
+                LogUtil.e(AppConfig.TAG, "Rejected invalid custom config: ${e.detail}", e)
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "Failed to parse custom config server as single config", e)
             }

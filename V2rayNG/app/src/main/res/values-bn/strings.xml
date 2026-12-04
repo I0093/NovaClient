@@ -833,4 +833,5 @@
     <string name="connection_status_connected">সংযুক্ত</string>
     <string name="connection_status_disconnected">বিচ্ছিন্ন</string>
     <string name="nova_acc_cancel_connection">সংযোগ বাতিল করুন</string>
+    <string name="import_custom_invalid_outbound">অবৈধ কাস্টম কনফিগারেশন (%1$s)</string>
 </resources>

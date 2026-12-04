@@ -820,7 +820,14 @@ class MainViewModel(
                         }
 
                         countSub > 0 -> setupGroupTab(forceRefresh = true)
-                        else -> toastError(R.string.toast_failure)
+                        else -> {
+                            val importError = AngConfigManager.consumeLastImportError()
+                            if (importError != null) {
+                                toastError(getString(R.string.import_custom_invalid_outbound, importError))
+                            } else {
+                                toastError(R.string.toast_failure)
+                            }
+                        }
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled

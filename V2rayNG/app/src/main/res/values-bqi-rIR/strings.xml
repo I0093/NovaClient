@@ -833,4 +833,5 @@
     <string name="connection_status_connected">متصل</string>
     <string name="connection_status_disconnected">گت</string>
     <string name="nova_acc_cancel_connection">لغو ایتسال</string>
+    <string name="import_custom_invalid_outbound">پیکربندی سفارشی نامعتبر (%1$s)</string>
 </resources>

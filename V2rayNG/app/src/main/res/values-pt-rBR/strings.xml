@@ -816,4 +816,5 @@
     <string name="connection_status_connected">Conectado</string>
     <string name="connection_status_disconnected">Desconectado</string>
     <string name="nova_acc_cancel_connection">Cancelar conexão</string>
+    <string name="import_custom_invalid_outbound">Configuração personalizada inválida (%1$s)</string>
 </resources>

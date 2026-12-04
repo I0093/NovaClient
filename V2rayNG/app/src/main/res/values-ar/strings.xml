@@ -841,4 +841,5 @@
     <string name="connection_status_connected">متصل</string>
     <string name="connection_status_disconnected">غير متصل</string>
     <string name="nova_acc_cancel_connection">إلغاء الاتصال</string>
+    <string name="import_custom_invalid_outbound">إعداد مخصص غير صالح (%1$s)</string>
 </resources>

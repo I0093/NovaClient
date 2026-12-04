@@ -831,4 +831,5 @@
     <string name="connection_status_connected">Đã kết nối</string>
     <string name="connection_status_disconnected">Đã ngắt kết nối</string>
     <string name="nova_acc_cancel_connection">Hủy kết nối</string>
+    <string name="import_custom_invalid_outbound">Cấu hình tùy chỉnh không hợp lệ (%1$s)</string>
 </resources>

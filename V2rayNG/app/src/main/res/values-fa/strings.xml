@@ -1,274 +1,274 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Nova Client</string>
-    <string name="app_widget_name">تعویض</string>
-    <string name="app_tile_name">تعویض</string>
-    <string name="app_tile_first_use">برای اولین استفاده از این قابلیت، لطفاً ابتدا از داخل برنامه یک سرور اضافه کنید</string>
-    <string name="navigation_drawer_open">باز کردن منو کشویی</string>
-    <string name="navigation_drawer_close">بستن منو کشویی</string>
-    <string name="migration_success">انتقال داده‌ها با موفقیت انجام شد!</string>
-    <string name="action_stop_service">توقف سرویس</string>
-    <string name="action_ok">تأیید</string>
-    <string name="action_cancel">لغو</string>
-    <string name="migration_fail">انتقال داده‌ها با شکست مواجه شد!</string>
-    <string name="pull_down_to_refresh">برای بروزرسانی، صفحه را به پایین بکشید!</string>
+    <string name="app_widget_name">╪¬╪╣┘ê█î╪╢</string>
+    <string name="app_tile_name">╪¬╪╣┘ê█î╪╢</string>
+    <string name="app_tile_first_use">╪¿╪▒╪º█î ╪º┘ê┘ä█î┘å ╪º╪│╪¬┘ü╪º╪»┘ç ╪º╪▓ ╪º█î┘å ┘é╪º╪¿┘ä█î╪¬╪î ┘ä╪╖┘ü╪º┘ï ╪º╪¿╪¬╪»╪º ╪º╪▓ ╪»╪º╪«┘ä ╪¿╪▒┘å╪º┘à┘ç █î┌⌐ ╪│╪▒┘ê╪▒ ╪º╪╢╪º┘ü┘ç ┌⌐┘å█î╪»</string>
+    <string name="navigation_drawer_open">╪¿╪º╪▓ ┌⌐╪▒╪»┘å ┘à┘å┘ê ┌⌐╪┤┘ê█î█î</string>
+    <string name="navigation_drawer_close">╪¿╪│╪¬┘å ┘à┘å┘ê ┌⌐╪┤┘ê█î█î</string>
+    <string name="migration_success">╪º┘å╪¬┘é╪º┘ä ╪»╪º╪»┘çΓÇî┘ç╪º ╪¿╪º ┘à┘ê┘ü┘é█î╪¬ ╪º┘å╪¼╪º┘à ╪┤╪»!</string>
+    <string name="action_stop_service">╪¬┘ê┘é┘ü ╪│╪▒┘ê█î╪│</string>
+    <string name="action_ok">╪¬╪ú█î█î╪»</string>
+    <string name="action_cancel">┘ä╪║┘ê</string>
+    <string name="migration_fail">╪º┘å╪¬┘é╪º┘ä ╪»╪º╪»┘çΓÇî┘ç╪º ╪¿╪º ╪┤┌⌐╪│╪¬ ┘à┘ê╪º╪¼┘ç ╪┤╪»!</string>
+    <string name="pull_down_to_refresh">╪¿╪▒╪º█î ╪¿╪▒┘ê╪▓╪▒╪│╪º┘å█î╪î ╪╡┘ü╪¡┘ç ╪▒╪º ╪¿┘ç ┘╛╪º█î█î┘å ╪¿┌⌐╪┤█î╪»!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">سرویس Nova Client</string>
-    <string name="notification_channel_subscription_updates">به‌روزرسانی اشتراک‌ها</string>
-    <string name="notification_channel_connection_checks">بررسی اتصال</string>
-    <string name="notification_action_stop_v2ray">توقف</string>
-    <string name="toast_permission_denied">امکان دریافت مجوز وجود ندارد</string>
-    <string name="toast_permission_denied_notification">امکان دریافت مجوز ارسال اعلان وجود ندارد</string>
-    <string name="notification_action_more">برای اطلاعات بیشتر کلیک کنید</string>
-    <string name="toast_services_start">شروع خدمات</string>
-    <string name="toast_services_stop">توقف سرویس</string>
-    <string name="toast_services_success">سرویس با موفقیت شروع شد</string>
-    <string name="toast_services_failure">شروع سرویس با شکست مواجه شد</string>
+    <string name="notification_channel_service">╪│╪▒┘ê█î╪│ Nova Client</string>
+    <string name="notification_channel_subscription_updates">╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪º╪┤╪¬╪▒╪º┌⌐ΓÇî┘ç╪º</string>
+    <string name="notification_channel_connection_checks">╪¿╪▒╪▒╪│█î ╪º╪¬╪╡╪º┘ä</string>
+    <string name="notification_action_stop_v2ray">╪¬┘ê┘é┘ü</string>
+    <string name="toast_permission_denied">╪º┘à┌⌐╪º┘å ╪»╪▒█î╪º┘ü╪¬ ┘à╪¼┘ê╪▓ ┘ê╪¼┘ê╪» ┘å╪»╪º╪▒╪»</string>
+    <string name="toast_permission_denied_notification">╪º┘à┌⌐╪º┘å ╪»╪▒█î╪º┘ü╪¬ ┘à╪¼┘ê╪▓ ╪º╪▒╪│╪º┘ä ╪º╪╣┘ä╪º┘å ┘ê╪¼┘ê╪» ┘å╪»╪º╪▒╪»</string>
+    <string name="notification_action_more">╪¿╪▒╪º█î ╪º╪╖┘ä╪º╪╣╪º╪¬ ╪¿█î╪┤╪¬╪▒ ┌⌐┘ä█î┌⌐ ┌⌐┘å█î╪»</string>
+    <string name="toast_services_start">╪┤╪▒┘ê╪╣ ╪«╪»┘à╪º╪¬</string>
+    <string name="toast_services_stop">╪¬┘ê┘é┘ü ╪│╪▒┘ê█î╪│</string>
+    <string name="toast_services_success">╪│╪▒┘ê█î╪│ ╪¿╪º ┘à┘ê┘ü┘é█î╪¬ ╪┤╪▒┘ê╪╣ ╪┤╪»</string>
+    <string name="toast_services_failure">╪┤╪▒┘ê╪╣ ╪│╪▒┘ê█î╪│ ╪¿╪º ╪┤┌⌐╪│╪¬ ┘à┘ê╪º╪¼┘ç ╪┤╪»</string>
 
     <!--ServerActivity-->
-    <string name="title_server">فایل کانفیگ</string>
-    <string name="menu_item_add_config">افزودن کانفیگ</string>
-    <string name="menu_item_save_config">ذخیره کانفیگ</string>
-    <string name="menu_item_edit_config">ویرایش کردن کانفیگ</string>
-    <string name="menu_item_del_config">حذف کانفیگ</string>
-    <string name="menu_item_import_config_qrcode">کانفیگ را از کد QR وارد کنید</string>
-    <string name="menu_item_import_config_clipboard">کانفیگ را از کلیپ ‌بورد وارد کنید</string>
-    <string name="menu_item_import_config_local">وارد کردن از فایل (.json, .txt, .conf, ...)</string>
-    <string name="menu_item_import_config_policy_group">افزودن [گروه خط‌‌ مشی]</string>
-    <string name="menu_item_import_config_proxy_chain">افزودن [زنجیره پروکسی]</string>
-    <string name="menu_item_import_config_manually_vmess">افزودن [VMess]</string>
-    <string name="menu_item_import_config_manually_vless">افزودن [VLESS]</string>
-    <string name="menu_item_import_config_manually_ss">افزودن [Shadowsocks]</string>
-    <string name="menu_item_import_config_manually_socks">افزودن [SOCKS]</string>
-    <string name="menu_item_import_config_manually_http">افزودن [HTTP]</string>
-    <string name="menu_item_import_config_manually_trojan">افزودن [Trojan]</string>
-    <string name="menu_item_import_config_manually_wireguard">افزودن [WireGuard]</string>
-    <string name="menu_item_import_config_manually_hysteria2">افزودن [Hysteria2]</string>
-    <string name="menu_item_import_config_manually_masque">افزودن [MASQUE]</string>
-    <string name="confirm_delete_visible_profiles">آیا مطمئن هستید که می‌خواهید همه پروفایل‌های نمایش‌داده‌شده را حذف کنید؟</string>
-    <string name="confirm_delete_duplicate_profiles">آیا مطمئن هستید که می‌خواهید همه پروفایل‌های تکراری نمایش‌داده‌شده را حذف کنید؟</string>
-    <string name="confirm_delete_invalid_profiles">لطفاً ابتدا پروفایل‌ها را آزمایش کنید. آیا مطمئن هستید که می‌خواهید همه پروفایل‌های نامعتبر نمایش‌داده‌شده را حذف کنید؟</string>
-    <string name="confirm_delete_profile">آیا مطمئن هستید که می‌خواهید این پروفایل را حذف کنید؟</string>
-    <string name="confirm_delete_policy_group">آیا مطمئن هستید که می‌خواهید این گروه سیاست را حذف کنید؟</string>
-    <string name="confirm_delete_proxy_chain_member">آیا مطمئن هستید که می‌خواهید این عضو زنجیره پراکسی را حذف کنید؟</string>
-    <string name="confirm_delete_routing_rule">آیا مطمئن هستید که می‌خواهید این قانون مسیریابی را حذف کنید؟</string>
-    <string name="confirm_delete_subscription_group">آیا مطمئن هستید که می‌خواهید این گروه اشتراک را حذف کنید؟</string>
-    <string name="confirm_delete_asset_file">آیا مطمئن هستید که می‌خواهید این فایل دارایی را حذف کنید؟</string>
-    <string name="confirm_delete_asset_source">آیا مطمئن هستید که می‌خواهید این منبع دارایی را حذف کنید؟</string>
-    <string name="server_lab_remarks">ملاحظات</string>
-    <string name="server_lab_address">نشانی</string>
-    <string name="server_lab_port">پورت</string>
-    <string name="server_lab_id">شناسه</string>
-    <string name="server_lab_alterid">شناسه جایگزین</string>
-    <string name="server_lab_security">امنیت</string>
-    <string name="server_lab_network">شبکه</string>
-    <string name="server_lab_more_function">انتقال</string>
-    <string name="server_lab_head_type">نوع هدر</string>
-    <string name="server_lab_mode_type">حالت gRPC</string>
-    <string name="server_lab_request_host">هاست</string>
-    <string name="server_lab_request_host_http">هاست HTTP</string>
-    <string name="server_lab_request_host_ws">هاست WS</string>
-    <string name="server_lab_request_host_httpupgrade">هاست HTTPUpgrade</string>
-    <string name="server_lab_request_host_xhttp">هاست XHTTP</string>
-    <string name="server_lab_request_host_h2">هاست H2</string>
-    <string name="server_lab_request_host_quic">QUIC امنیت</string>
+    <string name="title_server">┘ü╪º█î┘ä ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="menu_item_add_config">╪º┘ü╪▓┘ê╪»┘å ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="menu_item_save_config">╪░╪«█î╪▒┘ç ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="menu_item_edit_config">┘ê█î╪▒╪º█î╪┤ ┌⌐╪▒╪»┘å ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="menu_item_del_config">╪¡╪░┘ü ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="menu_item_import_config_qrcode">┌⌐╪º┘å┘ü█î┌» ╪▒╪º ╪º╪▓ ┌⌐╪» QR ┘ê╪º╪▒╪» ┌⌐┘å█î╪»</string>
+    <string name="menu_item_import_config_clipboard">┌⌐╪º┘å┘ü█î┌» ╪▒╪º ╪º╪▓ ┌⌐┘ä█î┘╛ ΓÇî╪¿┘ê╪▒╪» ┘ê╪º╪▒╪» ┌⌐┘å█î╪»</string>
+    <string name="menu_item_import_config_local">┘ê╪º╪▒╪» ┌⌐╪▒╪»┘å ╪º╪▓ ┘ü╪º█î┘ä (.json, .txt, .conf, ...)</string>
+    <string name="menu_item_import_config_policy_group">╪º┘ü╪▓┘ê╪»┘å [┌»╪▒┘ê┘ç ╪«╪╖ΓÇîΓÇî ┘à╪┤█î]</string>
+    <string name="menu_item_import_config_proxy_chain">╪º┘ü╪▓┘ê╪»┘å [╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒┘ê┌⌐╪│█î]</string>
+    <string name="menu_item_import_config_manually_vmess">╪º┘ü╪▓┘ê╪»┘å [VMess]</string>
+    <string name="menu_item_import_config_manually_vless">╪º┘ü╪▓┘ê╪»┘å [VLESS]</string>
+    <string name="menu_item_import_config_manually_ss">╪º┘ü╪▓┘ê╪»┘å [Shadowsocks]</string>
+    <string name="menu_item_import_config_manually_socks">╪º┘ü╪▓┘ê╪»┘å [SOCKS]</string>
+    <string name="menu_item_import_config_manually_http">╪º┘ü╪▓┘ê╪»┘å [HTTP]</string>
+    <string name="menu_item_import_config_manually_trojan">╪º┘ü╪▓┘ê╪»┘å [Trojan]</string>
+    <string name="menu_item_import_config_manually_wireguard">╪º┘ü╪▓┘ê╪»┘å [WireGuard]</string>
+    <string name="menu_item_import_config_manually_hysteria2">╪º┘ü╪▓┘ê╪»┘å [Hysteria2]</string>
+    <string name="menu_item_import_config_manually_masque">╪º┘ü╪▓┘ê╪»┘å [MASQUE]</string>
+    <string name="confirm_delete_visible_profiles">╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ┘à█îΓÇî╪«┘ê╪º┘ç█î╪» ┘ç┘à┘ç ┘╛╪▒┘ê┘ü╪º█î┘äΓÇî┘ç╪º█î ┘å┘à╪º█î╪┤ΓÇî╪»╪º╪»┘çΓÇî╪┤╪»┘ç ╪▒╪º ╪¡╪░┘ü ┌⌐┘å█î╪»╪ƒ</string>
+    <string name="confirm_delete_duplicate_profiles">╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ┘à█îΓÇî╪«┘ê╪º┘ç█î╪» ┘ç┘à┘ç ┘╛╪▒┘ê┘ü╪º█î┘äΓÇî┘ç╪º█î ╪¬┌⌐╪▒╪º╪▒█î ┘å┘à╪º█î╪┤ΓÇî╪»╪º╪»┘çΓÇî╪┤╪»┘ç ╪▒╪º ╪¡╪░┘ü ┌⌐┘å█î╪»╪ƒ</string>
+    <string name="confirm_delete_invalid_profiles">┘ä╪╖┘ü╪º┘ï ╪º╪¿╪¬╪»╪º ┘╛╪▒┘ê┘ü╪º█î┘äΓÇî┘ç╪º ╪▒╪º ╪ó╪▓┘à╪º█î╪┤ ┌⌐┘å█î╪». ╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ┘à█îΓÇî╪«┘ê╪º┘ç█î╪» ┘ç┘à┘ç ┘╛╪▒┘ê┘ü╪º█î┘äΓÇî┘ç╪º█î ┘å╪º┘à╪╣╪¬╪¿╪▒ ┘å┘à╪º█î╪┤ΓÇî╪»╪º╪»┘çΓÇî╪┤╪»┘ç ╪▒╪º ╪¡╪░┘ü ┌⌐┘å█î╪»╪ƒ</string>
+    <string name="confirm_delete_profile">╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ┘à█îΓÇî╪«┘ê╪º┘ç█î╪» ╪º█î┘å ┘╛╪▒┘ê┘ü╪º█î┘ä ╪▒╪º ╪¡╪░┘ü ┌⌐┘å█î╪»╪ƒ</string>
+    <string name="confirm_delete_policy_group">╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ┘à█îΓÇî╪«┘ê╪º┘ç█î╪» ╪º█î┘å ┌»╪▒┘ê┘ç ╪│█î╪º╪│╪¬ ╪▒╪º ╪¡╪░┘ü ┌⌐┘å█î╪»╪ƒ</string>
+    <string name="confirm_delete_proxy_chain_member">╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ┘à█îΓÇî╪«┘ê╪º┘ç█î╪» ╪º█î┘å ╪╣╪╢┘ê ╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒╪º┌⌐╪│█î ╪▒╪º ╪¡╪░┘ü ┌⌐┘å█î╪»╪ƒ</string>
+    <string name="confirm_delete_routing_rule">╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ┘à█îΓÇî╪«┘ê╪º┘ç█î╪» ╪º█î┘å ┘é╪º┘å┘ê┘å ┘à╪│█î╪▒█î╪º╪¿█î ╪▒╪º ╪¡╪░┘ü ┌⌐┘å█î╪»╪ƒ</string>
+    <string name="confirm_delete_subscription_group">╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ┘à█îΓÇî╪«┘ê╪º┘ç█î╪» ╪º█î┘å ┌»╪▒┘ê┘ç ╪º╪┤╪¬╪▒╪º┌⌐ ╪▒╪º ╪¡╪░┘ü ┌⌐┘å█î╪»╪ƒ</string>
+    <string name="confirm_delete_asset_file">╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ┘à█îΓÇî╪«┘ê╪º┘ç█î╪» ╪º█î┘å ┘ü╪º█î┘ä ╪»╪º╪▒╪º█î█î ╪▒╪º ╪¡╪░┘ü ┌⌐┘å█î╪»╪ƒ</string>
+    <string name="confirm_delete_asset_source">╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ┘à█îΓÇî╪«┘ê╪º┘ç█î╪» ╪º█î┘å ┘à┘å╪¿╪╣ ╪»╪º╪▒╪º█î█î ╪▒╪º ╪¡╪░┘ü ┌⌐┘å█î╪»╪ƒ</string>
+    <string name="server_lab_remarks">┘à┘ä╪º╪¡╪╕╪º╪¬</string>
+    <string name="server_lab_address">┘å╪┤╪º┘å█î</string>
+    <string name="server_lab_port">┘╛┘ê╪▒╪¬</string>
+    <string name="server_lab_id">╪┤┘å╪º╪│┘ç</string>
+    <string name="server_lab_alterid">╪┤┘å╪º╪│┘ç ╪¼╪º█î┌»╪▓█î┘å</string>
+    <string name="server_lab_security">╪º┘à┘å█î╪¬</string>
+    <string name="server_lab_network">╪┤╪¿┌⌐┘ç</string>
+    <string name="server_lab_more_function">╪º┘å╪¬┘é╪º┘ä</string>
+    <string name="server_lab_head_type">┘å┘ê╪╣ ┘ç╪»╪▒</string>
+    <string name="server_lab_mode_type">╪¡╪º┘ä╪¬ gRPC</string>
+    <string name="server_lab_request_host">┘ç╪º╪│╪¬</string>
+    <string name="server_lab_request_host_http">┘ç╪º╪│╪¬ HTTP</string>
+    <string name="server_lab_request_host_ws">┘ç╪º╪│╪¬ WS</string>
+    <string name="server_lab_request_host_httpupgrade">┘ç╪º╪│╪¬ HTTPUpgrade</string>
+    <string name="server_lab_request_host_xhttp">┘ç╪º╪│╪¬ XHTTP</string>
+    <string name="server_lab_request_host_h2">┘ç╪º╪│╪¬ H2</string>
+    <string name="server_lab_request_host_quic">QUIC ╪º┘à┘å█î╪¬</string>
     <string name="server_lab_request_host_grpc">gRPC Authority</string>
-    <string name="server_lab_request_host_masque">هاست MASQUE</string>
-    <string name="server_lab_path">مسیر</string>
-    <string name="server_lab_path_ws">مسیر WS</string>
-    <string name="server_lab_path_httpupgrade">مسیر HTTPUpgrade</string>
-    <string name="server_lab_path_xhttp">مسیر XHTTP</string>
-    <string name="server_lab_path_h2">مسیر H2</string>
-    <string name="server_lab_path_quic">کلید QUIC</string>
-    <string name="server_lab_path_kcp">KCP سید</string>
-    <string name="server_lab_path_grpc">gRPC نام سرویس</string>
-    <string name="server_lab_path_masque">مسیر MASQUE</string>
+    <string name="server_lab_request_host_masque">┘ç╪º╪│╪¬ MASQUE</string>
+    <string name="server_lab_path">┘à╪│█î╪▒</string>
+    <string name="server_lab_path_ws">┘à╪│█î╪▒ WS</string>
+    <string name="server_lab_path_httpupgrade">┘à╪│█î╪▒ HTTPUpgrade</string>
+    <string name="server_lab_path_xhttp">┘à╪│█î╪▒ XHTTP</string>
+    <string name="server_lab_path_h2">┘à╪│█î╪▒ H2</string>
+    <string name="server_lab_path_quic">┌⌐┘ä█î╪» QUIC</string>
+    <string name="server_lab_path_kcp">KCP ╪│█î╪»</string>
+    <string name="server_lab_path_grpc">gRPC ┘å╪º┘à ╪│╪▒┘ê█î╪│</string>
+    <string name="server_lab_path_masque">┘à╪│█î╪▒ MASQUE</string>
     <string name="server_lab_stream_security" translatable="false">TLS</string>
-    <string name="server_lab_stream_fingerprint">اثرانگشت</string>
+    <string name="server_lab_stream_fingerprint">╪º╪½╪▒╪º┘å┌»╪┤╪¬</string>
     <string name="server_lab_stream_alpn" translatable="false">ALPN</string>
-    <string name="server_lab_cipher_suites">مجموعه رمزنگاری (Cipher Suites)</string>
-    <string name="server_lab_curve_preferences">منحنی‌های ترجیحی (Curve Preferences)</string>
-    <string name="server_lab_enable_session_resumption">ازسرگیری نشست (Enable Session Resumption)</string>
-    <string name="toast_cipher_suites_need_unsafe">cipherSuites فقط با fingerprint از نوع unsafe اعمال می‌شود. unsafe را انتخاب کنید یا cipherSuites را خالی کنید.</string>
-    <string name="toast_curve_preferences_need_unsafe">curvePreferences فقط با fingerprint از نوع unsafe اعمال می‌شود. unsafe را انتخاب کنید یا curvePreferences را خالی کنید.</string>
-    <string name="toast_websocket_alpn_http1_only">WebSocket و HTTPUpgrade فقط با alpn برابر http/1.1 یا بدون alpn وصل می‌شوند. http/1.1 را انتخاب کنید یا alpn را خالی بگذارید.</string>
-    <string name="server_lab_allow_insecure">نادیده گرفتن تأیید گواهی (allowInsecure)</string>
+    <string name="server_lab_cipher_suites">┘à╪¼┘à┘ê╪╣┘ç ╪▒┘à╪▓┘å┌»╪º╪▒█î (Cipher Suites)</string>
+    <string name="server_lab_curve_preferences">┘à┘å╪¡┘å█îΓÇî┘ç╪º█î ╪¬╪▒╪¼█î╪¡█î (Curve Preferences)</string>
+    <string name="server_lab_enable_session_resumption">╪º╪▓╪│╪▒┌»█î╪▒█î ┘å╪┤╪│╪¬ (Enable Session Resumption)</string>
+    <string name="toast_cipher_suites_need_unsafe">cipherSuites ┘ü┘é╪╖ ╪¿╪º fingerprint ╪º╪▓ ┘å┘ê╪╣ unsafe ╪º╪╣┘à╪º┘ä ┘à█îΓÇî╪┤┘ê╪». unsafe ╪▒╪º ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪» █î╪º cipherSuites ╪▒╪º ╪«╪º┘ä█î ┌⌐┘å█î╪».</string>
+    <string name="toast_curve_preferences_need_unsafe">curvePreferences ┘ü┘é╪╖ ╪¿╪º fingerprint ╪º╪▓ ┘å┘ê╪╣ unsafe ╪º╪╣┘à╪º┘ä ┘à█îΓÇî╪┤┘ê╪». unsafe ╪▒╪º ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪» █î╪º curvePreferences ╪▒╪º ╪«╪º┘ä█î ┌⌐┘å█î╪».</string>
+    <string name="toast_websocket_alpn_http1_only">WebSocket ┘ê HTTPUpgrade ┘ü┘é╪╖ ╪¿╪º alpn ╪¿╪▒╪º╪¿╪▒ http/1.1 █î╪º ╪¿╪»┘ê┘å alpn ┘ê╪╡┘ä ┘à█îΓÇî╪┤┘ê┘å╪». http/1.1 ╪▒╪º ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪» █î╪º alpn ╪▒╪º ╪«╪º┘ä█î ╪¿┌»╪░╪º╪▒█î╪».</string>
+    <string name="server_lab_allow_insecure">┘å╪º╪»█î╪»┘ç ┌»╪▒┘ü╪¬┘å ╪¬╪ú█î█î╪» ┌»┘ê╪º┘ç█î (allowInsecure)</string>
     <string name="server_lab_sni" translatable="false">SNI</string>
-    <string name="server_lab_address3">نشانی</string>
-    <string name="server_lab_port3">پورت</string>
-    <string name="server_lab_id3">رمز عبور</string>
-    <string name="server_lab_security3">امنیت</string>
-    <string name="server_lab_id4">رمز عبور (اختیاری)</string>
-    <string name="server_lab_security4">نام‌ کاربری (اختیاری)</string>
-    <string name="server_lab_encryption">رمزنگاری</string>
-    <string name="server_lab_flow">حالت جریان (flow)</string>
-    <string name="server_lab_public_key">کلید عمومی</string>
-    <string name="server_lab_preshared_key">کلید پیش‌اشتراکی (اختیاری)</string>
-    <string name="server_lab_short_id">شناسه کوتاه</string>
+    <string name="server_lab_address3">┘å╪┤╪º┘å█î</string>
+    <string name="server_lab_port3">┘╛┘ê╪▒╪¬</string>
+    <string name="server_lab_id3">╪▒┘à╪▓ ╪╣╪¿┘ê╪▒</string>
+    <string name="server_lab_security3">╪º┘à┘å█î╪¬</string>
+    <string name="server_lab_id4">╪▒┘à╪▓ ╪╣╪¿┘ê╪▒ (╪º╪«╪¬█î╪º╪▒█î)</string>
+    <string name="server_lab_security4">┘å╪º┘àΓÇî ┌⌐╪º╪▒╪¿╪▒█î (╪º╪«╪¬█î╪º╪▒█î)</string>
+    <string name="server_lab_encryption">╪▒┘à╪▓┘å┌»╪º╪▒█î</string>
+    <string name="server_lab_flow">╪¡╪º┘ä╪¬ ╪¼╪▒█î╪º┘å (flow)</string>
+    <string name="server_lab_public_key">┌⌐┘ä█î╪» ╪╣┘à┘ê┘à█î</string>
+    <string name="server_lab_preshared_key">┌⌐┘ä█î╪» ┘╛█î╪┤ΓÇî╪º╪┤╪¬╪▒╪º┌⌐█î (╪º╪«╪¬█î╪º╪▒█î)</string>
+    <string name="server_lab_short_id">╪┤┘å╪º╪│┘ç ┌⌐┘ê╪¬╪º┘ç</string>
     <string name="server_lab_spider_x" translatable="false">SpiderX</string>
     <string name="server_lab_mldsa65_verify" translatable="false">mldsa65Verify</string>
-    <string name="server_lab_secret_key">کلید خصوصی</string>
-    <string name="server_lab_reserved">Reserved (اختیاری، جدا شده با کاما)</string>
-    <string name="server_lab_local_address">آدرس محلی (IPv4/IPv6 اختیاری، جدا شده با کاما)</string>
-    <string name="server_lab_local_address_hint">اگر خالی باشد، به‌طور پیش‌فرض از %1$s استفاده می‌شود. آدرس‌های IPv6 فقط زمانی استفاده می‌شوند که IPv6 فعال باشد.</string>
+    <string name="server_lab_secret_key">┌⌐┘ä█î╪» ╪«╪╡┘ê╪╡█î</string>
+    <string name="server_lab_reserved">Reserved (╪º╪«╪¬█î╪º╪▒█î╪î ╪¼╪»╪º ╪┤╪»┘ç ╪¿╪º ┌⌐╪º┘à╪º)</string>
+    <string name="server_lab_local_address">╪ó╪»╪▒╪│ ┘à╪¡┘ä█î (IPv4/IPv6 ╪º╪«╪¬█î╪º╪▒█î╪î ╪¼╪»╪º ╪┤╪»┘ç ╪¿╪º ┌⌐╪º┘à╪º)</string>
+    <string name="server_lab_local_address_hint">╪º┌»╪▒ ╪«╪º┘ä█î ╪¿╪º╪┤╪»╪î ╪¿┘çΓÇî╪╖┘ê╪▒ ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ ╪º╪▓ %1$s ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî╪┤┘ê╪». ╪ó╪»╪▒╪│ΓÇî┘ç╪º█î IPv6 ┘ü┘é╪╖ ╪▓┘à╪º┘å█î ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî╪┤┘ê┘å╪» ┌⌐┘ç IPv6 ┘ü╪╣╪º┘ä ╪¿╪º╪┤╪».</string>
     <string name="server_lab_masque_warp_settings">WARP</string>
-    <string name="server_lab_masque_warp_private_key">کلید خصوصی WARP</string>
-    <string name="server_lab_masque_warp_public_key">کلید عمومی WARP</string>
-    <string name="server_lab_local_mtu">MTU (اختیاری، پیش‌فرض 1420)</string>
-    <string name="server_lab_remote_dns">remoteDNS (اختیاری، آدرس‌های IPv4/IPv6 جدا شده با کاما)</string>
-    <string name="server_lab_remote_dns_hint">اگر خالی باشد، به‌طور پیش‌فرض از %1$s استفاده می‌شود. آدرس‌های IPv6 فقط زمانی استفاده می‌شوند که IPv6 فعال باشد.</string>
-    <string name="server_lab_kcp_mtu">mKCP MTU (اختیاری، پیش‌فرض 1350)</string>
-    <string name="server_lab_kcp_tti">mKCP TTI (اختیاری، پیش‌فرض 50 میلی‌ثانیه)</string>
-    <string name="toast_success">موفقیت‌آمیز</string>
-    <string name="toast_failure">شکست!</string>
-    <string name="toast_none_data">داده‌ای یافت نشد</string>
-    <string name="toast_incorrect_protocol">پروتکل نادرست</string>
-    <string name="toast_decoding_failed">رمزگشایی انجام نشد</string>
-    <string name="title_file_chooser">انتخاب فایل کانفیگ</string>
-    <string name="toast_require_file_manager">لطفا یک برنامه مدیریت فایل نصب کنید.</string>
-    <string name="server_customize_config">کانفیگ سفارشی</string>
-    <string name="toast_config_file_invalid">کانفیگ معتبر نیست</string>
-    <string name="server_lab_content">محتوا</string>
-    <string name="toast_none_data_clipboard">داده‌ای در کلیپ‌بورد وجود ندارد</string>
-    <string name="toast_invalid_url">نشانی اینترنتی نامعتبر است</string>
-    <string name="toast_insecure_url_protocol">لطفاً از آدرس های اشتراک پروتکل HTTP ناامن استفاده نکنید</string>
-    <string name="server_lab_need_inbound">اطمینان حاصل کنید که پورت ورودی با تنظیمات مطابقت دارد</string>
-    <string name="toast_malformed_json">قالب پیکربندی نامعتبر است.</string>
-    <string name="server_lab_request_host6">هاست (SNI) (اختیاری)</string>
-    <string name="toast_action_not_allowed">این عمل ممنوع است</string>
-    <string name="server_obfs_password">رمز عبور obfs</string>
-    <string name="server_obfs_type">نوع مبهم‌سازی</string>
-    <string name="server_lab_min_packet_size">حداقل اندازه بسته (اختیاری، پیش‌فرض 512)</string>
-    <string name="server_lab_max_packet_size">حداکثر اندازه بسته (اختیاری، پیش‌فرض 1200)</string>
-    <string name="server_lab_port_hop">پرش پورت (پورت سرور را بازنویسی می‌کند)</string>
-    <string name="server_lab_port_hop_interval">فاصله پورت پرش (ثانیه)</string>
-    <string name="server_lab_bandwidth_down">پهنای باند دانلود (واحدهای پشتیبانی‌شده: k/m/g/t)</string>
-    <string name="server_lab_bandwidth_up">پهنای باند آپلود (واحدهای پشتیبانی‌شده: k/m/g/t)</string>
-    <string name="server_lab_xhttp_mode">حالت XHTTP</string>
-    <string name="server_lab_xhttp_extra">خام JSON XHTTP Extra، قالب: { XHTTPObject }</string>
-    <string name="server_lab_xdrive_service">سرویس xdrive</string>
-    <string name="server_lab_xdrive_remote_folder">پوشه راه دور xdrive</string>
-    <string name="server_lab_xdrive_secrets">رمزهای xdrive، جدا شده با ویرگول (Google Drive: ClientID,ClientSecret,RefreshToken; S3: AccessKey,SecretKey[,SessionToken])</string>
-    <string name="server_lab_xdrive_extra">خام JSON xdrive Extra، قالب: { XDriveObject } (s3, template, xmux…)</string>
-    <string name="server_lab_final_mask">JSON خام finalMask، قالب: { FinalMaskObject }</string>
-    <string name="preset_replace_title">%1$s جایگزین شود؟</string>
-    <string name="preset_replace_message">%1$s فعلی در فهرست نیست و پاک می‌شود. با %2$s جایگزین شود؟</string>
-    <string name="preset_action_replace">جایگزین کن</string>
-    <string name="preset_default">پیش‌فرض</string>
-    <string name="acc_choose_preset">انتخاب یک %1$s آماده</string>
+    <string name="server_lab_masque_warp_private_key">┌⌐┘ä█î╪» ╪«╪╡┘ê╪╡█î WARP</string>
+    <string name="server_lab_masque_warp_public_key">┌⌐┘ä█î╪» ╪╣┘à┘ê┘à█î WARP</string>
+    <string name="server_lab_local_mtu">MTU (╪º╪«╪¬█î╪º╪▒█î╪î ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ 1420)</string>
+    <string name="server_lab_remote_dns">remoteDNS (╪º╪«╪¬█î╪º╪▒█î╪î ╪ó╪»╪▒╪│ΓÇî┘ç╪º█î IPv4/IPv6 ╪¼╪»╪º ╪┤╪»┘ç ╪¿╪º ┌⌐╪º┘à╪º)</string>
+    <string name="server_lab_remote_dns_hint">╪º┌»╪▒ ╪«╪º┘ä█î ╪¿╪º╪┤╪»╪î ╪¿┘çΓÇî╪╖┘ê╪▒ ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ ╪º╪▓ %1$s ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî╪┤┘ê╪». ╪ó╪»╪▒╪│ΓÇî┘ç╪º█î IPv6 ┘ü┘é╪╖ ╪▓┘à╪º┘å█î ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî╪┤┘ê┘å╪» ┌⌐┘ç IPv6 ┘ü╪╣╪º┘ä ╪¿╪º╪┤╪».</string>
+    <string name="server_lab_kcp_mtu">mKCP MTU (╪º╪«╪¬█î╪º╪▒█î╪î ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ 1350)</string>
+    <string name="server_lab_kcp_tti">mKCP TTI (╪º╪«╪¬█î╪º╪▒█î╪î ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ 50 ┘à█î┘ä█îΓÇî╪½╪º┘å█î┘ç)</string>
+    <string name="toast_success">┘à┘ê┘ü┘é█î╪¬ΓÇî╪ó┘à█î╪▓</string>
+    <string name="toast_failure">╪┤┌⌐╪│╪¬!</string>
+    <string name="toast_none_data">╪»╪º╪»┘çΓÇî╪º█î █î╪º┘ü╪¬ ┘å╪┤╪»</string>
+    <string name="toast_incorrect_protocol">┘╛╪▒┘ê╪¬┌⌐┘ä ┘å╪º╪»╪▒╪│╪¬</string>
+    <string name="toast_decoding_failed">╪▒┘à╪▓┌»╪┤╪º█î█î ╪º┘å╪¼╪º┘à ┘å╪┤╪»</string>
+    <string name="title_file_chooser">╪º┘å╪¬╪«╪º╪¿ ┘ü╪º█î┘ä ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="toast_require_file_manager">┘ä╪╖┘ü╪º █î┌⌐ ╪¿╪▒┘å╪º┘à┘ç ┘à╪»█î╪▒█î╪¬ ┘ü╪º█î┘ä ┘å╪╡╪¿ ┌⌐┘å█î╪».</string>
+    <string name="server_customize_config">┌⌐╪º┘å┘ü█î┌» ╪│┘ü╪º╪▒╪┤█î</string>
+    <string name="toast_config_file_invalid">┌⌐╪º┘å┘ü█î┌» ┘à╪╣╪¬╪¿╪▒ ┘å█î╪│╪¬</string>
+    <string name="server_lab_content">┘à╪¡╪¬┘ê╪º</string>
+    <string name="toast_none_data_clipboard">╪»╪º╪»┘çΓÇî╪º█î ╪»╪▒ ┌⌐┘ä█î┘╛ΓÇî╪¿┘ê╪▒╪» ┘ê╪¼┘ê╪» ┘å╪»╪º╪▒╪»</string>
+    <string name="toast_invalid_url">┘å╪┤╪º┘å█î ╪º█î┘å╪¬╪▒┘å╪¬█î ┘å╪º┘à╪╣╪¬╪¿╪▒ ╪º╪│╪¬</string>
+    <string name="toast_insecure_url_protocol">┘ä╪╖┘ü╪º┘ï ╪º╪▓ ╪ó╪»╪▒╪│ ┘ç╪º█î ╪º╪┤╪¬╪▒╪º┌⌐ ┘╛╪▒┘ê╪¬┌⌐┘ä HTTP ┘å╪º╪º┘à┘å ╪º╪│╪¬┘ü╪º╪»┘ç ┘å┌⌐┘å█î╪»</string>
+    <string name="server_lab_need_inbound">╪º╪╖┘à█î┘å╪º┘å ╪¡╪º╪╡┘ä ┌⌐┘å█î╪» ┌⌐┘ç ┘╛┘ê╪▒╪¬ ┘ê╪▒┘ê╪»█î ╪¿╪º ╪¬┘å╪╕█î┘à╪º╪¬ ┘à╪╖╪º╪¿┘é╪¬ ╪»╪º╪▒╪»</string>
+    <string name="toast_malformed_json">┘é╪º┘ä╪¿ ┘╛█î┌⌐╪▒╪¿┘å╪»█î ┘å╪º┘à╪╣╪¬╪¿╪▒ ╪º╪│╪¬.</string>
+    <string name="server_lab_request_host6">┘ç╪º╪│╪¬ (SNI) (╪º╪«╪¬█î╪º╪▒█î)</string>
+    <string name="toast_action_not_allowed">╪º█î┘å ╪╣┘à┘ä ┘à┘à┘å┘ê╪╣ ╪º╪│╪¬</string>
+    <string name="server_obfs_password">╪▒┘à╪▓ ╪╣╪¿┘ê╪▒ obfs</string>
+    <string name="server_obfs_type">┘å┘ê╪╣ ┘à╪¿┘ç┘àΓÇî╪│╪º╪▓█î</string>
+    <string name="server_lab_min_packet_size">╪¡╪»╪º┘é┘ä ╪º┘å╪»╪º╪▓┘ç ╪¿╪│╪¬┘ç (╪º╪«╪¬█î╪º╪▒█î╪î ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ 512)</string>
+    <string name="server_lab_max_packet_size">╪¡╪»╪º┌⌐╪½╪▒ ╪º┘å╪»╪º╪▓┘ç ╪¿╪│╪¬┘ç (╪º╪«╪¬█î╪º╪▒█î╪î ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ 1200)</string>
+    <string name="server_lab_port_hop">┘╛╪▒╪┤ ┘╛┘ê╪▒╪¬ (┘╛┘ê╪▒╪¬ ╪│╪▒┘ê╪▒ ╪▒╪º ╪¿╪º╪▓┘å┘ê█î╪│█î ┘à█îΓÇî┌⌐┘å╪»)</string>
+    <string name="server_lab_port_hop_interval">┘ü╪º╪╡┘ä┘ç ┘╛┘ê╪▒╪¬ ┘╛╪▒╪┤ (╪½╪º┘å█î┘ç)</string>
+    <string name="server_lab_bandwidth_down">┘╛┘ç┘å╪º█î ╪¿╪º┘å╪» ╪»╪º┘å┘ä┘ê╪» (┘ê╪º╪¡╪»┘ç╪º█î ┘╛╪┤╪¬█î╪¿╪º┘å█îΓÇî╪┤╪»┘ç: k/m/g/t)</string>
+    <string name="server_lab_bandwidth_up">┘╛┘ç┘å╪º█î ╪¿╪º┘å╪» ╪ó┘╛┘ä┘ê╪» (┘ê╪º╪¡╪»┘ç╪º█î ┘╛╪┤╪¬█î╪¿╪º┘å█îΓÇî╪┤╪»┘ç: k/m/g/t)</string>
+    <string name="server_lab_xhttp_mode">╪¡╪º┘ä╪¬ XHTTP</string>
+    <string name="server_lab_xhttp_extra">╪«╪º┘à JSON XHTTP Extra╪î ┘é╪º┘ä╪¿: { XHTTPObject }</string>
+    <string name="server_lab_xdrive_service">╪│╪▒┘ê█î╪│ xdrive</string>
+    <string name="server_lab_xdrive_remote_folder">┘╛┘ê╪┤┘ç ╪▒╪º┘ç ╪»┘ê╪▒ xdrive</string>
+    <string name="server_lab_xdrive_secrets">╪▒┘à╪▓┘ç╪º█î xdrive╪î ╪¼╪»╪º ╪┤╪»┘ç ╪¿╪º ┘ê█î╪▒┌»┘ê┘ä (Google Drive: ClientID,ClientSecret,RefreshToken; S3: AccessKey,SecretKey[,SessionToken])</string>
+    <string name="server_lab_xdrive_extra">╪«╪º┘à JSON xdrive Extra╪î ┘é╪º┘ä╪¿: { XDriveObject } (s3, template, xmuxΓÇª)</string>
+    <string name="server_lab_final_mask">JSON ╪«╪º┘à finalMask╪î ┘é╪º┘ä╪¿: { FinalMaskObject }</string>
+    <string name="preset_replace_title">%1$s ╪¼╪º█î┌»╪▓█î┘å ╪┤┘ê╪»╪ƒ</string>
+    <string name="preset_replace_message">%1$s ┘ü╪╣┘ä█î ╪»╪▒ ┘ü┘ç╪▒╪│╪¬ ┘å█î╪│╪¬ ┘ê ┘╛╪º┌⌐ ┘à█îΓÇî╪┤┘ê╪». ╪¿╪º %2$s ╪¼╪º█î┌»╪▓█î┘å ╪┤┘ê╪»╪ƒ</string>
+    <string name="preset_action_replace">╪¼╪º█î┌»╪▓█î┘å ┌⌐┘å</string>
+    <string name="preset_default">┘╛█î╪┤ΓÇî┘ü╪▒╪╢</string>
+    <string name="acc_choose_preset">╪º┘å╪¬╪«╪º╪¿ █î┌⌐ %1$s ╪ó┘à╪º╪»┘ç</string>
     <string name="server_lab_dial_mode" translatable="false">dialMode</string>
     <string name="server_lab_tcp_user_timeout" translatable="false">tcpUserTimeout</string>
-    <string name="server_hint_tcp_user_timeout">میلی‌ثانیه (مثلا 10000). خالی = پیش‌فرض سیستم.</string>
+    <string name="server_hint_tcp_user_timeout">┘à█î┘ä█îΓÇî╪½╪º┘å█î┘ç (┘à╪½┘ä╪º 10000). ╪«╪º┘ä█î = ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ ╪│█î╪│╪¬┘à.</string>
     <string name="aether_lab_exit_tcp_user_timeout" translatable="false">exit-node tcpUserTimeout</string>
     <string name="server_lab_ech_config_list" translatable="false">echConfigList</string>
-    <string name="server_lab_ech_outbound">JSON خام echOutbound، قالب: { OutboundObject }</string>
-    <string name="toast_ech_outbound_needs_ech_config_list">echOutbound به echConfigList نیاز دارد</string>
-    <string name="toast_ech_outbound_invalid_tag">echOutbound باید یک \"tag\" غیرخالی داشته باشد که direct یا block نباشد و با proxy شروع نشود</string>
-    <string name="toast_ech_outbound_tag_conflict">تگ \"%1$s\" در echOutbound قبلاً توسط outbound دیگری استفاده شده است</string>
-    <string name="server_lab_verify_peer_cert_by_name">تأیید گواهی همتا بر اساس نام</string>
-    <string name="server_lab_pinned_ca256">اثر انگشت گواهی (SHA-256)</string>
-    <string name="server_lab_browser_dialer">فعال‌سازی Browser Dialer</string>
-    <string name="server_lab_browser_dialer_tip">فقط خروجی‌های xhttp (packet-up) و ws پشتیبانی می‌شوند؛ تنظیمات مرتبط با TLS ممکن است نادیده گرفته شوند یا تداخل داشته باشند</string>
-    <string name="toast_allow_insecure_deprecated">گره فعلی از اتصال رمزنگاری‌نشده استفاده می‌کند. زیرساخت‌های واسط شبکه که در کنترل حکومت‌های اقتدارگرا هستند ممکن است ارتباطات شما را مستقیماً مشاهده کنند.\nبه‌دلایل امنیتی، اتصال به چنین گره‌هایی با هسته Xray نسخه 26.2.6 و بالاتر امکان‌پذیر نیست.\nاگر گره را خودتان راه‌اندازی کرده‌اید، رمزنگاری امنی مانند TLS را فعال کنید یا اثر انگشت گواهی pinnedCA256 را پین کنید.\nاگر گره متعلق به ارائه‌دهنده خدمات است، برای ارتقای فنی با آن‌ها تماس بگیرید. اگر ارائه‌دهنده همکاری نمی‌کند، توصیه می‌شود به ارائه‌دهنده‌ای بروید که برای امنیت کاربران اهمیت بیشتری قائل است.\nبرای اطلاعات بیشتر به https://github.com/I0093/NovaClient/issues مراجعه کنید</string>
-    <string name="pinned_ca256_action_fetch">دریافت اثر انگشت گواهی</string>
-    <string name="toast_fetch_cert_sha256_success">اثر انگشت گواهی با موفقیت دریافت شد</string>
-    <string name="toast_fetch_cert_sha256_failed">دریافت اثر انگشت گواهی ناموفق بود</string>
+    <string name="server_lab_ech_outbound">JSON ╪«╪º┘à echOutbound╪î ┘é╪º┘ä╪¿: { OutboundObject }</string>
+    <string name="toast_ech_outbound_needs_ech_config_list">echOutbound ╪¿┘ç echConfigList ┘å█î╪º╪▓ ╪»╪º╪▒╪»</string>
+    <string name="toast_ech_outbound_invalid_tag">echOutbound ╪¿╪º█î╪» █î┌⌐ \"tag\" ╪║█î╪▒╪«╪º┘ä█î ╪»╪º╪┤╪¬┘ç ╪¿╪º╪┤╪» ┌⌐┘ç direct █î╪º block ┘å╪¿╪º╪┤╪» ┘ê ╪¿╪º proxy ╪┤╪▒┘ê╪╣ ┘å╪┤┘ê╪»</string>
+    <string name="toast_ech_outbound_tag_conflict">╪¬┌» \"%1$s\" ╪»╪▒ echOutbound ┘é╪¿┘ä╪º┘ï ╪¬┘ê╪│╪╖ outbound ╪»█î┌»╪▒█î ╪º╪│╪¬┘ü╪º╪»┘ç ╪┤╪»┘ç ╪º╪│╪¬</string>
+    <string name="server_lab_verify_peer_cert_by_name">╪¬╪ú█î█î╪» ┌»┘ê╪º┘ç█î ┘ç┘à╪¬╪º ╪¿╪▒ ╪º╪│╪º╪│ ┘å╪º┘à</string>
+    <string name="server_lab_pinned_ca256">╪º╪½╪▒ ╪º┘å┌»╪┤╪¬ ┌»┘ê╪º┘ç█î (SHA-256)</string>
+    <string name="server_lab_browser_dialer">┘ü╪╣╪º┘äΓÇî╪│╪º╪▓█î Browser Dialer</string>
+    <string name="server_lab_browser_dialer_tip">┘ü┘é╪╖ ╪«╪▒┘ê╪¼█îΓÇî┘ç╪º█î xhttp (packet-up) ┘ê ws ┘╛╪┤╪¬█î╪¿╪º┘å█î ┘à█îΓÇî╪┤┘ê┘å╪»╪¢ ╪¬┘å╪╕█î┘à╪º╪¬ ┘à╪▒╪¬╪¿╪╖ ╪¿╪º TLS ┘à┘à┌⌐┘å ╪º╪│╪¬ ┘å╪º╪»█î╪»┘ç ┌»╪▒┘ü╪¬┘ç ╪┤┘ê┘å╪» █î╪º ╪¬╪»╪º╪«┘ä ╪»╪º╪┤╪¬┘ç ╪¿╪º╪┤┘å╪»</string>
+    <string name="toast_allow_insecure_deprecated">┌»╪▒┘ç ┘ü╪╣┘ä█î ╪º╪▓ ╪º╪¬╪╡╪º┘ä ╪▒┘à╪▓┘å┌»╪º╪▒█îΓÇî┘å╪┤╪»┘ç ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî┌⌐┘å╪». ╪▓█î╪▒╪│╪º╪«╪¬ΓÇî┘ç╪º█î ┘ê╪º╪│╪╖ ╪┤╪¿┌⌐┘ç ┌⌐┘ç ╪»╪▒ ┌⌐┘å╪¬╪▒┘ä ╪¡┌⌐┘ê┘à╪¬ΓÇî┘ç╪º█î ╪º┘é╪¬╪»╪º╪▒┌»╪▒╪º ┘ç╪│╪¬┘å╪» ┘à┘à┌⌐┘å ╪º╪│╪¬ ╪º╪▒╪¬╪¿╪º╪╖╪º╪¬ ╪┤┘à╪º ╪▒╪º ┘à╪│╪¬┘é█î┘à╪º┘ï ┘à╪┤╪º┘ç╪»┘ç ┌⌐┘å┘å╪».\n╪¿┘çΓÇî╪»┘ä╪º█î┘ä ╪º┘à┘å█î╪¬█î╪î ╪º╪¬╪╡╪º┘ä ╪¿┘ç ┌å┘å█î┘å ┌»╪▒┘çΓÇî┘ç╪º█î█î ╪¿╪º ┘ç╪│╪¬┘ç Xray ┘å╪│╪«┘ç 26.2.6 ┘ê ╪¿╪º┘ä╪º╪¬╪▒ ╪º┘à┌⌐╪º┘åΓÇî┘╛╪░█î╪▒ ┘å█î╪│╪¬.\n╪º┌»╪▒ ┌»╪▒┘ç ╪▒╪º ╪«┘ê╪»╪¬╪º┘å ╪▒╪º┘çΓÇî╪º┘å╪»╪º╪▓█î ┌⌐╪▒╪»┘çΓÇî╪º█î╪»╪î ╪▒┘à╪▓┘å┌»╪º╪▒█î ╪º┘à┘å█î ┘à╪º┘å┘å╪» TLS ╪▒╪º ┘ü╪╣╪º┘ä ┌⌐┘å█î╪» █î╪º ╪º╪½╪▒ ╪º┘å┌»╪┤╪¬ ┌»┘ê╪º┘ç█î pinnedCA256 ╪▒╪º ┘╛█î┘å ┌⌐┘å█î╪».\n╪º┌»╪▒ ┌»╪▒┘ç ┘à╪¬╪╣┘ä┘é ╪¿┘ç ╪º╪▒╪º╪ª┘çΓÇî╪»┘ç┘å╪»┘ç ╪«╪»┘à╪º╪¬ ╪º╪│╪¬╪î ╪¿╪▒╪º█î ╪º╪▒╪¬┘é╪º█î ┘ü┘å█î ╪¿╪º ╪ó┘åΓÇî┘ç╪º ╪¬┘à╪º╪│ ╪¿┌»█î╪▒█î╪». ╪º┌»╪▒ ╪º╪▒╪º╪ª┘çΓÇî╪»┘ç┘å╪»┘ç ┘ç┘à┌⌐╪º╪▒█î ┘å┘à█îΓÇî┌⌐┘å╪»╪î ╪¬┘ê╪╡█î┘ç ┘à█îΓÇî╪┤┘ê╪» ╪¿┘ç ╪º╪▒╪º╪ª┘çΓÇî╪»┘ç┘å╪»┘çΓÇî╪º█î ╪¿╪▒┘ê█î╪» ┌⌐┘ç ╪¿╪▒╪º█î ╪º┘à┘å█î╪¬ ┌⌐╪º╪▒╪¿╪▒╪º┘å ╪º┘ç┘à█î╪¬ ╪¿█î╪┤╪¬╪▒█î ┘é╪º╪ª┘ä ╪º╪│╪¬.\n╪¿╪▒╪º█î ╪º╪╖┘ä╪º╪╣╪º╪¬ ╪¿█î╪┤╪¬╪▒ ╪¿┘ç https://github.com/I0093/NovaClient/issues ┘à╪▒╪º╪¼╪╣┘ç ┌⌐┘å█î╪»</string>
+    <string name="pinned_ca256_action_fetch">╪»╪▒█î╪º┘ü╪¬ ╪º╪½╪▒ ╪º┘å┌»╪┤╪¬ ┌»┘ê╪º┘ç█î</string>
+    <string name="toast_fetch_cert_sha256_success">╪º╪½╪▒ ╪º┘å┌»╪┤╪¬ ┌»┘ê╪º┘ç█î ╪¿╪º ┘à┘ê┘ü┘é█î╪¬ ╪»╪▒█î╪º┘ü╪¬ ╪┤╪»</string>
+    <string name="toast_fetch_cert_sha256_failed">╪»╪▒█î╪º┘ü╪¬ ╪º╪½╪▒ ╪º┘å┌»╪┤╪¬ ┌»┘ê╪º┘ç█î ┘å╪º┘à┘ê┘ü┘é ╪¿┘ê╪»</string>
 
     <!-- UserAssetActivity -->
-    <string name="toast_asset_copy_failed">کپی فایل شکست خورد، لطفا از برنامه مدیریت فایل استفاده کنید</string>
-    <string name="menu_item_add_asset">افزودن منبع</string>
-    <string name="menu_item_add_file">افزودن فایل ‌ها</string>
-    <string name="menu_item_add_url">افزودن URL</string>
-    <string name="menu_item_scan_qrcode">اسکن کد QR</string>
+    <string name="toast_asset_copy_failed">┌⌐┘╛█î ┘ü╪º█î┘ä ╪┤┌⌐╪│╪¬ ╪«┘ê╪▒╪»╪î ┘ä╪╖┘ü╪º ╪º╪▓ ╪¿╪▒┘å╪º┘à┘ç ┘à╪»█î╪▒█î╪¬ ┘ü╪º█î┘ä ╪º╪│╪¬┘ü╪º╪»┘ç ┌⌐┘å█î╪»</string>
+    <string name="menu_item_add_asset">╪º┘ü╪▓┘ê╪»┘å ┘à┘å╪¿╪╣</string>
+    <string name="menu_item_add_file">╪º┘ü╪▓┘ê╪»┘å ┘ü╪º█î┘ä ΓÇî┘ç╪º</string>
+    <string name="menu_item_add_url">╪º┘ü╪▓┘ê╪»┘å URL</string>
+    <string name="menu_item_scan_qrcode">╪º╪│┌⌐┘å ┌⌐╪» QR</string>
     <string name="title_url" translatable="false">URL</string>
-    <string name="menu_item_download_file">دانلود فایل‌ ها</string>
-    <string name="title_user_asset_add_url">افزودن URL منبع</string>
-    <string name="msg_file_not_found">فایل پیدا نشد</string>
-    <string name="msg_remark_is_duplicate">این نام از قبل وجود دارد</string>
-    <string name="asset_geo_files_sources">منبع فایل های جغرافیایی (اختیاری)</string>
+    <string name="menu_item_download_file">╪»╪º┘å┘ä┘ê╪» ┘ü╪º█î┘äΓÇî ┘ç╪º</string>
+    <string name="title_user_asset_add_url">╪º┘ü╪▓┘ê╪»┘å URL ┘à┘å╪¿╪╣</string>
+    <string name="msg_file_not_found">┘ü╪º█î┘ä ┘╛█î╪»╪º ┘å╪┤╪»</string>
+    <string name="msg_remark_is_duplicate">╪º█î┘å ┘å╪º┘à ╪º╪▓ ┘é╪¿┘ä ┘ê╪¼┘ê╪» ╪»╪º╪▒╪»</string>
+    <string name="asset_geo_files_sources">┘à┘å╪¿╪╣ ┘ü╪º█î┘ä ┘ç╪º█î ╪¼╪║╪▒╪º┘ü█î╪º█î█î (╪º╪«╪¬█î╪º╪▒█î)</string>
 
     <!-- PerAppProxyActivity -->
-    <string name="msg_dialog_progress">در حال بارگذاری…</string>
-    <string name="menu_item_search">جستجو</string>
-    <string name="menu_item_select_all">انتخاب همه</string>
-    <string name="menu_item_invert_selection">معکوس کردن انتخاب‌ها</string>
-    <string name="msg_enter_keywords">کلمات کلیدی را وارد کنید</string>
-    <string name="switch_bypass_apps_mode">حالت دور زدن</string>
-    <string name="menu_item_select_proxy_app">انتخاب خودکار برنامه‌های نیازمند پروکسی</string>
-    <string name="msg_downloading_content">در حال دانلود محتوا…</string>
-    <string name="menu_item_export_proxy_app">خروجی گرفتن در کلیپ‌ بورد</string>
-    <string name="menu_item_import_proxy_app">وارد کردن از کلیپ‌ بورد</string>
-    <string name="per_app_proxy_settings">تنظیمات به تفکیک برنامه</string>
-    <string name="per_app_proxy_settings_enable">فعال‌سازی به تفکیک برنامه</string>
-    <string name="app_picker_unknown_app">برنامه ناشناس (UID شناسایی‌نشده)</string>
+    <string name="msg_dialog_progress">╪»╪▒ ╪¡╪º┘ä ╪¿╪º╪▒┌»╪░╪º╪▒█îΓÇª</string>
+    <string name="menu_item_search">╪¼╪│╪¬╪¼┘ê</string>
+    <string name="menu_item_select_all">╪º┘å╪¬╪«╪º╪¿ ┘ç┘à┘ç</string>
+    <string name="menu_item_invert_selection">┘à╪╣┌⌐┘ê╪│ ┌⌐╪▒╪»┘å ╪º┘å╪¬╪«╪º╪¿ΓÇî┘ç╪º</string>
+    <string name="msg_enter_keywords">┌⌐┘ä┘à╪º╪¬ ┌⌐┘ä█î╪»█î ╪▒╪º ┘ê╪º╪▒╪» ┌⌐┘å█î╪»</string>
+    <string name="switch_bypass_apps_mode">╪¡╪º┘ä╪¬ ╪»┘ê╪▒ ╪▓╪»┘å</string>
+    <string name="menu_item_select_proxy_app">╪º┘å╪¬╪«╪º╪¿ ╪«┘ê╪»┌⌐╪º╪▒ ╪¿╪▒┘å╪º┘à┘çΓÇî┘ç╪º█î ┘å█î╪º╪▓┘à┘å╪» ┘╛╪▒┘ê┌⌐╪│█î</string>
+    <string name="msg_downloading_content">╪»╪▒ ╪¡╪º┘ä ╪»╪º┘å┘ä┘ê╪» ┘à╪¡╪¬┘ê╪ºΓÇª</string>
+    <string name="menu_item_export_proxy_app">╪«╪▒┘ê╪¼█î ┌»╪▒┘ü╪¬┘å ╪»╪▒ ┌⌐┘ä█î┘╛ΓÇî ╪¿┘ê╪▒╪»</string>
+    <string name="menu_item_import_proxy_app">┘ê╪º╪▒╪» ┌⌐╪▒╪»┘å ╪º╪▓ ┌⌐┘ä█î┘╛ΓÇî ╪¿┘ê╪▒╪»</string>
+    <string name="per_app_proxy_settings">╪¬┘å╪╕█î┘à╪º╪¬ ╪¿┘ç ╪¬┘ü┌⌐█î┌⌐ ╪¿╪▒┘å╪º┘à┘ç</string>
+    <string name="per_app_proxy_settings_enable">┘ü╪╣╪º┘äΓÇî╪│╪º╪▓█î ╪¿┘ç ╪¬┘ü┌⌐█î┌⌐ ╪¿╪▒┘å╪º┘à┘ç</string>
+    <string name="app_picker_unknown_app">╪¿╪▒┘å╪º┘à┘ç ┘å╪º╪┤┘å╪º╪│ (UID ╪┤┘å╪º╪│╪º█î█îΓÇî┘å╪┤╪»┘ç)</string>
 
     <!-- Preferences -->
-    <string name="title_settings">تنظیمات</string>
-    <string name="title_advanced">تنظیمات پیشرفته</string>
-    <string name="title_core_settings">تنظیمات هسته</string>
-    <string name="title_vpn_settings">تنظیمات VPN</string>
-    <string name="title_pref_per_app_proxy">پروکسی به تفکیک برنامه</string>
-    <string name="summary_pref_per_app_proxy">حالت عادی: برنامه‌های انتخاب‌شده از پروکسی استفاده می‌کنند و برنامه‌های انتخاب‌نشده مستقیماً متصل می‌شوند؛\nحالت دور زدن: برنامه‌های انتخاب‌شده مستقیماً متصل می‌شوند و برنامه‌های انتخاب‌نشده از پروکسی استفاده می‌کنند.\nگزینهٔ انتخاب خودکار برنامه‌هایی که باید از پروکسی استفاده کنند در منو قرار دارد.</string>
-    <string name="title_pref_is_booted">اتصال پس از راه‌اندازی دستگاه</string>
-    <string name="summary_pref_is_booted">پس از راه‌اندازی دستگاه، به‌طور خودکار به سرور انتخاب‌شده متصل شود. ممکن است Android اجرای پس‌زمینه را محدود کند.</string>
-    <string name="title_system_vpn_settings">تنظیمات VPN سیستم</string>
-    <string name="summary_system_vpn_settings">تنظیمات VPN در Android را برای پیکربندی VPN همیشه‌روشن باز کنید، اگر دستگاه از آن پشتیبانی می‌کند.</string>
-    <string name="toast_system_vpn_settings_unavailable">تنظیمات VPN سیستم در دسترس نیست.</string>
+    <string name="title_settings">╪¬┘å╪╕█î┘à╪º╪¬</string>
+    <string name="title_advanced">╪¬┘å╪╕█î┘à╪º╪¬ ┘╛█î╪┤╪▒┘ü╪¬┘ç</string>
+    <string name="title_core_settings">╪¬┘å╪╕█î┘à╪º╪¬ ┘ç╪│╪¬┘ç</string>
+    <string name="title_vpn_settings">╪¬┘å╪╕█î┘à╪º╪¬ VPN</string>
+    <string name="title_pref_per_app_proxy">┘╛╪▒┘ê┌⌐╪│█î ╪¿┘ç ╪¬┘ü┌⌐█î┌⌐ ╪¿╪▒┘å╪º┘à┘ç</string>
+    <string name="summary_pref_per_app_proxy">╪¡╪º┘ä╪¬ ╪╣╪º╪»█î: ╪¿╪▒┘å╪º┘à┘çΓÇî┘ç╪º█î ╪º┘å╪¬╪«╪º╪¿ΓÇî╪┤╪»┘ç ╪º╪▓ ┘╛╪▒┘ê┌⌐╪│█î ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî┌⌐┘å┘å╪» ┘ê ╪¿╪▒┘å╪º┘à┘çΓÇî┘ç╪º█î ╪º┘å╪¬╪«╪º╪¿ΓÇî┘å╪┤╪»┘ç ┘à╪│╪¬┘é█î┘à╪º┘ï ┘à╪¬╪╡┘ä ┘à█îΓÇî╪┤┘ê┘å╪»╪¢\n╪¡╪º┘ä╪¬ ╪»┘ê╪▒ ╪▓╪»┘å: ╪¿╪▒┘å╪º┘à┘çΓÇî┘ç╪º█î ╪º┘å╪¬╪«╪º╪¿ΓÇî╪┤╪»┘ç ┘à╪│╪¬┘é█î┘à╪º┘ï ┘à╪¬╪╡┘ä ┘à█îΓÇî╪┤┘ê┘å╪» ┘ê ╪¿╪▒┘å╪º┘à┘çΓÇî┘ç╪º█î ╪º┘å╪¬╪«╪º╪¿ΓÇî┘å╪┤╪»┘ç ╪º╪▓ ┘╛╪▒┘ê┌⌐╪│█î ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî┌⌐┘å┘å╪».\n┌»╪▓█î┘å┘ç┘ö ╪º┘å╪¬╪«╪º╪¿ ╪«┘ê╪»┌⌐╪º╪▒ ╪¿╪▒┘å╪º┘à┘çΓÇî┘ç╪º█î█î ┌⌐┘ç ╪¿╪º█î╪» ╪º╪▓ ┘╛╪▒┘ê┌⌐╪│█î ╪º╪│╪¬┘ü╪º╪»┘ç ┌⌐┘å┘å╪» ╪»╪▒ ┘à┘å┘ê ┘é╪▒╪º╪▒ ╪»╪º╪▒╪».</string>
+    <string name="title_pref_is_booted">╪º╪¬╪╡╪º┘ä ┘╛╪│ ╪º╪▓ ╪▒╪º┘çΓÇî╪º┘å╪»╪º╪▓█î ╪»╪│╪¬┌»╪º┘ç</string>
+    <string name="summary_pref_is_booted">┘╛╪│ ╪º╪▓ ╪▒╪º┘çΓÇî╪º┘å╪»╪º╪▓█î ╪»╪│╪¬┌»╪º┘ç╪î ╪¿┘çΓÇî╪╖┘ê╪▒ ╪«┘ê╪»┌⌐╪º╪▒ ╪¿┘ç ╪│╪▒┘ê╪▒ ╪º┘å╪¬╪«╪º╪¿ΓÇî╪┤╪»┘ç ┘à╪¬╪╡┘ä ╪┤┘ê╪». ┘à┘à┌⌐┘å ╪º╪│╪¬ Android ╪º╪¼╪▒╪º█î ┘╛╪│ΓÇî╪▓┘à█î┘å┘ç ╪▒╪º ┘à╪¡╪»┘ê╪» ┌⌐┘å╪».</string>
+    <string name="title_system_vpn_settings">╪¬┘å╪╕█î┘à╪º╪¬ VPN ╪│█î╪│╪¬┘à</string>
+    <string name="summary_system_vpn_settings">╪¬┘å╪╕█î┘à╪º╪¬ VPN ╪»╪▒ Android ╪▒╪º ╪¿╪▒╪º█î ┘╛█î┌⌐╪▒╪¿┘å╪»█î VPN ┘ç┘à█î╪┤┘çΓÇî╪▒┘ê╪┤┘å ╪¿╪º╪▓ ┌⌐┘å█î╪»╪î ╪º┌»╪▒ ╪»╪│╪¬┌»╪º┘ç ╪º╪▓ ╪ó┘å ┘╛╪┤╪¬█î╪¿╪º┘å█î ┘à█îΓÇî┌⌐┘å╪».</string>
+    <string name="toast_system_vpn_settings_unavailable">╪¬┘å╪╕█î┘à╪º╪¬ VPN ╪│█î╪│╪¬┘à ╪»╪▒ ╪»╪│╪¬╪▒╪│ ┘å█î╪│╪¬.</string>
 
 
-    <string name="subscription_updater_job_tips">این کار در پس‌زمینه اجرا می‌شود و پیشرفت آن در اعلان نمایش داده خواهد شد.</string>
-    <string name="title_pref_auto_test_after_update_subscription">آزمایش خودکار پس از به‌روزرسانی اشتراک</string>
-    <string name="summary_pref_auto_test_after_update_subscription">آزمایش خودکار زمان زیادی می‌برد. در صورت فعال بودن، این کار در پس‌زمینه اجرا می‌شود؛ در غیر این صورت در صفحهٔ فعلی اجرا خواهد شد.</string>
-    <string name="title_pref_auto_remove_invalid_after_test">حذف خودکار کانفیگ‌های نامعتبر بعد از پینگ</string>
-    <string name="summary_pref_auto_remove_invalid_after_test">نتایج پینگ ممکن است همیشه دقیق نباشند؛ کانفیگ‌های حذف‌شده قابل بازیابی نیستند.</string>
-    <string name="title_pref_auto_sort_after_test">مرتب‌سازی خودکار بعد از پینگ گرفتن</string>
-    <string name="summary_pref_auto_sort_after_test">نتایج آزمایش ممکن است کاملاً دقیق نباشند.</string>
+    <string name="subscription_updater_job_tips">╪º█î┘å ┌⌐╪º╪▒ ╪»╪▒ ┘╛╪│ΓÇî╪▓┘à█î┘å┘ç ╪º╪¼╪▒╪º ┘à█îΓÇî╪┤┘ê╪» ┘ê ┘╛█î╪┤╪▒┘ü╪¬ ╪ó┘å ╪»╪▒ ╪º╪╣┘ä╪º┘å ┘å┘à╪º█î╪┤ ╪»╪º╪»┘ç ╪«┘ê╪º┘ç╪» ╪┤╪».</string>
+    <string name="title_pref_auto_test_after_update_subscription">╪ó╪▓┘à╪º█î╪┤ ╪«┘ê╪»┌⌐╪º╪▒ ┘╛╪│ ╪º╪▓ ╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪º╪┤╪¬╪▒╪º┌⌐</string>
+    <string name="summary_pref_auto_test_after_update_subscription">╪ó╪▓┘à╪º█î╪┤ ╪«┘ê╪»┌⌐╪º╪▒ ╪▓┘à╪º┘å ╪▓█î╪º╪»█î ┘à█îΓÇî╪¿╪▒╪». ╪»╪▒ ╪╡┘ê╪▒╪¬ ┘ü╪╣╪º┘ä ╪¿┘ê╪»┘å╪î ╪º█î┘å ┌⌐╪º╪▒ ╪»╪▒ ┘╛╪│ΓÇî╪▓┘à█î┘å┘ç ╪º╪¼╪▒╪º ┘à█îΓÇî╪┤┘ê╪»╪¢ ╪»╪▒ ╪║█î╪▒ ╪º█î┘å ╪╡┘ê╪▒╪¬ ╪»╪▒ ╪╡┘ü╪¡┘ç┘ö ┘ü╪╣┘ä█î ╪º╪¼╪▒╪º ╪«┘ê╪º┘ç╪» ╪┤╪».</string>
+    <string name="title_pref_auto_remove_invalid_after_test">╪¡╪░┘ü ╪«┘ê╪»┌⌐╪º╪▒ ┌⌐╪º┘å┘ü█î┌»ΓÇî┘ç╪º█î ┘å╪º┘à╪╣╪¬╪¿╪▒ ╪¿╪╣╪» ╪º╪▓ ┘╛█î┘å┌»</string>
+    <string name="summary_pref_auto_remove_invalid_after_test">┘å╪¬╪º█î╪¼ ┘╛█î┘å┌» ┘à┘à┌⌐┘å ╪º╪│╪¬ ┘ç┘à█î╪┤┘ç ╪»┘é█î┘é ┘å╪¿╪º╪┤┘å╪»╪¢ ┌⌐╪º┘å┘ü█î┌»ΓÇî┘ç╪º█î ╪¡╪░┘üΓÇî╪┤╪»┘ç ┘é╪º╪¿┘ä ╪¿╪º╪▓█î╪º╪¿█î ┘å█î╪│╪¬┘å╪».</string>
+    <string name="title_pref_auto_sort_after_test">┘à╪▒╪¬╪¿ΓÇî╪│╪º╪▓█î ╪«┘ê╪»┌⌐╪º╪▒ ╪¿╪╣╪» ╪º╪▓ ┘╛█î┘å┌» ┌»╪▒┘ü╪¬┘å</string>
+    <string name="summary_pref_auto_sort_after_test">┘å╪¬╪º█î╪¼ ╪ó╪▓┘à╪º█î╪┤ ┘à┘à┌⌐┘å ╪º╪│╪¬ ┌⌐╪º┘à┘ä╪º┘ï ╪»┘é█î┘é ┘å╪¿╪º╪┤┘å╪».</string>
 
-    <string name="title_mux_settings">تنظیمات Mux</string>
-    <string name="title_pref_mux_enabled">فعال کردن Mux</string>
-    <string name="summary_pref_mux_enabled">سریع‌تر است، اما ممکن است اتصال را ناپایدار کند.\nدر ادامه می‌توانید نحوهٔ پردازش TCP، UDP و QUIC را تنظیم کنید.</string>
-    <string name="title_pref_mux_concurrency">اتصالات TCP (محدوده -1 تا 1024)</string>
-    <string name="title_pref_mux_xudp_concurrency">اتصالات XUDP (محدوده -1 تا 1024)</string>
-    <string name="title_pref_mux_xudp_quic">مدیریت QUIC در تونل MUX</string>
+    <string name="title_mux_settings">╪¬┘å╪╕█î┘à╪º╪¬ Mux</string>
+    <string name="title_pref_mux_enabled">┘ü╪╣╪º┘ä ┌⌐╪▒╪»┘å Mux</string>
+    <string name="summary_pref_mux_enabled">╪│╪▒█î╪╣ΓÇî╪¬╪▒ ╪º╪│╪¬╪î ╪º┘à╪º ┘à┘à┌⌐┘å ╪º╪│╪¬ ╪º╪¬╪╡╪º┘ä ╪▒╪º ┘å╪º┘╛╪º█î╪»╪º╪▒ ┌⌐┘å╪».\n╪»╪▒ ╪º╪»╪º┘à┘ç ┘à█îΓÇî╪¬┘ê╪º┘å█î╪» ┘å╪¡┘ê┘ç┘ö ┘╛╪▒╪»╪º╪▓╪┤ TCP╪î UDP ┘ê QUIC ╪▒╪º ╪¬┘å╪╕█î┘à ┌⌐┘å█î╪».</string>
+    <string name="title_pref_mux_concurrency">╪º╪¬╪╡╪º┘ä╪º╪¬ TCP (┘à╪¡╪»┘ê╪»┘ç -1 ╪¬╪º 1024)</string>
+    <string name="title_pref_mux_xudp_concurrency">╪º╪¬╪╡╪º┘ä╪º╪¬ XUDP (┘à╪¡╪»┘ê╪»┘ç -1 ╪¬╪º 1024)</string>
+    <string name="title_pref_mux_xudp_quic">┘à╪»█î╪▒█î╪¬ QUIC ╪»╪▒ ╪¬┘ê┘å┘ä MUX</string>
     <string-array name="mux_xudp_quic_entries">
-        <item>رد کردن</item>
-        <item>مجاز</item>
-        <item>پریدن</item>
+        <item>╪▒╪» ┌⌐╪▒╪»┘å</item>
+        <item>┘à╪¼╪º╪▓</item>
+        <item>┘╛╪▒█î╪»┘å</item>
     </string-array>
 
-    <string name="title_pref_speed_enabled">فعال کردن نمایش سرعت</string>
-    <string name="summary_pref_speed_enabled">نمایش سرعت‌های فعلی در اعلان.\nنماد نشان می‌دهد ترافیک پروکسی بیشتر است یا ترافیک مستقیم.</string>
+    <string name="title_pref_speed_enabled">┘ü╪╣╪º┘ä ┌⌐╪▒╪»┘å ┘å┘à╪º█î╪┤ ╪│╪▒╪╣╪¬</string>
+    <string name="summary_pref_speed_enabled">┘å┘à╪º█î╪┤ ╪│╪▒╪╣╪¬ΓÇî┘ç╪º█î ┘ü╪╣┘ä█î ╪»╪▒ ╪º╪╣┘ä╪º┘å.\n┘å┘à╪º╪» ┘å╪┤╪º┘å ┘à█îΓÇî╪»┘ç╪» ╪¬╪▒╪º┘ü█î┌⌐ ┘╛╪▒┘ê┌⌐╪│█î ╪¿█î╪┤╪¬╪▒ ╪º╪│╪¬ █î╪º ╪¬╪▒╪º┘ü█î┌⌐ ┘à╪│╪¬┘é█î┘à.</string>
 
-    <string name="title_pref_sniffing_enabled">فعال‌سازی تشخیص دامنهٔ مقصد در ترافیک (Sniffing)</string>
-    <string name="summary_pref_sniffing_enabled">شناسایی دامنه‌های مقصد از ترافیک (به‌طور پیش‌فرض فعال است).</string>
-    <string name="title_pref_route_only_enabled">فعال‌سازی routeOnly</string>
-    <string name="summary_pref_route_only_enabled">از نام دامنهٔ شناسایی‌شده فقط برای مسیریابی استفاده کنید و آدرس مقصد را به‌صورت IP نگه دارید.</string>
+    <string name="title_pref_sniffing_enabled">┘ü╪╣╪º┘äΓÇî╪│╪º╪▓█î ╪¬╪┤╪«█î╪╡ ╪»╪º┘à┘å┘ç┘ö ┘à┘é╪╡╪» ╪»╪▒ ╪¬╪▒╪º┘ü█î┌⌐ (Sniffing)</string>
+    <string name="summary_pref_sniffing_enabled">╪┤┘å╪º╪│╪º█î█î ╪»╪º┘à┘å┘çΓÇî┘ç╪º█î ┘à┘é╪╡╪» ╪º╪▓ ╪¬╪▒╪º┘ü█î┌⌐ (╪¿┘çΓÇî╪╖┘ê╪▒ ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ ┘ü╪╣╪º┘ä ╪º╪│╪¬).</string>
+    <string name="title_pref_route_only_enabled">┘ü╪╣╪º┘äΓÇî╪│╪º╪▓█î routeOnly</string>
+    <string name="summary_pref_route_only_enabled">╪º╪▓ ┘å╪º┘à ╪»╪º┘à┘å┘ç┘ö ╪┤┘å╪º╪│╪º█î█îΓÇî╪┤╪»┘ç ┘ü┘é╪╖ ╪¿╪▒╪º█î ┘à╪│█î╪▒█î╪º╪¿█î ╪º╪│╪¬┘ü╪º╪»┘ç ┌⌐┘å█î╪» ┘ê ╪ó╪»╪▒╪│ ┘à┘é╪╡╪» ╪▒╪º ╪¿┘çΓÇî╪╡┘ê╪▒╪¬ IP ┘å┌»┘ç ╪»╪º╪▒█î╪».</string>
 
-    <string name="title_pref_local_dns_enabled">فعال کردن DNS محلی</string>
-    <string name="summary_pref_local_dns_enabled">درخواست های DNS به هسته وارد شده و توسط ماژول DNS پردازش می شوند (توصیه می شود در صورت نیاز به مسیریابی برای دور زدن آدرس های LAN و سرزمین اصلی فعال شود)</string>
+    <string name="title_pref_local_dns_enabled">┘ü╪╣╪º┘ä ┌⌐╪▒╪»┘å DNS ┘à╪¡┘ä█î</string>
+    <string name="summary_pref_local_dns_enabled">╪»╪▒╪«┘ê╪º╪│╪¬ ┘ç╪º█î DNS ╪¿┘ç ┘ç╪│╪¬┘ç ┘ê╪º╪▒╪» ╪┤╪»┘ç ┘ê ╪¬┘ê╪│╪╖ ┘à╪º┌ÿ┘ê┘ä DNS ┘╛╪▒╪»╪º╪▓╪┤ ┘à█î ╪┤┘ê┘å╪» (╪¬┘ê╪╡█î┘ç ┘à█î ╪┤┘ê╪» ╪»╪▒ ╪╡┘ê╪▒╪¬ ┘å█î╪º╪▓ ╪¿┘ç ┘à╪│█î╪▒█î╪º╪¿█î ╪¿╪▒╪º█î ╪»┘ê╪▒ ╪▓╪»┘å ╪ó╪»╪▒╪│ ┘ç╪º█î LAN ┘ê ╪│╪▒╪▓┘à█î┘å ╪º╪╡┘ä█î ┘ü╪╣╪º┘ä ╪┤┘ê╪»)</string>
 
-    <string name="title_pref_fake_dns_enabled">فعال‌سازی DNS مجازی (FakeDNS)</string>
-    <string name="summary_pref_fake_dns_enabled">FakeDNS برای نام‌گشایی دامنه‌ها نشانی‌های IP مجازی برمی‌گرداند (سریع‌تر است، اما ممکن است با برخی برنامه‌ها کار نکند).</string>
+    <string name="title_pref_fake_dns_enabled">┘ü╪╣╪º┘äΓÇî╪│╪º╪▓█î DNS ┘à╪¼╪º╪▓█î (FakeDNS)</string>
+    <string name="summary_pref_fake_dns_enabled">FakeDNS ╪¿╪▒╪º█î ┘å╪º┘àΓÇî┌»╪┤╪º█î█î ╪»╪º┘à┘å┘çΓÇî┘ç╪º ┘å╪┤╪º┘å█îΓÇî┘ç╪º█î IP ┘à╪¼╪º╪▓█î ╪¿╪▒┘à█îΓÇî┌»╪▒╪»╪º┘å╪» (╪│╪▒█î╪╣ΓÇî╪¬╪▒ ╪º╪│╪¬╪î ╪º┘à╪º ┘à┘à┌⌐┘å ╪º╪│╪¬ ╪¿╪º ╪¿╪▒╪«█î ╪¿╪▒┘å╪º┘à┘çΓÇî┘ç╪º ┌⌐╪º╪▒ ┘å┌⌐┘å╪»).</string>
 
-    <string name="title_pref_ipv6_enabled">فعال کردن IPv6</string>
-    <string name="summary_pref_ipv6_enabled">آدرس و مسیرهای IPv6 را به رابط VPN اضافه کنید</string>
+    <string name="title_pref_ipv6_enabled">┘ü╪╣╪º┘ä ┌⌐╪▒╪»┘å IPv6</string>
+    <string name="summary_pref_ipv6_enabled">╪ó╪»╪▒╪│ ┘ê ┘à╪│█î╪▒┘ç╪º█î IPv6 ╪▒╪º ╪¿┘ç ╪▒╪º╪¿╪╖ VPN ╪º╪╢╪º┘ü┘ç ┌⌐┘å█î╪»</string>
 
-    <string name="title_pref_prefer_ipv6">ترجیح دادن IPv6</string>
-    <string name="summary_pref_prefer_ipv6">هنگام بازیابی نام دامنه، آدرس‌های IPv6 را ترجیح دهید</string>
+    <string name="title_pref_prefer_ipv6">╪¬╪▒╪¼█î╪¡ ╪»╪º╪»┘å IPv6</string>
+    <string name="summary_pref_prefer_ipv6">┘ç┘å┌»╪º┘à ╪¿╪º╪▓█î╪º╪¿█î ┘å╪º┘à ╪»╪º┘à┘å┘ç╪î ╪ó╪»╪▒╪│ΓÇî┘ç╪º█î IPv6 ╪▒╪º ╪¬╪▒╪¼█î╪¡ ╪»┘ç█î╪»</string>
 
-    <string name="title_pref_remote_dns">DNS راه دور (UDP/TCP/HTTPS/QUIC، اختیاری)</string>
+    <string name="title_pref_remote_dns">DNS ╪▒╪º┘ç ╪»┘ê╪▒ (UDP/TCP/HTTPS/QUIC╪î ╪º╪«╪¬█î╪º╪▒█î)</string>
     <string name="summary_pref_remote_dns" translatable="false">DNS</string>
 
-    <string name="title_pref_vpn_dns">VPN DNS (فقط IPv4/IPv6)</string>
-    <string name="title_pref_vpn_bypass_lan">آیا VPN از شبکه محلی عبور می کند؟</string>
+    <string name="title_pref_vpn_dns">VPN DNS (┘ü┘é╪╖ IPv4/IPv6)</string>
+    <string name="title_pref_vpn_bypass_lan">╪ó█î╪º VPN ╪º╪▓ ╪┤╪¿┌⌐┘ç ┘à╪¡┘ä█î ╪╣╪¿┘ê╪▒ ┘à█î ┌⌐┘å╪»╪ƒ</string>
 
-    <string name="title_pref_vpn_interface_address">آدرس واسط VPN</string>
+    <string name="title_pref_vpn_interface_address">╪ó╪»╪▒╪│ ┘ê╪º╪│╪╖ VPN</string>
 
-    <string name="title_pref_vpn_mtu">VPN MTU (پیش‌فرض 1500)</string>
+    <string name="title_pref_vpn_mtu">VPN MTU (┘╛█î╪┤ΓÇî┘ü╪▒╪╢ 1500)</string>
 
 
-    <string name="title_pref_domestic_dns">DNS مستقیم (اختیاری)</string>
+    <string name="title_pref_domestic_dns">DNS ┘à╪│╪¬┘é█î┘à (╪º╪«╪¬█î╪º╪▒█î)</string>
     <string name="summary_pref_domestic_dns" translatable="false">DNS</string>
 
     <string name="title_pref_dns_validate_region">Validate Region</string>
@@ -279,165 +279,165 @@
     <string name="title_dns_serve_stale">DNS Serve Stale</string>
     <string name="summary_dns_serve_stale">When enabled, reduces DNS lookup waits; expired results are still used while the latest result is fetched.</string>
 
-    <string name="title_pref_dns_hosts">نگاشت‌های میزبان DNS (قالب: domain:address,…)</string>
-    <string name="summary_pref_dns_hosts">دامنه:آدرس،…</string>
+    <string name="title_pref_dns_hosts">┘å┌»╪º╪┤╪¬ΓÇî┘ç╪º█î ┘à█î╪▓╪¿╪º┘å DNS (┘é╪º┘ä╪¿: domain:address,ΓÇª)</string>
+    <string name="summary_pref_dns_hosts">╪»╪º┘à┘å┘ç:╪ó╪»╪▒╪│╪îΓÇª</string>
 
-    <string name="title_pref_delay_test_url">URL آزمایش تأخیر واقعی</string>
+    <string name="title_pref_delay_test_url">URL ╪ó╪▓┘à╪º█î╪┤ ╪¬╪ú╪«█î╪▒ ┘ê╪º┘é╪╣█î</string>
     <string name="summary_pref_delay_test_url" translatable="false">URL</string>
-    <string name="title_pref_real_ping_concurrency">آزمایش‌های هم‌زمان تأخیر واقعی</string>
+    <string name="title_pref_real_ping_concurrency">╪ó╪▓┘à╪º█î╪┤ΓÇî┘ç╪º█î ┘ç┘àΓÇî╪▓┘à╪º┘å ╪¬╪ú╪«█î╪▒ ┘ê╪º┘é╪╣█î</string>
 
-    <string name="title_pref_ip_api_url">URL آزمایش اطلاعات اتصال فعلی</string>
+    <string name="title_pref_ip_api_url">URL ╪ó╪▓┘à╪º█î╪┤ ╪º╪╖┘ä╪º╪╣╪º╪¬ ╪º╪¬╪╡╪º┘ä ┘ü╪╣┘ä█î</string>
     <string name="summary_pref_ip_api_url" translatable="false">URL</string>
 
-    <string name="title_pref_proxy_sharing_enabled">اشتراک‌گذاری پروکسی در شبکه محلی (LAN)</string>
-    <string name="summary_pref_proxy_sharing_enabled">دستگاه‌های دیگر می‌توانند با وارد کردن IP شما، از پروکسی‌تان استفاده کنند. برای جلوگیری از سوءاستفاده، فقط در شبکه‌های امن و قابل اعتماد این گزینه را روشن کنید.</string>
-    <string name="toast_warning_pref_proxysharing_short">اشتراک‌گذاری در شبکه محلی فعال شد؛ مطمئن شوید در یک شبکه امن هستید.</string>
+    <string name="title_pref_proxy_sharing_enabled">╪º╪┤╪¬╪▒╪º┌⌐ΓÇî┌»╪░╪º╪▒█î ┘╛╪▒┘ê┌⌐╪│█î ╪»╪▒ ╪┤╪¿┌⌐┘ç ┘à╪¡┘ä█î (LAN)</string>
+    <string name="summary_pref_proxy_sharing_enabled">╪»╪│╪¬┌»╪º┘çΓÇî┘ç╪º█î ╪»█î┌»╪▒ ┘à█îΓÇî╪¬┘ê╪º┘å┘å╪» ╪¿╪º ┘ê╪º╪▒╪» ┌⌐╪▒╪»┘å IP ╪┤┘à╪º╪î ╪º╪▓ ┘╛╪▒┘ê┌⌐╪│█îΓÇî╪¬╪º┘å ╪º╪│╪¬┘ü╪º╪»┘ç ┌⌐┘å┘å╪». ╪¿╪▒╪º█î ╪¼┘ä┘ê┌»█î╪▒█î ╪º╪▓ ╪│┘ê╪í╪º╪│╪¬┘ü╪º╪»┘ç╪î ┘ü┘é╪╖ ╪»╪▒ ╪┤╪¿┌⌐┘çΓÇî┘ç╪º█î ╪º┘à┘å ┘ê ┘é╪º╪¿┘ä ╪º╪╣╪¬┘à╪º╪» ╪º█î┘å ┌»╪▓█î┘å┘ç ╪▒╪º ╪▒┘ê╪┤┘å ┌⌐┘å█î╪».</string>
+    <string name="toast_warning_pref_proxysharing_short">╪º╪┤╪¬╪▒╪º┌⌐ΓÇî┌»╪░╪º╪▒█î ╪»╪▒ ╪┤╪¿┌⌐┘ç ┘à╪¡┘ä█î ┘ü╪╣╪º┘ä ╪┤╪»╪¢ ┘à╪╖┘à╪ª┘å ╪┤┘ê█î╪» ╪»╪▒ █î┌⌐ ╪┤╪¿┌⌐┘ç ╪º┘à┘å ┘ç╪│╪¬█î╪».</string>
 
-    <string name="title_pref_socks_port">پورت پروکسی محلی</string>
-    <string name="title_pref_aether_listen_port">پورت شنود Aether</string>
-    <string name="title_pref_enable_local_proxy">فعال‌سازی پروکسی محلی</string>
-    <string name="summary_pref_enable_local_proxy">اگر غیرفعال باشد، هیچ پروکسی SOCKS در دسترس نخواهد بود و کارهایی مثل آپدیت اشتراک‌ها نمی‌توانند از پروکسی استفاده کنند.</string>
+    <string name="title_pref_socks_port">┘╛┘ê╪▒╪¬ ┘╛╪▒┘ê┌⌐╪│█î ┘à╪¡┘ä█î</string>
+    <string name="title_pref_aether_listen_port">┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether</string>
+    <string name="title_pref_enable_local_proxy">┘ü╪╣╪º┘äΓÇî╪│╪º╪▓█î ┘╛╪▒┘ê┌⌐╪│█î ┘à╪¡┘ä█î</string>
+    <string name="summary_pref_enable_local_proxy">╪º┌»╪▒ ╪║█î╪▒┘ü╪╣╪º┘ä ╪¿╪º╪┤╪»╪î ┘ç█î┌å ┘╛╪▒┘ê┌⌐╪│█î SOCKS ╪»╪▒ ╪»╪│╪¬╪▒╪│ ┘å╪«┘ê╪º┘ç╪» ╪¿┘ê╪» ┘ê ┌⌐╪º╪▒┘ç╪º█î█î ┘à╪½┘ä ╪ó┘╛╪»█î╪¬ ╪º╪┤╪¬╪▒╪º┌⌐ΓÇî┘ç╪º ┘å┘à█îΓÇî╪¬┘ê╪º┘å┘å╪» ╪º╪▓ ┘╛╪▒┘ê┌⌐╪│█î ╪º╪│╪¬┘ü╪º╪»┘ç ┌⌐┘å┘å╪».</string>
     <string name="title_pref_socks_enable_udp" translatable="false">SOCKS5 UDP</string>
-    <string name="summary_pref_socks_enable_udp">احراز هویت SOCKS5 هنگام استفاده از UDP کاملاً ایمن نیست.</string>
-    <string name="summary_pref_socks_port">پورت پروکسی محلی</string>
-    <string name="title_pref_dynamic_socks_port">تولید پورت متغیر برای پروکسی محلی</string>
-    <string name="summary_pref_dynamic_socks_port">با هر بار ایجاد یک کانکشن ورودی، یک پورت تصادفی تولید می‌کند.</string>
-    <string name="title_pref_socks_username">نام کاربری پروکسی محلی (اختیاری)</string>
-    <string name="summary_pref_socks_username">نام کاربری</string>
-    <string name="title_pref_socks_password">رمز عبور پروکسی محلی (اختیاری)</string>
-    <string name="summary_pref_socks_password">رمز عبور</string>
+    <string name="summary_pref_socks_enable_udp">╪º╪¡╪▒╪º╪▓ ┘ç┘ê█î╪¬ SOCKS5 ┘ç┘å┌»╪º┘à ╪º╪│╪¬┘ü╪º╪»┘ç ╪º╪▓ UDP ┌⌐╪º┘à┘ä╪º┘ï ╪º█î┘à┘å ┘å█î╪│╪¬.</string>
+    <string name="summary_pref_socks_port">┘╛┘ê╪▒╪¬ ┘╛╪▒┘ê┌⌐╪│█î ┘à╪¡┘ä█î</string>
+    <string name="title_pref_dynamic_socks_port">╪¬┘ê┘ä█î╪» ┘╛┘ê╪▒╪¬ ┘à╪¬╪║█î╪▒ ╪¿╪▒╪º█î ┘╛╪▒┘ê┌⌐╪│█î ┘à╪¡┘ä█î</string>
+    <string name="summary_pref_dynamic_socks_port">╪¿╪º ┘ç╪▒ ╪¿╪º╪▒ ╪º█î╪¼╪º╪» █î┌⌐ ┌⌐╪º┘å┌⌐╪┤┘å ┘ê╪▒┘ê╪»█î╪î █î┌⌐ ┘╛┘ê╪▒╪¬ ╪¬╪╡╪º╪»┘ü█î ╪¬┘ê┘ä█î╪» ┘à█îΓÇî┌⌐┘å╪».</string>
+    <string name="title_pref_socks_username">┘å╪º┘à ┌⌐╪º╪▒╪¿╪▒█î ┘╛╪▒┘ê┌⌐╪│█î ┘à╪¡┘ä█î (╪º╪«╪¬█î╪º╪▒█î)</string>
+    <string name="summary_pref_socks_username">┘å╪º┘à ┌⌐╪º╪▒╪¿╪▒█î</string>
+    <string name="title_pref_socks_password">╪▒┘à╪▓ ╪╣╪¿┘ê╪▒ ┘╛╪▒┘ê┌⌐╪│█î ┘à╪¡┘ä█î (╪º╪«╪¬█î╪º╪▒█î)</string>
+    <string name="summary_pref_socks_password">╪▒┘à╪▓ ╪╣╪¿┘ê╪▒</string>
 
-    <string name="title_pref_local_dns_port">پورت DNS محلی</string>
-    <string name="summary_pref_local_dns_port">پورت DNS محلی</string>
+    <string name="title_pref_local_dns_port">┘╛┘ê╪▒╪¬ DNS ┘à╪¡┘ä█î</string>
+    <string name="summary_pref_local_dns_port">┘╛┘ê╪▒╪¬ DNS ┘à╪¡┘ä█î</string>
 
-    <string name="title_pref_confirm_remove">تایید حذف کانفیگ</string>
-    <string name="summary_pref_confirm_remove">آیا برای حذف کانفیگ نیاز به تایید دوم توسط کاربر است</string>
+    <string name="title_pref_confirm_remove">╪¬╪º█î█î╪» ╪¡╪░┘ü ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="summary_pref_confirm_remove">╪ó█î╪º ╪¿╪▒╪º█î ╪¡╪░┘ü ┌⌐╪º┘å┘ü█î┌» ┘å█î╪º╪▓ ╪¿┘ç ╪¬╪º█î█î╪» ╪»┘ê┘à ╪¬┘ê╪│╪╖ ┌⌐╪º╪▒╪¿╪▒ ╪º╪│╪¬</string>
 
 
-    <string name="title_pref_append_http_proxy">پروکسی HTTP را به VPN اضافه کنید</string>
-    <string name="summary_pref_append_http_proxy">مرورگر و برنامه‌های پشتیبانی‌شده می‌توانند بدون عبور از رابط شبکهٔ مجازی، مستقیماً از پروکسی HTTP استفاده کنند (Android 10+).</string>
+    <string name="title_pref_append_http_proxy">┘╛╪▒┘ê┌⌐╪│█î HTTP ╪▒╪º ╪¿┘ç VPN ╪º╪╢╪º┘ü┘ç ┌⌐┘å█î╪»</string>
+    <string name="summary_pref_append_http_proxy">┘à╪▒┘ê╪▒┌»╪▒ ┘ê ╪¿╪▒┘å╪º┘à┘çΓÇî┘ç╪º█î ┘╛╪┤╪¬█î╪¿╪º┘å█îΓÇî╪┤╪»┘ç ┘à█îΓÇî╪¬┘ê╪º┘å┘å╪» ╪¿╪»┘ê┘å ╪╣╪¿┘ê╪▒ ╪º╪▓ ╪▒╪º╪¿╪╖ ╪┤╪¿┌⌐┘ç┘ö ┘à╪¼╪º╪▓█î╪î ┘à╪│╪¬┘é█î┘à╪º┘ï ╪º╪▓ ┘╛╪▒┘ê┌⌐╪│█î HTTP ╪º╪│╪¬┘ü╪º╪»┘ç ┌⌐┘å┘å╪» (Android 10+).</string>
 
-    <string name="title_pref_double_column_display">فعال کردن نمایش دو ستون</string>
-    <string name="summary_pref_double_column_display">فهرست پروفایل‌ها در دو ستون نمایش داده می‌شود تا محتوای بیشتری در صفحه دیده شود.</string>
+    <string name="title_pref_double_column_display">┘ü╪╣╪º┘ä ┌⌐╪▒╪»┘å ┘å┘à╪º█î╪┤ ╪»┘ê ╪│╪¬┘ê┘å</string>
+    <string name="summary_pref_double_column_display">┘ü┘ç╪▒╪│╪¬ ┘╛╪▒┘ê┘ü╪º█î┘äΓÇî┘ç╪º ╪»╪▒ ╪»┘ê ╪│╪¬┘ê┘å ┘å┘à╪º█î╪┤ ╪»╪º╪»┘ç ┘à█îΓÇî╪┤┘ê╪» ╪¬╪º ┘à╪¡╪¬┘ê╪º█î ╪¿█î╪┤╪¬╪▒█î ╪»╪▒ ╪╡┘ü╪¡┘ç ╪»█î╪»┘ç ╪┤┘ê╪».</string>
 
-    <string name="title_pref_group_all_display">نمایش زبانهٔ «همه»</string>
-    <string name="summary_pref_group_all_display">نمایش پروفایل‌های همهٔ گروه‌های اشتراک در یک زبانه.</string>
+    <string name="title_pref_group_all_display">┘å┘à╪º█î╪┤ ╪▓╪¿╪º┘å┘ç┘ö ┬½┘ç┘à┘ç┬╗</string>
+    <string name="summary_pref_group_all_display">┘å┘à╪º█î╪┤ ┘╛╪▒┘ê┘ü╪º█î┘äΓÇî┘ç╪º█î ┘ç┘à┘ç┘ö ┌»╪▒┘ê┘çΓÇî┘ç╪º█î ╪º╪┤╪¬╪▒╪º┌⌐ ╪»╪▒ █î┌⌐ ╪▓╪¿╪º┘å┘ç.</string>
 
     <!-- AboutActivity -->
-    <string name="title_pref_feedback">بازخورد</string>
-    <string name="summary_pref_feedback">بازخورد یا گزارش اشکالات در گیت‌ هاب</string>
-    <string name="summary_pref_tg_group">عضویت در گروه تلگرام</string>
-    <string name="toast_tg_app_not_found">برنامه تلگرام پیدا نشد</string>
-    <string name="title_privacy_policy">حریم خصوصی</string>
-    <string name="title_qr_code">کد QR</string>
-    <string name="title_about">درباره</string>
-    <string name="title_source_code">کد منبع</string>
-    <string name="title_oss_license">مجوز های منبع باز</string>
-    <string name="title_translators">مترجمان</string>
-    <string name="title_tg_channel">کانال تلگرام</string>
-    <string name="title_donate">حمایت مالی</string>
+    <string name="title_pref_feedback">╪¿╪º╪▓╪«┘ê╪▒╪»</string>
+    <string name="summary_pref_feedback">╪¿╪º╪▓╪«┘ê╪▒╪» █î╪º ┌»╪▓╪º╪▒╪┤ ╪º╪┤┌⌐╪º┘ä╪º╪¬ ╪»╪▒ ┌»█î╪¬ΓÇî ┘ç╪º╪¿</string>
+    <string name="summary_pref_tg_group">╪╣╪╢┘ê█î╪¬ ╪»╪▒ ┌»╪▒┘ê┘ç ╪¬┘ä┌»╪▒╪º┘à</string>
+    <string name="toast_tg_app_not_found">╪¿╪▒┘å╪º┘à┘ç ╪¬┘ä┌»╪▒╪º┘à ┘╛█î╪»╪º ┘å╪┤╪»</string>
+    <string name="title_privacy_policy">╪¡╪▒█î┘à ╪«╪╡┘ê╪╡█î</string>
+    <string name="title_qr_code">┌⌐╪» QR</string>
+    <string name="title_about">╪»╪▒╪¿╪º╪▒┘ç</string>
+    <string name="title_source_code">┌⌐╪» ┘à┘å╪¿╪╣</string>
+    <string name="title_oss_license">┘à╪¼┘ê╪▓ ┘ç╪º█î ┘à┘å╪¿╪╣ ╪¿╪º╪▓</string>
+    <string name="title_translators">┘à╪¬╪▒╪¼┘à╪º┘å</string>
+    <string name="title_tg_channel">┌⌐╪º┘å╪º┘ä ╪¬┘ä┌»╪▒╪º┘à</string>
+    <string name="title_donate">╪¡┘à╪º█î╪¬ ┘à╪º┘ä█î</string>
 
-    <string name="title_pref_promotion">تبلیغات</string>
+    <string name="title_pref_promotion">╪¬╪¿┘ä█î╪║╪º╪¬</string>
 
-    <string name="title_pref_auto_update_subscription">به‌ روزرسانی خودکار اشتراک ها</string>
-    <string name="summary_pref_auto_update_subscription">اشتراک های خود را به طور خودکار با فاصله زمانی در پس زمینه به روز کنید. بسته به دستگاه، این ویژگی ممکن است همیشه کار نکند.</string>
-    <string name="title_pref_auto_update_interval">فاصلهٔ به‌روزرسانی خودکار (دقیقه؛ حداقل 15)</string>
+    <string name="title_pref_auto_update_subscription">╪¿┘çΓÇî ╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪«┘ê╪»┌⌐╪º╪▒ ╪º╪┤╪¬╪▒╪º┌⌐ ┘ç╪º</string>
+    <string name="summary_pref_auto_update_subscription">╪º╪┤╪¬╪▒╪º┌⌐ ┘ç╪º█î ╪«┘ê╪» ╪▒╪º ╪¿┘ç ╪╖┘ê╪▒ ╪«┘ê╪»┌⌐╪º╪▒ ╪¿╪º ┘ü╪º╪╡┘ä┘ç ╪▓┘à╪º┘å█î ╪»╪▒ ┘╛╪│ ╪▓┘à█î┘å┘ç ╪¿┘ç ╪▒┘ê╪▓ ┌⌐┘å█î╪». ╪¿╪│╪¬┘ç ╪¿┘ç ╪»╪│╪¬┌»╪º┘ç╪î ╪º█î┘å ┘ê█î┌ÿ┌»█î ┘à┘à┌⌐┘å ╪º╪│╪¬ ┘ç┘à█î╪┤┘ç ┌⌐╪º╪▒ ┘å┌⌐┘å╪».</string>
+    <string name="title_pref_auto_update_interval">┘ü╪º╪╡┘ä┘ç┘ö ╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪«┘ê╪»┌⌐╪º╪▒ (╪»┘é█î┘é┘ç╪¢ ╪¡╪»╪º┘é┘ä 15)</string>
 
-    <string name="title_core_loglevel">سطح گزارشات</string>
-    <string name="title_outbound_domain_resolve_method">روش نام‌گشایی دامنهٔ خروجی (outbound)</string>
-    <string name="title_mode">حالت</string>
-    <string name="title_mode_help">برای اطلاعات و راهنمایی بیشتر، روی این متن کلیک کنید</string>
-    <string name="title_language">زبان</string>
-    <string name="title_ui_settings">تنظیمات رابط کاربری</string>
-    <string name="title_pref_ui_mode_night">تنظیمات حالت رابط کاربری</string>
-    <string name="title_pref_dynamic_color">فعال‌سازی رنگ پویا</string>
-    <string name="summary_pref_dynamic_color">فقط روی اندروید ۱۲+ کار می‌کند</string>
-    <string name="title_pref_use_hev_tunnel">استفاده از Hev TUN</string>
-    <string name="summary_pref_use_hev_tunnel">اگر فعال باشد، تونل VPN از hev-socks5-tunnel استفاده می‌کند؛ در غیر این صورت از xray-core استفاده خواهد شد.</string>
-    <string name="title_pref_hev_tunnel_loglevel">سطح گزارش‌های Hev TUN</string>
-    <string name="title_pref_hev_tunnel_rw_timeout">مهلت خواندن/نوشتن Hev TUN (ثانیه؛ پیش‌فرض TCP/UDP: 300/60)</string>
-    <string name="title_mode_settings">تنظیمات حالت</string>
-    <string name="title_root_mode_enabled">فعال‌سازی حالت Root (کاربران Root)</string>
-    <string name="summary_root_mode_enabled">برای پروکسی شفاف سطح پایین از دسترسی Root استفاده می‌کند. حالت Root به‌جای سرویس VPN در Android، ترافیک شبکه را مستقیماً مدیریت می‌کند. هنگام فعال بودن این حالت، حالت عادی، مسیریابی جداگانهٔ برنامه‌ها و تنظیمات مرتبط با VPN اعمال نمی‌شوند.</string>
-    <string name="toast_root_required">این قابلیت به دسترسی Root نیاز دارد</string>
-    <string name="title_root_lan_sharing">اشتراک VPN با شبکهٔ محلی / دستگاه‌های متصل (کاربران Root)</string>
-    <string name="summary_root_lan_sharing">ترافیک دستگاه‌های متصل به نقطهٔ اتصال Wi-Fi و USB را از VPN عبور می‌دهد.</string>
+    <string name="title_core_loglevel">╪│╪╖╪¡ ┌»╪▓╪º╪▒╪┤╪º╪¬</string>
+    <string name="title_outbound_domain_resolve_method">╪▒┘ê╪┤ ┘å╪º┘àΓÇî┌»╪┤╪º█î█î ╪»╪º┘à┘å┘ç┘ö ╪«╪▒┘ê╪¼█î (outbound)</string>
+    <string name="title_mode">╪¡╪º┘ä╪¬</string>
+    <string name="title_mode_help">╪¿╪▒╪º█î ╪º╪╖┘ä╪º╪╣╪º╪¬ ┘ê ╪▒╪º┘ç┘å┘à╪º█î█î ╪¿█î╪┤╪¬╪▒╪î ╪▒┘ê█î ╪º█î┘å ┘à╪¬┘å ┌⌐┘ä█î┌⌐ ┌⌐┘å█î╪»</string>
+    <string name="title_language">╪▓╪¿╪º┘å</string>
+    <string name="title_ui_settings">╪¬┘å╪╕█î┘à╪º╪¬ ╪▒╪º╪¿╪╖ ┌⌐╪º╪▒╪¿╪▒█î</string>
+    <string name="title_pref_ui_mode_night">╪¬┘å╪╕█î┘à╪º╪¬ ╪¡╪º┘ä╪¬ ╪▒╪º╪¿╪╖ ┌⌐╪º╪▒╪¿╪▒█î</string>
+    <string name="title_pref_dynamic_color">┘ü╪╣╪º┘äΓÇî╪│╪º╪▓█î ╪▒┘å┌» ┘╛┘ê█î╪º</string>
+    <string name="summary_pref_dynamic_color">┘ü┘é╪╖ ╪▒┘ê█î ╪º┘å╪»╪▒┘ê█î╪» █▒█▓+ ┌⌐╪º╪▒ ┘à█îΓÇî┌⌐┘å╪»</string>
+    <string name="title_pref_use_hev_tunnel">╪º╪│╪¬┘ü╪º╪»┘ç ╪º╪▓ Hev TUN</string>
+    <string name="summary_pref_use_hev_tunnel">╪º┌»╪▒ ┘ü╪╣╪º┘ä ╪¿╪º╪┤╪»╪î ╪¬┘ê┘å┘ä VPN ╪º╪▓ hev-socks5-tunnel ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî┌⌐┘å╪»╪¢ ╪»╪▒ ╪║█î╪▒ ╪º█î┘å ╪╡┘ê╪▒╪¬ ╪º╪▓ xray-core ╪º╪│╪¬┘ü╪º╪»┘ç ╪«┘ê╪º┘ç╪» ╪┤╪».</string>
+    <string name="title_pref_hev_tunnel_loglevel">╪│╪╖╪¡ ┌»╪▓╪º╪▒╪┤ΓÇî┘ç╪º█î Hev TUN</string>
+    <string name="title_pref_hev_tunnel_rw_timeout">┘à┘ç┘ä╪¬ ╪«┘ê╪º┘å╪»┘å/┘å┘ê╪┤╪¬┘å Hev TUN (╪½╪º┘å█î┘ç╪¢ ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ TCP/UDP: 300/60)</string>
+    <string name="title_mode_settings">╪¬┘å╪╕█î┘à╪º╪¬ ╪¡╪º┘ä╪¬</string>
+    <string name="title_root_mode_enabled">┘ü╪╣╪º┘äΓÇî╪│╪º╪▓█î ╪¡╪º┘ä╪¬ Root (┌⌐╪º╪▒╪¿╪▒╪º┘å Root)</string>
+    <string name="summary_root_mode_enabled">╪¿╪▒╪º█î ┘╛╪▒┘ê┌⌐╪│█î ╪┤┘ü╪º┘ü ╪│╪╖╪¡ ┘╛╪º█î█î┘å ╪º╪▓ ╪»╪│╪¬╪▒╪│█î Root ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî┌⌐┘å╪». ╪¡╪º┘ä╪¬ Root ╪¿┘çΓÇî╪¼╪º█î ╪│╪▒┘ê█î╪│ VPN ╪»╪▒ Android╪î ╪¬╪▒╪º┘ü█î┌⌐ ╪┤╪¿┌⌐┘ç ╪▒╪º ┘à╪│╪¬┘é█î┘à╪º┘ï ┘à╪»█î╪▒█î╪¬ ┘à█îΓÇî┌⌐┘å╪». ┘ç┘å┌»╪º┘à ┘ü╪╣╪º┘ä ╪¿┘ê╪»┘å ╪º█î┘å ╪¡╪º┘ä╪¬╪î ╪¡╪º┘ä╪¬ ╪╣╪º╪»█î╪î ┘à╪│█î╪▒█î╪º╪¿█î ╪¼╪»╪º┌»╪º┘å┘ç┘ö ╪¿╪▒┘å╪º┘à┘çΓÇî┘ç╪º ┘ê ╪¬┘å╪╕█î┘à╪º╪¬ ┘à╪▒╪¬╪¿╪╖ ╪¿╪º VPN ╪º╪╣┘à╪º┘ä ┘å┘à█îΓÇî╪┤┘ê┘å╪».</string>
+    <string name="toast_root_required">╪º█î┘å ┘é╪º╪¿┘ä█î╪¬ ╪¿┘ç ╪»╪│╪¬╪▒╪│█î Root ┘å█î╪º╪▓ ╪»╪º╪▒╪»</string>
+    <string name="title_root_lan_sharing">╪º╪┤╪¬╪▒╪º┌⌐ VPN ╪¿╪º ╪┤╪¿┌⌐┘ç┘ö ┘à╪¡┘ä█î / ╪»╪│╪¬┌»╪º┘çΓÇî┘ç╪º█î ┘à╪¬╪╡┘ä (┌⌐╪º╪▒╪¿╪▒╪º┘å Root)</string>
+    <string name="summary_root_lan_sharing">╪¬╪▒╪º┘ü█î┌⌐ ╪»╪│╪¬┌»╪º┘çΓÇî┘ç╪º█î ┘à╪¬╪╡┘ä ╪¿┘ç ┘å┘é╪╖┘ç┘ö ╪º╪¬╪╡╪º┘ä Wi-Fi ┘ê USB ╪▒╪º ╪º╪▓ VPN ╪╣╪¿┘ê╪▒ ┘à█îΓÇî╪»┘ç╪».</string>
 
     <string name="title_logcat" translatable="false">Logcat</string>
-    <string name="logcat_copy">کپی</string>
-    <string name="logcat_clear">پاک کردن</string>
-    <string name="logcat_share">اشتراک‌گذاری گزارش</string>
-    <string name="title_service_restart">راه‌اندازی مجدد خدمات</string>
-    <string name="title_del_all_config">حذف تمام کانفیگ های گروه فعلی</string>
-    <string name="title_del_duplicate_config">حذف کانفیگ های تکراری گروه فعلی</string>
-    <string name="title_del_invalid_config">حذف کانفیگ های نامعتبر گروه فعلی (ابتدا آزمایش کنید)</string>
-    <string name="title_export_all">صادر کردن کانفیگ‌ها به کلیپ‌بورد</string>
-    <string name="title_sub_setting">اشتراک‌ها</string>
-    <string name="sub_setting_remarks">ملاحظات</string>
-    <string name="sub_setting_url">URL اختیاری</string>
+    <string name="logcat_copy">┌⌐┘╛█î</string>
+    <string name="logcat_clear">┘╛╪º┌⌐ ┌⌐╪▒╪»┘å</string>
+    <string name="logcat_share">╪º╪┤╪¬╪▒╪º┌⌐ΓÇî┌»╪░╪º╪▒█î ┌»╪▓╪º╪▒╪┤</string>
+    <string name="title_service_restart">╪▒╪º┘çΓÇî╪º┘å╪»╪º╪▓█î ┘à╪¼╪»╪» ╪«╪»┘à╪º╪¬</string>
+    <string name="title_del_all_config">╪¡╪░┘ü ╪¬┘à╪º┘à ┌⌐╪º┘å┘ü█î┌» ┘ç╪º█î ┌»╪▒┘ê┘ç ┘ü╪╣┘ä█î</string>
+    <string name="title_del_duplicate_config">╪¡╪░┘ü ┌⌐╪º┘å┘ü█î┌» ┘ç╪º█î ╪¬┌⌐╪▒╪º╪▒█î ┌»╪▒┘ê┘ç ┘ü╪╣┘ä█î</string>
+    <string name="title_del_invalid_config">╪¡╪░┘ü ┌⌐╪º┘å┘ü█î┌» ┘ç╪º█î ┘å╪º┘à╪╣╪¬╪¿╪▒ ┌»╪▒┘ê┘ç ┘ü╪╣┘ä█î (╪º╪¿╪¬╪»╪º ╪ó╪▓┘à╪º█î╪┤ ┌⌐┘å█î╪»)</string>
+    <string name="title_export_all">╪╡╪º╪»╪▒ ┌⌐╪▒╪»┘å ┌⌐╪º┘å┘ü█î┌»ΓÇî┘ç╪º ╪¿┘ç ┌⌐┘ä█î┘╛ΓÇî╪¿┘ê╪▒╪»</string>
+    <string name="title_sub_setting">╪º╪┤╪¬╪▒╪º┌⌐ΓÇî┘ç╪º</string>
+    <string name="sub_setting_remarks">┘à┘ä╪º╪¡╪╕╪º╪¬</string>
+    <string name="sub_setting_url">URL ╪º╪«╪¬█î╪º╪▒█î</string>
     <string name="sub_setting_user_agent" translatable="false">User Agent</string>
-    <string name="sub_setting_request_headers">سرآیندهای درخواست (قالب JSON)</string>
-    <string name="sub_setting_filter">فیلتر عبارت منظم برای نام‌ها</string>
-    <string name="sub_setting_override_address">جایگزینی نشانی</string>
-    <string name="sub_setting_override_port">جایگزینی پورت</string>
-    <string name="sub_setting_override_tip">برای نگه داشتن مقدار اشتراک خالی بگذارید</string>
-    <string name="sub_setting_enable">فعال کردن به‌روزرسانی</string>
-    <string name="sub_auto_update">فعال سازی به‌روزرسانی خودکار</string>
-    <string name="sub_allow_insecure_url">مجاز کردن آدرس HTTP ناامن</string>
-    <string name="sub_setting_pre_profile">پروکسی ورودی</string>
-    <string name="sub_setting_next_profile">پروکسی خروجی</string>
-    <string name="sub_setting_pre_profile_tip">لطفاً مطمئن شوید که نام مستعار وجود دارد و منحصر به فرد است</string>
-    <string name="sub_setting_entry_proxy_tip">پروکسی انتخاب‌شده پیش از هر پروفایل این اشتراک، به‌عنوان حلقهٔ ورودی زنجیرهٔ پروکسی آن پروفایل اضافه می‌شود.</string>
-    <string name="sub_setting_exit_proxy_tip">پروکسی انتخاب‌شده پس از هر پروفایل این اشتراک، به‌عنوان حلقهٔ خروجی زنجیرهٔ پروکسی آن پروفایل اضافه می‌شود.</string>
-    <string name="toast_invalid_update_interval">بازه بروزرسانی نامعتبر است. حداقل مقدار 15 دقیقه است.</string>
-    <string name="toast_invalid_override_port">پورت جایگزین نامعتبر است. عددی بین 1 تا 65535 وارد کنید.</string>
-    <string name="title_sub_update">به‌روزرسانی گروه فعلی اشتراک</string>
-    <string name="title_ping_all_server">آزمایش تأخیر TCP (TCPing)</string>
-    <string name="title_real_ping_all_server">آزمایش تأخیر واقعی</string>
-    <string name="title_user_asset_setting">فایل های منبع جغرافیایی</string>
-    <string name="title_sort_by_test_results">مرتب‌سازی بر اساس نتایج آزمایش</string>
-    <string name="title_filter_config">فیلتر کردن کانفیگ‌ها</string>
-    <string name="filter_config_all">همه</string>
-    <string name="summary_scan_qrcode">برای باز کردن دوربین و اسکن، روی صفحه بزنید</string>
-    <string name="title_del_duplicate_config_count">حذف %d کانفیگ تکراری</string>
-    <string name="title_del_config_count">حذف %d کانفیگ</string>
-    <string name="title_import_config_count">وارد کردن %d کانفیگ</string>
-    <string name="title_export_config_count">صادر کردن %d کانفیگ</string>
+    <string name="sub_setting_request_headers">╪│╪▒╪ó█î┘å╪»┘ç╪º█î ╪»╪▒╪«┘ê╪º╪│╪¬ (┘é╪º┘ä╪¿ JSON)</string>
+    <string name="sub_setting_filter">┘ü█î┘ä╪¬╪▒ ╪╣╪¿╪º╪▒╪¬ ┘à┘å╪╕┘à ╪¿╪▒╪º█î ┘å╪º┘àΓÇî┘ç╪º</string>
+    <string name="sub_setting_override_address">╪¼╪º█î┌»╪▓█î┘å█î ┘å╪┤╪º┘å█î</string>
+    <string name="sub_setting_override_port">╪¼╪º█î┌»╪▓█î┘å█î ┘╛┘ê╪▒╪¬</string>
+    <string name="sub_setting_override_tip">╪¿╪▒╪º█î ┘å┌»┘ç ╪»╪º╪┤╪¬┘å ┘à┘é╪»╪º╪▒ ╪º╪┤╪¬╪▒╪º┌⌐ ╪«╪º┘ä█î ╪¿┌»╪░╪º╪▒█î╪»</string>
+    <string name="sub_setting_enable">┘ü╪╣╪º┘ä ┌⌐╪▒╪»┘å ╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î</string>
+    <string name="sub_auto_update">┘ü╪╣╪º┘ä ╪│╪º╪▓█î ╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪«┘ê╪»┌⌐╪º╪▒</string>
+    <string name="sub_allow_insecure_url">┘à╪¼╪º╪▓ ┌⌐╪▒╪»┘å ╪ó╪»╪▒╪│ HTTP ┘å╪º╪º┘à┘å</string>
+    <string name="sub_setting_pre_profile">┘╛╪▒┘ê┌⌐╪│█î ┘ê╪▒┘ê╪»█î</string>
+    <string name="sub_setting_next_profile">┘╛╪▒┘ê┌⌐╪│█î ╪«╪▒┘ê╪¼█î</string>
+    <string name="sub_setting_pre_profile_tip">┘ä╪╖┘ü╪º┘ï ┘à╪╖┘à╪ª┘å ╪┤┘ê█î╪» ┌⌐┘ç ┘å╪º┘à ┘à╪│╪¬╪╣╪º╪▒ ┘ê╪¼┘ê╪» ╪»╪º╪▒╪» ┘ê ┘à┘å╪¡╪╡╪▒ ╪¿┘ç ┘ü╪▒╪» ╪º╪│╪¬</string>
+    <string name="sub_setting_entry_proxy_tip">┘╛╪▒┘ê┌⌐╪│█î ╪º┘å╪¬╪«╪º╪¿ΓÇî╪┤╪»┘ç ┘╛█î╪┤ ╪º╪▓ ┘ç╪▒ ┘╛╪▒┘ê┘ü╪º█î┘ä ╪º█î┘å ╪º╪┤╪¬╪▒╪º┌⌐╪î ╪¿┘çΓÇî╪╣┘å┘ê╪º┘å ╪¡┘ä┘é┘ç┘ö ┘ê╪▒┘ê╪»█î ╪▓┘å╪¼█î╪▒┘ç┘ö ┘╛╪▒┘ê┌⌐╪│█î ╪ó┘å ┘╛╪▒┘ê┘ü╪º█î┘ä ╪º╪╢╪º┘ü┘ç ┘à█îΓÇî╪┤┘ê╪».</string>
+    <string name="sub_setting_exit_proxy_tip">┘╛╪▒┘ê┌⌐╪│█î ╪º┘å╪¬╪«╪º╪¿ΓÇî╪┤╪»┘ç ┘╛╪│ ╪º╪▓ ┘ç╪▒ ┘╛╪▒┘ê┘ü╪º█î┘ä ╪º█î┘å ╪º╪┤╪¬╪▒╪º┌⌐╪î ╪¿┘çΓÇî╪╣┘å┘ê╪º┘å ╪¡┘ä┘é┘ç┘ö ╪«╪▒┘ê╪¼█î ╪▓┘å╪¼█î╪▒┘ç┘ö ┘╛╪▒┘ê┌⌐╪│█î ╪ó┘å ┘╛╪▒┘ê┘ü╪º█î┘ä ╪º╪╢╪º┘ü┘ç ┘à█îΓÇî╪┤┘ê╪».</string>
+    <string name="toast_invalid_update_interval">╪¿╪º╪▓┘ç ╪¿╪▒┘ê╪▓╪▒╪│╪º┘å█î ┘å╪º┘à╪╣╪¬╪¿╪▒ ╪º╪│╪¬. ╪¡╪»╪º┘é┘ä ┘à┘é╪»╪º╪▒ 15 ╪»┘é█î┘é┘ç ╪º╪│╪¬.</string>
+    <string name="toast_invalid_override_port">┘╛┘ê╪▒╪¬ ╪¼╪º█î┌»╪▓█î┘å ┘å╪º┘à╪╣╪¬╪¿╪▒ ╪º╪│╪¬. ╪╣╪»╪»█î ╪¿█î┘å 1 ╪¬╪º 65535 ┘ê╪º╪▒╪» ┌⌐┘å█î╪».</string>
+    <string name="title_sub_update">╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ┌»╪▒┘ê┘ç ┘ü╪╣┘ä█î ╪º╪┤╪¬╪▒╪º┌⌐</string>
+    <string name="title_ping_all_server">╪ó╪▓┘à╪º█î╪┤ ╪¬╪ú╪«█î╪▒ TCP (TCPing)</string>
+    <string name="title_real_ping_all_server">╪ó╪▓┘à╪º█î╪┤ ╪¬╪ú╪«█î╪▒ ┘ê╪º┘é╪╣█î</string>
+    <string name="title_user_asset_setting">┘ü╪º█î┘ä ┘ç╪º█î ┘à┘å╪¿╪╣ ╪¼╪║╪▒╪º┘ü█î╪º█î█î</string>
+    <string name="title_sort_by_test_results">┘à╪▒╪¬╪¿ΓÇî╪│╪º╪▓█î ╪¿╪▒ ╪º╪│╪º╪│ ┘å╪¬╪º█î╪¼ ╪ó╪▓┘à╪º█î╪┤</string>
+    <string name="title_filter_config">┘ü█î┘ä╪¬╪▒ ┌⌐╪▒╪»┘å ┌⌐╪º┘å┘ü█î┌»ΓÇî┘ç╪º</string>
+    <string name="filter_config_all">┘ç┘à┘ç</string>
+    <string name="summary_scan_qrcode">╪¿╪▒╪º█î ╪¿╪º╪▓ ┌⌐╪▒╪»┘å ╪»┘ê╪▒╪¿█î┘å ┘ê ╪º╪│┌⌐┘å╪î ╪▒┘ê█î ╪╡┘ü╪¡┘ç ╪¿╪▓┘å█î╪»</string>
+    <string name="title_del_duplicate_config_count">╪¡╪░┘ü %d ┌⌐╪º┘å┘ü█î┌» ╪¬┌⌐╪▒╪º╪▒█î</string>
+    <string name="title_del_config_count">╪¡╪░┘ü %d ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="title_import_config_count">┘ê╪º╪▒╪» ┌⌐╪▒╪»┘å %d ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="title_export_config_count">╪╡╪º╪»╪▒ ┌⌐╪▒╪»┘å %d ┌⌐╪º┘å┘ü█î┌»</string>
     <plurals name="title_update_config_count">
-        <item quantity="one">%1$d کانفیگ به‌روزرسانی شد</item>
-        <item quantity="other">%1$d کانفیگ به‌روزرسانی شد</item>
+        <item quantity="one">%1$d ┌⌐╪º┘å┘ü█î┌» ╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪┤╪»</item>
+        <item quantity="other">%1$d ┌⌐╪º┘å┘ü█î┌» ╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪┤╪»</item>
     </plurals>
     <plurals name="title_update_asset_count">
-        <item quantity="one">%1$d فایل منبع به‌روزرسانی شد</item>
-        <item quantity="other">%1$d فایل منبع به‌روزرسانی شد</item>
+        <item quantity="one">%1$d ┘ü╪º█î┘ä ┘à┘å╪¿╪╣ ╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪┤╪»</item>
+        <item quantity="other">%1$d ┘ü╪º█î┘ä ┘à┘å╪¿╪╣ ╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪┤╪»</item>
     </plurals>
-    <string name="title_update_subscription_result">بروزرسانی %1$d کانفیگ انجام شد (%2$d موفق، %3$d شکست خورده، %4$d نادیده گرفته شده)</string>
-    <string name="title_update_subscription_no_subscription">هیچ اشتراکی وجود ندارد</string>
-    <string name="toast_server_not_found_in_group">سرور انتخاب‌شده در گروه فعلی پیدا نشد</string>
-    <string name="title_locate_selected_config">یافتن پیکربندی انتخاب‌شده</string>
+    <string name="title_update_subscription_result">╪¿╪▒┘ê╪▓╪▒╪│╪º┘å█î %1$d ┌⌐╪º┘å┘ü█î┌» ╪º┘å╪¼╪º┘à ╪┤╪» (%2$d ┘à┘ê┘ü┘é╪î %3$d ╪┤┌⌐╪│╪¬ ╪«┘ê╪▒╪»┘ç╪î %4$d ┘å╪º╪»█î╪»┘ç ┌»╪▒┘ü╪¬┘ç ╪┤╪»┘ç)</string>
+    <string name="title_update_subscription_no_subscription">┘ç█î┌å ╪º╪┤╪¬╪▒╪º┌⌐█î ┘ê╪¼┘ê╪» ┘å╪»╪º╪▒╪»</string>
+    <string name="toast_server_not_found_in_group">╪│╪▒┘ê╪▒ ╪º┘å╪¬╪«╪º╪¿ΓÇî╪┤╪»┘ç ╪»╪▒ ┌»╪▒┘ê┘ç ┘ü╪╣┘ä█î ┘╛█î╪»╪º ┘å╪┤╪»</string>
+    <string name="title_locate_selected_config">█î╪º┘ü╪¬┘å ┘╛█î┌⌐╪▒╪¿┘å╪»█î ╪º┘å╪¬╪«╪º╪¿ΓÇî╪┤╪»┘ç</string>
 
-    <string name="tasker_start_service">شروع خدمات</string>
-    <string name="tasker_setting_confirm">تایید</string>
+    <string name="tasker_start_service">╪┤╪▒┘ê╪╣ ╪«╪»┘à╪º╪¬</string>
+    <string name="tasker_setting_confirm">╪¬╪º█î█î╪»</string>
 
     <!-- RoutingSettingActivity -->
-    <string name="routing_settings_domain_strategy">استراتژی دامنه</string>
-    <string name="routing_settings_title">تنظیمات مسیریابی</string>
-    <string name="routing_settings_tips">یک قانون فقط زمانی اعمال می‌شود که همهٔ شرط‌های تطبیق واردشده هم‌زمان برقرار باشند (AND). قوانین از بالا به پایین بررسی می‌شوند و نخستین قانون منطبق اعمال می‌شود.</string>
-    <string name="routing_settings_comma_tip">چند ورودی را با کاما (,) جدا کنید.</string>
-    <string name="routing_settings_save">ذخیره</string>
-    <string name="routing_settings_delete">حذف</string>
-    <string name="routing_settings_rule_title">تنظیمات قانون مسیریابی</string>
-    <string name="routing_settings_add_rule">اضافه کردن قانون</string>
-    <string name="routing_settings_import_predefined_rulesets">وارد کردن مجموعه قوانین از پیش تعریف شده</string>
-    <string name="routing_settings_import_rulesets_tip">مجموعه قوانین موجود حذف خواهند شد، آیا مطمئن هستید که ادامه می دهید؟</string>
-    <string name="routing_settings_import_rulesets_from_clipboard">وارد کردن مجموعه قوانین از کلیپ بورد</string>
-    <string name="routing_settings_import_rulesets_from_qrcode">وارد کردن مجموعه قوانین از کد QR</string>
-    <string name="routing_settings_export_rulesets_to_clipboard">صادر کردن مجموعه قوانین به کلیپ بورد</string>
-    <string name="routing_settings_locked">قفل است، این قانون را هنگام وارد کردن از پیش تنظیم‌ ها حفظ کنید</string>
+    <string name="routing_settings_domain_strategy">╪º╪│╪¬╪▒╪º╪¬┌ÿ█î ╪»╪º┘à┘å┘ç</string>
+    <string name="routing_settings_title">╪¬┘å╪╕█î┘à╪º╪¬ ┘à╪│█î╪▒█î╪º╪¿█î</string>
+    <string name="routing_settings_tips">█î┌⌐ ┘é╪º┘å┘ê┘å ┘ü┘é╪╖ ╪▓┘à╪º┘å█î ╪º╪╣┘à╪º┘ä ┘à█îΓÇî╪┤┘ê╪» ┌⌐┘ç ┘ç┘à┘ç┘ö ╪┤╪▒╪╖ΓÇî┘ç╪º█î ╪¬╪╖╪¿█î┘é ┘ê╪º╪▒╪»╪┤╪»┘ç ┘ç┘àΓÇî╪▓┘à╪º┘å ╪¿╪▒┘é╪▒╪º╪▒ ╪¿╪º╪┤┘å╪» (AND). ┘é┘ê╪º┘å█î┘å ╪º╪▓ ╪¿╪º┘ä╪º ╪¿┘ç ┘╛╪º█î█î┘å ╪¿╪▒╪▒╪│█î ┘à█îΓÇî╪┤┘ê┘å╪» ┘ê ┘å╪«╪│╪¬█î┘å ┘é╪º┘å┘ê┘å ┘à┘å╪╖╪¿┘é ╪º╪╣┘à╪º┘ä ┘à█îΓÇî╪┤┘ê╪».</string>
+    <string name="routing_settings_comma_tip">┌å┘å╪» ┘ê╪▒┘ê╪»█î ╪▒╪º ╪¿╪º ┌⌐╪º┘à╪º (,) ╪¼╪»╪º ┌⌐┘å█î╪».</string>
+    <string name="routing_settings_save">╪░╪«█î╪▒┘ç</string>
+    <string name="routing_settings_delete">╪¡╪░┘ü</string>
+    <string name="routing_settings_rule_title">╪¬┘å╪╕█î┘à╪º╪¬ ┘é╪º┘å┘ê┘å ┘à╪│█î╪▒█î╪º╪¿█î</string>
+    <string name="routing_settings_add_rule">╪º╪╢╪º┘ü┘ç ┌⌐╪▒╪»┘å ┘é╪º┘å┘ê┘å</string>
+    <string name="routing_settings_import_predefined_rulesets">┘ê╪º╪▒╪» ┌⌐╪▒╪»┘å ┘à╪¼┘à┘ê╪╣┘ç ┘é┘ê╪º┘å█î┘å ╪º╪▓ ┘╛█î╪┤ ╪¬╪╣╪▒█î┘ü ╪┤╪»┘ç</string>
+    <string name="routing_settings_import_rulesets_tip">┘à╪¼┘à┘ê╪╣┘ç ┘é┘ê╪º┘å█î┘å ┘à┘ê╪¼┘ê╪» ╪¡╪░┘ü ╪«┘ê╪º┘ç┘å╪» ╪┤╪»╪î ╪ó█î╪º ┘à╪╖┘à╪ª┘å ┘ç╪│╪¬█î╪» ┌⌐┘ç ╪º╪»╪º┘à┘ç ┘à█î ╪»┘ç█î╪»╪ƒ</string>
+    <string name="routing_settings_import_rulesets_from_clipboard">┘ê╪º╪▒╪» ┌⌐╪▒╪»┘å ┘à╪¼┘à┘ê╪╣┘ç ┘é┘ê╪º┘å█î┘å ╪º╪▓ ┌⌐┘ä█î┘╛ ╪¿┘ê╪▒╪»</string>
+    <string name="routing_settings_import_rulesets_from_qrcode">┘ê╪º╪▒╪» ┌⌐╪▒╪»┘å ┘à╪¼┘à┘ê╪╣┘ç ┘é┘ê╪º┘å█î┘å ╪º╪▓ ┌⌐╪» QR</string>
+    <string name="routing_settings_export_rulesets_to_clipboard">╪╡╪º╪»╪▒ ┌⌐╪▒╪»┘å ┘à╪¼┘à┘ê╪╣┘ç ┘é┘ê╪º┘å█î┘å ╪¿┘ç ┌⌐┘ä█î┘╛ ╪¿┘ê╪▒╪»</string>
+    <string name="routing_settings_locked">┘é┘ü┘ä ╪º╪│╪¬╪î ╪º█î┘å ┘é╪º┘å┘ê┘å ╪▒╪º ┘ç┘å┌»╪º┘à ┘ê╪º╪▒╪» ┌⌐╪▒╪»┘å ╪º╪▓ ┘╛█î╪┤ ╪¬┘å╪╕█î┘àΓÇî ┘ç╪º ╪¡┘ü╪╕ ┌⌐┘å█î╪»</string>
     <string name="routing_settings_domain" translatable="false">domain</string>
     <string name="routing_settings_ip" translatable="false">ip</string>
-    <string name="routing_settings_process">process (نام بسته — فقط هنگام استفاده از Xray TUN، فعال بودن routeOnly و Android 10+ پشتیبانی می‌شود)</string>
-    <string name="routing_settings_process_select">انتخاب نام بسته</string>
+    <string name="routing_settings_process">process (┘å╪º┘à ╪¿╪│╪¬┘ç ΓÇö ┘ü┘é╪╖ ┘ç┘å┌»╪º┘à ╪º╪│╪¬┘ü╪º╪»┘ç ╪º╪▓ Xray TUN╪î ┘ü╪╣╪º┘ä ╪¿┘ê╪»┘å routeOnly ┘ê Android 10+ ┘╛╪┤╪¬█î╪¿╪º┘å█î ┘à█îΓÇî╪┤┘ê╪»)</string>
+    <string name="routing_settings_process_select">╪º┘å╪¬╪«╪º╪¿ ┘å╪º┘à ╪¿╪│╪¬┘ç</string>
     <string name="routing_settings_port" translatable="false">port</string>
     <string name="routing_settings_protocol" translatable="false">protocol</string>
     <string name="routing_settings_protocol_tip" translatable="false">[http,tls,bittorrent]</string>
@@ -445,421 +445,422 @@
     <string name="routing_settings_outbound_tag_hint">proxy / direct / block / &lt;%1$s&gt;</string>
     <string name="routing_settings_outbound_tag" translatable="false">outboundTag</string>
 
-    <string name="connection_test_pending">اتصال را بررسی کنید</string>
-    <string name="connection_test_testing">در حال آزمایش…</string>
-    <string name="connection_test_testing_count">تست کردن %d کانفیگ…</string>
-    <string name="connection_test_available">اتصال در %1$s با موفقیت برقرار شد</string>
-    <string name="server_test_delay_value">%1$d میلی‌ثانیه</string>
-    <string name="connection_test_error">آزمایش اتصال ناموفق بود: %s</string>
-    <string name="connection_test_fail">اینترنت در دسترس نیست</string>
-    <string name="connection_test_error_status_code">کد خطا: #%d</string>
-    <string name="connection_connected">متصل است.\nبرای بررسی اتصال ضربه بزنید.</string>
-    <string name="connection_not_connected">متصل نیست</string>
-    <string name="connection_running_task_left">آزمایش‌های در حال اجرا: %s</string>
+    <string name="connection_test_pending">╪º╪¬╪╡╪º┘ä ╪▒╪º ╪¿╪▒╪▒╪│█î ┌⌐┘å█î╪»</string>
+    <string name="connection_test_testing">╪»╪▒ ╪¡╪º┘ä ╪ó╪▓┘à╪º█î╪┤ΓÇª</string>
+    <string name="connection_test_testing_count">╪¬╪│╪¬ ┌⌐╪▒╪»┘å %d ┌⌐╪º┘å┘ü█î┌»ΓÇª</string>
+    <string name="connection_test_available">╪º╪¬╪╡╪º┘ä ╪»╪▒ %1$s ╪¿╪º ┘à┘ê┘ü┘é█î╪¬ ╪¿╪▒┘é╪▒╪º╪▒ ╪┤╪»</string>
+    <string name="server_test_delay_value">%1$d ┘à█î┘ä█îΓÇî╪½╪º┘å█î┘ç</string>
+    <string name="connection_test_error">╪ó╪▓┘à╪º█î╪┤ ╪º╪¬╪╡╪º┘ä ┘å╪º┘à┘ê┘ü┘é ╪¿┘ê╪»: %s</string>
+    <string name="connection_test_fail">╪º█î┘å╪¬╪▒┘å╪¬ ╪»╪▒ ╪»╪│╪¬╪▒╪│ ┘å█î╪│╪¬</string>
+    <string name="connection_test_error_status_code">┌⌐╪» ╪«╪╖╪º: #%d</string>
+    <string name="connection_connected">┘à╪¬╪╡┘ä ╪º╪│╪¬.\n╪¿╪▒╪º█î ╪¿╪▒╪▒╪│█î ╪º╪¬╪╡╪º┘ä ╪╢╪▒╪¿┘ç ╪¿╪▓┘å█î╪».</string>
+    <string name="connection_not_connected">┘à╪¬╪╡┘ä ┘å█î╪│╪¬</string>
+    <string name="connection_running_task_left">╪ó╪▓┘à╪º█î╪┤ΓÇî┘ç╪º█î ╪»╪▒ ╪¡╪º┘ä ╪º╪¼╪▒╪º: %s</string>
 
-    <string name="import_subscription_success">اشتراک با موفقیت وارد شد</string>
-    <string name="import_subscription_failure">وارد کردن اشتراک ناموفق بود</string>
+    <string name="import_subscription_success">╪º╪┤╪¬╪▒╪º┌⌐ ╪¿╪º ┘à┘ê┘ü┘é█î╪¬ ┘ê╪º╪▒╪» ╪┤╪»</string>
+    <string name="import_subscription_failure">┘ê╪º╪▒╪» ┌⌐╪▒╪»┘å ╪º╪┤╪¬╪▒╪º┌⌐ ┘å╪º┘à┘ê┘ü┘é ╪¿┘ê╪»</string>
     <string name="title_pref_hysteria_port_hopping_interval">Port Hopping Interval (seconds or min-max)</string>
-    <string name="title_observatory_settings">تنظیمات پایش اتصال (Observatory)</string>
-    <string name="title_pref_observatory_least_ping_interval">فاصله leastPing</string>
-    <string name="title_pref_observatory_least_load_interval">فاصله leastLoad</string>
-    <string name="title_pref_observatory_least_load_method">روش HTTP برای leastLoad</string>
-    <string name="title_pref_observatory_least_load_sampling">نمونه‌برداری leastLoad</string>
-    <string name="title_pref_observatory_least_load_timeout">مهلت زمانی leastLoad</string>
-    <string name="toast_invalid_observatory_duration">مدت زمان نامعتبر است. از مقداری مانند 3m یا 30s استفاده کنید.</string>
-    <string name="toast_invalid_observatory_sampling">مقدار نمونه‌برداری نامعتبر است. از یک عدد مثبت استفاده کنید.</string>
-    <string name="toast_invalid_aether_listen_port">برای پورت شنود Aether پورتی از 1024 تا 65532 وارد کنید</string>
-    <string name="toast_aether_listen_port_local_proxy">پورت شنود Aether و سه پورت پس از آن نباید پورت پروکسی محلی را در بر بگیرند</string>
+    <string name="title_observatory_settings">╪¬┘å╪╕█î┘à╪º╪¬ ┘╛╪º█î╪┤ ╪º╪¬╪╡╪º┘ä (Observatory)</string>
+    <string name="title_pref_observatory_least_ping_interval">┘ü╪º╪╡┘ä┘ç leastPing</string>
+    <string name="title_pref_observatory_least_load_interval">┘ü╪º╪╡┘ä┘ç leastLoad</string>
+    <string name="title_pref_observatory_least_load_method">╪▒┘ê╪┤ HTTP ╪¿╪▒╪º█î leastLoad</string>
+    <string name="title_pref_observatory_least_load_sampling">┘å┘à┘ê┘å┘çΓÇî╪¿╪▒╪»╪º╪▒█î leastLoad</string>
+    <string name="title_pref_observatory_least_load_timeout">┘à┘ç┘ä╪¬ ╪▓┘à╪º┘å█î leastLoad</string>
+    <string name="toast_invalid_observatory_duration">┘à╪»╪¬ ╪▓┘à╪º┘å ┘å╪º┘à╪╣╪¬╪¿╪▒ ╪º╪│╪¬. ╪º╪▓ ┘à┘é╪»╪º╪▒█î ┘à╪º┘å┘å╪» 3m █î╪º 30s ╪º╪│╪¬┘ü╪º╪»┘ç ┌⌐┘å█î╪».</string>
+    <string name="toast_invalid_observatory_sampling">┘à┘é╪»╪º╪▒ ┘å┘à┘ê┘å┘çΓÇî╪¿╪▒╪»╪º╪▒█î ┘å╪º┘à╪╣╪¬╪¿╪▒ ╪º╪│╪¬. ╪º╪▓ █î┌⌐ ╪╣╪»╪» ┘à╪½╪¿╪¬ ╪º╪│╪¬┘ü╪º╪»┘ç ┌⌐┘å█î╪».</string>
+    <string name="toast_invalid_aether_listen_port">╪¿╪▒╪º█î ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ┘╛┘ê╪▒╪¬█î ╪º╪▓ 1024 ╪¬╪º 65532 ┘ê╪º╪▒╪» ┌⌐┘å█î╪»</string>
+    <string name="toast_aether_listen_port_local_proxy">┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ┘ê ╪│┘ç ┘╛┘ê╪▒╪¬ ┘╛╪│ ╪º╪▓ ╪ó┘å ┘å╪¿╪º█î╪» ┘╛┘ê╪▒╪¬ ┘╛╪▒┘ê┌⌐╪│█î ┘à╪¡┘ä█î ╪▒╪º ╪»╪▒ ╪¿╪▒ ╪¿┌»█î╪▒┘å╪»</string>
 
-    <string name="update_check_for_update">بررسی به روز رسانی</string>
-    <string name="update_already_latest_version">شما از آخرین نسخه استفاده می‌کنید</string>
-    <string name="update_new_version_found">نسخه جدید پیدا شد: %s</string>
-    <string name="update_now">اکنون به روز رسانی کنید</string>
-    <string name="update_check_pre_release">بررسی نسخه پیش از انتشار</string>
-    <string name="update_checking_for_update">در حال بررسی برای به‌روزرسانی…</string>
+    <string name="update_check_for_update">╪¿╪▒╪▒╪│█î ╪¿┘ç ╪▒┘ê╪▓ ╪▒╪│╪º┘å█î</string>
+    <string name="update_already_latest_version">╪┤┘à╪º ╪º╪▓ ╪ó╪«╪▒█î┘å ┘å╪│╪«┘ç ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî┌⌐┘å█î╪»</string>
+    <string name="update_new_version_found">┘å╪│╪«┘ç ╪¼╪»█î╪» ┘╛█î╪»╪º ╪┤╪»: %s</string>
+    <string name="update_now">╪º┌⌐┘å┘ê┘å ╪¿┘ç ╪▒┘ê╪▓ ╪▒╪│╪º┘å█î ┌⌐┘å█î╪»</string>
+    <string name="update_check_pre_release">╪¿╪▒╪▒╪│█î ┘å╪│╪«┘ç ┘╛█î╪┤ ╪º╪▓ ╪º┘å╪¬╪┤╪º╪▒</string>
+    <string name="update_checking_for_update">╪»╪▒ ╪¡╪º┘ä ╪¿╪▒╪▒╪│█î ╪¿╪▒╪º█î ╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█îΓÇª</string>
 
-    <string name="title_policy_group_type">نوع گروه خط مشی</string>
-    <string name="title_policy_group_subscription_id">از گروه اشتراک</string>
-    <string name="title_policy_group_subscription_filter">فیلتر توضیحات با عبارت منظم</string>
-    <string name="title_policy_group_test_outbounds">آزمایش خروجی‌ها (outbounds)</string>
-    <string name="title_policy_group_fallback">خروجی پشتیبان (outbound، اختیاری)</string>
+    <string name="title_policy_group_type">┘å┘ê╪╣ ┌»╪▒┘ê┘ç ╪«╪╖ ┘à╪┤█î</string>
+    <string name="title_policy_group_subscription_id">╪º╪▓ ┌»╪▒┘ê┘ç ╪º╪┤╪¬╪▒╪º┌⌐</string>
+    <string name="title_policy_group_subscription_filter">┘ü█î┘ä╪¬╪▒ ╪¬┘ê╪╢█î╪¡╪º╪¬ ╪¿╪º ╪╣╪¿╪º╪▒╪¬ ┘à┘å╪╕┘à</string>
+    <string name="title_policy_group_test_outbounds">╪ó╪▓┘à╪º█î╪┤ ╪«╪▒┘ê╪¼█îΓÇî┘ç╪º (outbounds)</string>
+    <string name="title_policy_group_fallback">╪«╪▒┘ê╪¼█î ┘╛╪┤╪¬█î╪¿╪º┘å (outbound╪î ╪º╪«╪¬█î╪º╪▒█î)</string>
 
-    <string name="server_proxy_chain_members">اعضای زنجیره پروکسی</string>
-    <string name="server_proxy_chain_pick_members">برای انتخاب عضو اینجا بزنید</string>
-    <string name="server_proxy_chain_member_unselected">یک عضو را انتخاب کنید</string>
-    <string name="server_proxy_chain_members_unselected">لطفاً برای هر ردیف زنجیره یک عضو انتخاب کنید</string>
-    <string name="server_proxy_chain_members_insufficient">تعداد اعضا کافی نیست</string>
+    <string name="server_proxy_chain_members">╪º╪╣╪╢╪º█î ╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒┘ê┌⌐╪│█î</string>
+    <string name="server_proxy_chain_pick_members">╪¿╪▒╪º█î ╪º┘å╪¬╪«╪º╪¿ ╪╣╪╢┘ê ╪º█î┘å╪¼╪º ╪¿╪▓┘å█î╪»</string>
+    <string name="server_proxy_chain_member_unselected">█î┌⌐ ╪╣╪╢┘ê ╪▒╪º ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
+    <string name="server_proxy_chain_members_unselected">┘ä╪╖┘ü╪º┘ï ╪¿╪▒╪º█î ┘ç╪▒ ╪▒╪»█î┘ü ╪▓┘å╪¼█î╪▒┘ç █î┌⌐ ╪╣╪╢┘ê ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
+    <string name="server_proxy_chain_members_insufficient">╪¬╪╣╪»╪º╪» ╪º╪╣╪╢╪º ┌⌐╪º┘ü█î ┘å█î╪│╪¬</string>
 
     <!-- BackupActivity -->
-    <string name="title_configuration_backup_restore">پشتیبان‌گیری و بازیابی</string>
-    <string name="title_configuration_backup">پشتیبان گیری از پیکربندی</string>
-    <string name="title_configuration_restore">بازیابی پیکربندی</string>
-    <string name="title_profile_storage_cleanup">ترمیم فضای ذخیره‌سازی پروفایل‌ها</string>
-    <string name="summary_profile_storage_cleanup">حذف داده‌های پروفایل بلااستفاده</string>
-    <string name="message_profile_storage_cleanup">داده‌های پروفایلی که دیگر در هیچ گروهی استفاده نمی‌شوند حذف شوند؟ پروفایل انتخاب‌شده و داده‌هایی که نمی‌توان با اطمینان بلااستفاده بودنشان را تشخیص داد حفظ خواهند شد.</string>
-    <string name="toast_profile_storage_cleanup">پروفایل‌های بلااستفاده حذف شدند: %1$d</string>
-    <string name="toast_profile_storage_cleanup_skipped">امکان تشخیص مطمئن داده‌های پروفایل بلااستفاده وجود نداشت. هیچ موردی حذف نشد.</string>
-    <string name="title_configuration_share">اشتراک گذاری پیکربندی</string>
-    <string name="title_webdav_config_setting">تنظیمات WebDAV</string>
-    <string name="title_webdav_config_setting_unknown">لطفاً ابتدا WebDAV را پیکربندی کنید.</string>
-    <string name="title_webdav_url">URL سرور WebDAV</string>
-    <string name="title_webdav_user">نام کاربری</string>
-    <string name="title_webdav_pass">رمز عبور</string>
-    <string name="title_webdav_remote_path">دایرکتوری راه دور (اختیاری)</string>
+    <string name="title_configuration_backup_restore">┘╛╪┤╪¬█î╪¿╪º┘åΓÇî┌»█î╪▒█î ┘ê ╪¿╪º╪▓█î╪º╪¿█î</string>
+    <string name="title_configuration_backup">┘╛╪┤╪¬█î╪¿╪º┘å ┌»█î╪▒█î ╪º╪▓ ┘╛█î┌⌐╪▒╪¿┘å╪»█î</string>
+    <string name="title_configuration_restore">╪¿╪º╪▓█î╪º╪¿█î ┘╛█î┌⌐╪▒╪¿┘å╪»█î</string>
+    <string name="title_profile_storage_cleanup">╪¬╪▒┘à█î┘à ┘ü╪╢╪º█î ╪░╪«█î╪▒┘çΓÇî╪│╪º╪▓█î ┘╛╪▒┘ê┘ü╪º█î┘äΓÇî┘ç╪º</string>
+    <string name="summary_profile_storage_cleanup">╪¡╪░┘ü ╪»╪º╪»┘çΓÇî┘ç╪º█î ┘╛╪▒┘ê┘ü╪º█î┘ä ╪¿┘ä╪º╪º╪│╪¬┘ü╪º╪»┘ç</string>
+    <string name="message_profile_storage_cleanup">╪»╪º╪»┘çΓÇî┘ç╪º█î ┘╛╪▒┘ê┘ü╪º█î┘ä█î ┌⌐┘ç ╪»█î┌»╪▒ ╪»╪▒ ┘ç█î┌å ┌»╪▒┘ê┘ç█î ╪º╪│╪¬┘ü╪º╪»┘ç ┘å┘à█îΓÇî╪┤┘ê┘å╪» ╪¡╪░┘ü ╪┤┘ê┘å╪»╪ƒ ┘╛╪▒┘ê┘ü╪º█î┘ä ╪º┘å╪¬╪«╪º╪¿ΓÇî╪┤╪»┘ç ┘ê ╪»╪º╪»┘çΓÇî┘ç╪º█î█î ┌⌐┘ç ┘å┘à█îΓÇî╪¬┘ê╪º┘å ╪¿╪º ╪º╪╖┘à█î┘å╪º┘å ╪¿┘ä╪º╪º╪│╪¬┘ü╪º╪»┘ç ╪¿┘ê╪»┘å╪┤╪º┘å ╪▒╪º ╪¬╪┤╪«█î╪╡ ╪»╪º╪» ╪¡┘ü╪╕ ╪«┘ê╪º┘ç┘å╪» ╪┤╪».</string>
+    <string name="toast_profile_storage_cleanup">┘╛╪▒┘ê┘ü╪º█î┘äΓÇî┘ç╪º█î ╪¿┘ä╪º╪º╪│╪¬┘ü╪º╪»┘ç ╪¡╪░┘ü ╪┤╪»┘å╪»: %1$d</string>
+    <string name="toast_profile_storage_cleanup_skipped">╪º┘à┌⌐╪º┘å ╪¬╪┤╪«█î╪╡ ┘à╪╖┘à╪ª┘å ╪»╪º╪»┘çΓÇî┘ç╪º█î ┘╛╪▒┘ê┘ü╪º█î┘ä ╪¿┘ä╪º╪º╪│╪¬┘ü╪º╪»┘ç ┘ê╪¼┘ê╪» ┘å╪»╪º╪┤╪¬. ┘ç█î┌å ┘à┘ê╪▒╪»█î ╪¡╪░┘ü ┘å╪┤╪».</string>
+    <string name="title_configuration_share">╪º╪┤╪¬╪▒╪º┌⌐ ┌»╪░╪º╪▒█î ┘╛█î┌⌐╪▒╪¿┘å╪»█î</string>
+    <string name="title_webdav_config_setting">╪¬┘å╪╕█î┘à╪º╪¬ WebDAV</string>
+    <string name="title_webdav_config_setting_unknown">┘ä╪╖┘ü╪º┘ï ╪º╪¿╪¬╪»╪º WebDAV ╪▒╪º ┘╛█î┌⌐╪▒╪¿┘å╪»█î ┌⌐┘å█î╪».</string>
+    <string name="title_webdav_url">URL ╪│╪▒┘ê╪▒ WebDAV</string>
+    <string name="title_webdav_user">┘å╪º┘à ┌⌐╪º╪▒╪¿╪▒█î</string>
+    <string name="title_webdav_pass">╪▒┘à╪▓ ╪╣╪¿┘ê╪▒</string>
+    <string name="title_webdav_remote_path">╪»╪º█î╪▒┌⌐╪¬┘ê╪▒█î ╪▒╪º┘ç ╪»┘ê╪▒ (╪º╪«╪¬█î╪º╪▒█î)</string>
 
-    <string name="share_method_qrcode">کد QR</string>
-    <string name="share_method_clipboard">کپی لینک کانفیگ</string>
-    <string name="share_method_full_content">کپی کانفیگ کامل</string>
-    <string name="action_edit">ویرایش</string>
-    <string name="action_delete">حذف</string>
-    <string name="action_close">بستن</string>
+    <string name="share_method_qrcode">┌⌐╪» QR</string>
+    <string name="share_method_clipboard">┌⌐┘╛█î ┘ä█î┘å┌⌐ ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="share_method_full_content">┌⌐┘╛█î ┌⌐╪º┘å┘ü█î┌» ┌⌐╪º┘à┘ä</string>
+    <string name="action_edit">┘ê█î╪▒╪º█î╪┤</string>
+    <string name="action_delete">╪¡╪░┘ü</string>
+    <string name="action_close">╪¿╪│╪¬┘å</string>
 
-    <string name="share_subscription_qrcode">کد QR</string>
-    <string name="share_subscription_clipboard">خروجی گرفتن در کلیپ‌ بورد</string>
+    <string name="share_subscription_qrcode">┌⌐╪» QR</string>
+    <string name="share_subscription_clipboard">╪«╪▒┘ê╪¼█î ┌»╪▒┘ü╪¬┘å ╪»╪▒ ┌⌐┘ä█î┘╛ΓÇî ╪¿┘ê╪▒╪»</string>
 
     <string-array name="mode_entries">
         <item>VPN</item>
-        <item>فقط پروکسی</item>
+        <item>┘ü┘é╪╖ ┘╛╪▒┘ê┌⌐╪│█î</item>
     </string-array>
 
     <string-array name="browser_dialer_mode">
-        <item>غیرفعال</item>
+        <item>╪║█î╪▒┘ü╪╣╪º┘ä</item>
         <item>OkHttp</item>
         <item>WebView</item>
     </string-array>
 
     <string-array name="ui_mode_night">
-        <item>پیش فرض سیستم</item>
-        <item>روشن</item>
-        <item>تاریک</item>
+        <item>┘╛█î╪┤ ┘ü╪▒╪╢ ╪│█î╪│╪¬┘à</item>
+        <item>╪▒┘ê╪┤┘å</item>
+        <item>╪¬╪º╪▒█î┌⌐</item>
     </string-array>
 
-    <string name="routing_preset_china_whitelist">لیست سفید چین ( دور زدن سرزمین اصلی )</string>
-    <string name="routing_preset_china_blacklist">لیست سیاه چین</string>
-    <string name="routing_preset_global">جهانی (Global)</string>
-    <string name="routing_preset_iran_whitelist">فهرست سفید ایران</string>
-    <string name="routing_preset_russia_whitelist">لیست سفید روسیه</string>
+    <string name="routing_preset_china_whitelist">┘ä█î╪│╪¬ ╪│┘ü█î╪» ┌å█î┘å ( ╪»┘ê╪▒ ╪▓╪»┘å ╪│╪▒╪▓┘à█î┘å ╪º╪╡┘ä█î )</string>
+    <string name="routing_preset_china_blacklist">┘ä█î╪│╪¬ ╪│█î╪º┘ç ┌å█î┘å</string>
+    <string name="routing_preset_global">╪¼┘ç╪º┘å█î (Global)</string>
+    <string name="routing_preset_iran_whitelist">┘ü┘ç╪▒╪│╪¬ ╪│┘ü█î╪» ╪º█î╪▒╪º┘å</string>
+    <string name="routing_preset_russia_whitelist">┘ä█î╪│╪¬ ╪│┘ü█î╪» ╪▒┘ê╪│█î┘ç</string>
 
     <string-array name="vpn_bypass_lan">
-        <item>پیش فرض کانفیگ</item>
-        <item>دور زده شود</item>
-        <item>دور زده نشود</item>
+        <item>┘╛█î╪┤ ┘ü╪▒╪╢ ┌⌐╪º┘å┘ü█î┌»</item>
+        <item>╪»┘ê╪▒ ╪▓╪»┘ç ╪┤┘ê╪»</item>
+        <item>╪»┘ê╪▒ ╪▓╪»┘ç ┘å╪┤┘ê╪»</item>
     </string-array>
 
     <string-array name="outbound_domain_resolve_method">
-        <item>نام‌گشایی نشود</item>
-        <item>نام‌گشایی و به DNS Hosts افزوده شود</item>
-        <item>نام‌گشایی و جایگزین دامنه شود</item>
+        <item>┘å╪º┘àΓÇî┌»╪┤╪º█î█î ┘å╪┤┘ê╪»</item>
+        <item>┘å╪º┘àΓÇî┌»╪┤╪º█î█î ┘ê ╪¿┘ç DNS Hosts ╪º┘ü╪▓┘ê╪»┘ç ╪┤┘ê╪»</item>
+        <item>┘å╪º┘àΓÇî┌»╪┤╪º█î█î ┘ê ╪¼╪º█î┌»╪▓█î┘å ╪»╪º┘à┘å┘ç ╪┤┘ê╪»</item>
     </string-array>
 
     <string-array name="policy_group_type">
-        <item>کمترین پینگ (leastPing)</item>
-        <item>کمترین بار (leastLoad)</item>
-        <item>تصادفی (random)</item>
-        <item>چرخشی (roundRobin)</item>
+        <item>┌⌐┘à╪¬╪▒█î┘å ┘╛█î┘å┌» (leastPing)</item>
+        <item>┌⌐┘à╪¬╪▒█î┘å ╪¿╪º╪▒ (leastLoad)</item>
+        <item>╪¬╪╡╪º╪»┘ü█î (random)</item>
+        <item>┌å╪▒╪«╪┤█î (roundRobin)</item>
     </string-array>
 
-    <string name="backup_location_local">محلی</string>
+    <string name="backup_location_local">┘à╪¡┘ä█î</string>
     <string name="backup_location_webdav" translatable="false">WebDAV</string>
 
-    <string name="acc_refresh">تازه‌سازی گزارش</string>
-    <string name="toast_permission_denied_for">مجوز %1$s داده نشد</string>
-    <string name="acc_add_subscription">افزودن اشتراک</string>
-    <string name="toast_malformed_json_detail">قالب پیکربندی نامعتبر است: %1$s</string>
-    <string name="acc_add_asset">افزودن منبع فایل‌های جغرافیایی</string>
-    <string name="acc_download_file">دانلود فایل‌های منبع</string>
-    <string name="acc_qr_code">کد QR</string>
-    <string name="acc_copy_log">کپی گزارش</string>
-    <string name="acc_copy_address">کپی نشانی %1$s</string>
-    <string name="acc_clear_log">پاک کردن گزارش</string>
-    <string name="acc_add_rule">افزودن قانون مسیریابی</string>
-    <string name="acc_start">شروع سرویس</string>
-    <string name="acc_stop">توقف سرویس</string>
-    <string name="acc_back">بازگشت</string>
-    <string name="acc_search">جستجو</string>
-    <string name="acc_add">افزودن کانفیگ</string>
-    <string name="acc_more">گزینه‌های بیشتر</string>
-    <string name="acc_selected_server">انتخاب شده</string>
-    <string name="acc_share_subscription">اشتراک‌گذاری لینک اشتراک</string>
-    <string name="acc_share_log">اشتراک‌گذاری گزارش</string>
-    <string name="acc_remove">حذف عضو زنجیره پروکسی</string>
-    <string name="acc_add_member">افزودن عضو زنجیره پروکسی</string>
-    <string name="acc_start_scanner">شروع اسکنر QR</string>
-    <string name="acc_stop_scanner">توقف اسکنر QR</string>
-    <string name="acc_turn_torch_on">روشن کردن چراغ‌قوه</string>
-    <string name="acc_turn_torch_off">خاموش کردن چراغ‌قوه</string>
-    <string name="acc_select_image">انتخاب تصویر برای اسکن</string>
-    <string name="acc_locked">این قانون هنگام وارد کردن تنظیمات از پیش تعیین‌شده حفظ می‌شود</string>
-    <string name="acc_open_menu">باز کردن منوی پیمایش</string>
-    <string name="acc_edit">ویرایش</string>
-    <string name="acc_delete">حذف</string>
-    <string name="acc_save">ذخیره</string>
-    <string name="acc_update_subscriptions">به‌روزرسانی اشتراک‌ها</string>
-    <string name="acc_per_app_proxy_information">اطلاعات پروکسی به تفکیک برنامه</string>
-    <string name="permission_camera">دوربین</string>
-    <string name="permission_notification">اعلان</string>
-    <string name="permission_local_network">شبکه محلی</string>
-    <string name="subscription_update_updating">در حال به‌روزرسانی اشتراک: %1$s</string>
-    <string name="subscription_update_progress">در حال آزمایش %2$s: %1$s</string>
-    <string name="tasker_blurb_start">شروع %1$s</string>
-    <string name="tasker_blurb_stop">توقف %1$s</string>
-    <string name="connection_test_empty_message">جزئیاتی در دسترس نیست</string>
-    <string name="value_unknown">ناشناخته</string>
-    <string name="aether_lab_protocol">پروتکل</string>
-    <string name="aether_lab_transport">حامل</string>
-    <string name="aether_lab_masque_sni">نام سرور MASQUE (SNI)</string>
-    <string name="aether_lab_scan_mode">حالت اسکن</string>
-    <string name="aether_lab_obfuscation">مبهم‌سازی</string>
-    <string name="aether_lab_ip_version">نسخه IP</string>
-    <string name="aether_lab_exit_final_mask">JSON خام finalMask برای exit-node، قالب: { FinalMaskObject }</string>
-    <string name="aether_exit_node_freedom">freedom (پیش‌فرض)</string>
+    <string name="acc_refresh">╪¬╪º╪▓┘çΓÇî╪│╪º╪▓█î ┌»╪▓╪º╪▒╪┤</string>
+    <string name="toast_permission_denied_for">┘à╪¼┘ê╪▓ %1$s ╪»╪º╪»┘ç ┘å╪┤╪»</string>
+    <string name="acc_add_subscription">╪º┘ü╪▓┘ê╪»┘å ╪º╪┤╪¬╪▒╪º┌⌐</string>
+    <string name="toast_malformed_json_detail">┘é╪º┘ä╪¿ ┘╛█î┌⌐╪▒╪¿┘å╪»█î ┘å╪º┘à╪╣╪¬╪¿╪▒ ╪º╪│╪¬: %1$s</string>
+    <string name="acc_add_asset">╪º┘ü╪▓┘ê╪»┘å ┘à┘å╪¿╪╣ ┘ü╪º█î┘äΓÇî┘ç╪º█î ╪¼╪║╪▒╪º┘ü█î╪º█î█î</string>
+    <string name="acc_download_file">╪»╪º┘å┘ä┘ê╪» ┘ü╪º█î┘äΓÇî┘ç╪º█î ┘à┘å╪¿╪╣</string>
+    <string name="acc_qr_code">┌⌐╪» QR</string>
+    <string name="acc_copy_log">┌⌐┘╛█î ┌»╪▓╪º╪▒╪┤</string>
+    <string name="acc_copy_address">┌⌐┘╛█î ┘å╪┤╪º┘å█î %1$s</string>
+    <string name="acc_clear_log">┘╛╪º┌⌐ ┌⌐╪▒╪»┘å ┌»╪▓╪º╪▒╪┤</string>
+    <string name="acc_add_rule">╪º┘ü╪▓┘ê╪»┘å ┘é╪º┘å┘ê┘å ┘à╪│█î╪▒█î╪º╪¿█î</string>
+    <string name="acc_start">╪┤╪▒┘ê╪╣ ╪│╪▒┘ê█î╪│</string>
+    <string name="acc_stop">╪¬┘ê┘é┘ü ╪│╪▒┘ê█î╪│</string>
+    <string name="acc_back">╪¿╪º╪▓┌»╪┤╪¬</string>
+    <string name="acc_search">╪¼╪│╪¬╪¼┘ê</string>
+    <string name="acc_add">╪º┘ü╪▓┘ê╪»┘å ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="acc_more">┌»╪▓█î┘å┘çΓÇî┘ç╪º█î ╪¿█î╪┤╪¬╪▒</string>
+    <string name="acc_selected_server">╪º┘å╪¬╪«╪º╪¿ ╪┤╪»┘ç</string>
+    <string name="acc_share_subscription">╪º╪┤╪¬╪▒╪º┌⌐ΓÇî┌»╪░╪º╪▒█î ┘ä█î┘å┌⌐ ╪º╪┤╪¬╪▒╪º┌⌐</string>
+    <string name="acc_share_log">╪º╪┤╪¬╪▒╪º┌⌐ΓÇî┌»╪░╪º╪▒█î ┌»╪▓╪º╪▒╪┤</string>
+    <string name="acc_remove">╪¡╪░┘ü ╪╣╪╢┘ê ╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒┘ê┌⌐╪│█î</string>
+    <string name="acc_add_member">╪º┘ü╪▓┘ê╪»┘å ╪╣╪╢┘ê ╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒┘ê┌⌐╪│█î</string>
+    <string name="acc_start_scanner">╪┤╪▒┘ê╪╣ ╪º╪│┌⌐┘å╪▒ QR</string>
+    <string name="acc_stop_scanner">╪¬┘ê┘é┘ü ╪º╪│┌⌐┘å╪▒ QR</string>
+    <string name="acc_turn_torch_on">╪▒┘ê╪┤┘å ┌⌐╪▒╪»┘å ┌å╪▒╪º╪║ΓÇî┘é┘ê┘ç</string>
+    <string name="acc_turn_torch_off">╪«╪º┘à┘ê╪┤ ┌⌐╪▒╪»┘å ┌å╪▒╪º╪║ΓÇî┘é┘ê┘ç</string>
+    <string name="acc_select_image">╪º┘å╪¬╪«╪º╪¿ ╪¬╪╡┘ê█î╪▒ ╪¿╪▒╪º█î ╪º╪│┌⌐┘å</string>
+    <string name="acc_locked">╪º█î┘å ┘é╪º┘å┘ê┘å ┘ç┘å┌»╪º┘à ┘ê╪º╪▒╪» ┌⌐╪▒╪»┘å ╪¬┘å╪╕█î┘à╪º╪¬ ╪º╪▓ ┘╛█î╪┤ ╪¬╪╣█î█î┘åΓÇî╪┤╪»┘ç ╪¡┘ü╪╕ ┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="acc_open_menu">╪¿╪º╪▓ ┌⌐╪▒╪»┘å ┘à┘å┘ê█î ┘╛█î┘à╪º█î╪┤</string>
+    <string name="acc_edit">┘ê█î╪▒╪º█î╪┤</string>
+    <string name="acc_delete">╪¡╪░┘ü</string>
+    <string name="acc_save">╪░╪«█î╪▒┘ç</string>
+    <string name="acc_update_subscriptions">╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪º╪┤╪¬╪▒╪º┌⌐ΓÇî┘ç╪º</string>
+    <string name="acc_per_app_proxy_information">╪º╪╖┘ä╪º╪╣╪º╪¬ ┘╛╪▒┘ê┌⌐╪│█î ╪¿┘ç ╪¬┘ü┌⌐█î┌⌐ ╪¿╪▒┘å╪º┘à┘ç</string>
+    <string name="permission_camera">╪»┘ê╪▒╪¿█î┘å</string>
+    <string name="permission_notification">╪º╪╣┘ä╪º┘å</string>
+    <string name="permission_local_network">╪┤╪¿┌⌐┘ç ┘à╪¡┘ä█î</string>
+    <string name="subscription_update_updating">╪»╪▒ ╪¡╪º┘ä ╪¿┘çΓÇî╪▒┘ê╪▓╪▒╪│╪º┘å█î ╪º╪┤╪¬╪▒╪º┌⌐: %1$s</string>
+    <string name="subscription_update_progress">╪»╪▒ ╪¡╪º┘ä ╪ó╪▓┘à╪º█î╪┤ %2$s: %1$s</string>
+    <string name="tasker_blurb_start">╪┤╪▒┘ê╪╣ %1$s</string>
+    <string name="tasker_blurb_stop">╪¬┘ê┘é┘ü %1$s</string>
+    <string name="connection_test_empty_message">╪¼╪▓╪ª█î╪º╪¬█î ╪»╪▒ ╪»╪│╪¬╪▒╪│ ┘å█î╪│╪¬</string>
+    <string name="value_unknown">┘å╪º╪┤┘å╪º╪«╪¬┘ç</string>
+    <string name="aether_lab_protocol">┘╛╪▒┘ê╪¬┌⌐┘ä</string>
+    <string name="aether_lab_transport">╪¡╪º┘à┘ä</string>
+    <string name="aether_lab_masque_sni">┘å╪º┘à ╪│╪▒┘ê╪▒ MASQUE (SNI)</string>
+    <string name="aether_lab_scan_mode">╪¡╪º┘ä╪¬ ╪º╪│┌⌐┘å</string>
+    <string name="aether_lab_obfuscation">┘à╪¿┘ç┘àΓÇî╪│╪º╪▓█î</string>
+    <string name="aether_lab_ip_version">┘å╪│╪«┘ç IP</string>
+    <string name="aether_lab_exit_final_mask">JSON ╪«╪º┘à finalMask ╪¿╪▒╪º█î exit-node╪î ┘é╪º┘ä╪¿: { FinalMaskObject }</string>
+    <string name="aether_exit_node_freedom">freedom (┘╛█î╪┤ΓÇî┘ü╪▒╪╢)</string>
     <string name="label_numbered">%1$s (%2$d)</string>
-    <string name="aether_hint_exit_node">هسته از راه خروجی این پروفایل به بیرون وصل می‌شود، مانند گامی از زنجیرهٔ پروکسی؛ finalMask، dialMode و tcpUserTimeout پایین فقط برای freedom است</string>
-    <string name="aether_exit_node_unusable">پروفایل exit-node «%1$s» خروجی نمی‌سازد؛ پروفایل دیگری یا freedom را انتخاب کنید</string>
-    <string name="aether_exit_node_ech_unusable">echOutbound پروفایل exit-node «%1$s» قابل استفاده نیست؛ آن را در همان پروفایل درست کنید، یا پروفایل دیگری یا freedom را انتخاب کنید</string>
-    <string name="toast_profile_name_not_found">هیچ پروفایلی با نام «%1$s» پیدا نشد</string>
-    <string name="toast_profile_name_duplicate">دو پروفایل با نام «%1$s» پیدا شد؛ لطفاً نام یکی را تغییر دهید</string>
-    <string name="toast_profile_no_server">پروفایل «%1$s» نشانی سرور ندارد، پس زنجیره پروکسی نمی‌تواند از آن بگذرد</string>
-    <string name="toast_profile_group_not_fallback">«%1$s» یک گروه خط مشی است، و گروه خط مشی نمی‌تواند خروجی پشتیبان باشد؛ پروفایل دیگری انتخاب کنید</string>
-    <string name="toast_profile_group_not_hop">«%1$s» یک گروه خط مشی است، پس زنجیره پروکسی نمی‌تواند از آن بگذرد؛ پروفایل دیگری انتخاب کنید</string>
-    <string name="toast_profile_chain_not_hop">«%1$s» یک زنجیره پروکسی است، پس زنجیره پروکسی دیگری نمی‌تواند از آن بگذرد؛ پروفایل دیگری انتخاب کنید</string>
-    <string name="toast_profile_custom_not_hop">«%1$s» یک کانفیگ سفارشی است، پس زنجیره پروکسی نمی‌تواند از آن بگذرد؛ پروفایل دیگری انتخاب کنید</string>
-    <string name="toast_profile_custom_not_fallback">«%1$s» یک کانفیگ سفارشی است، و کانفیگ سفارشی نمی‌تواند خروجی پشتیبان باشد؛ پروفایل دیگری انتخاب کنید</string>
-    <string name="aether_keys_hint_fragment">ClientHello درخواست‌های WARP API را تکه‌تکه می‌فرستد، برای شبکه‌هایی که نام API را فیلتر می‌کنند</string>
-    <string name="aether_lab_fragment">تکه‌تکه کردن ClientHello</string>
-    <string name="aether_lab_fragment_size">اندازه تکه‌ها (بایت)</string>
-    <string name="aether_lab_fragment_delay">تأخیر بین تکه‌ها (میلی‌ثانیه)</string>
-    <string name="aether_lab_wiw_outer">مسیر بیرونی</string>
-    <string name="aether_lab_wiw_inner">مسیر درونی</string>
-    <string name="aether_hint_endpoint">خالی بگذارید تا اسکن شود</string>
-    <string name="aether_hint_gool_peer">خالی بگذارید تا نشانی‌ای که WARP می‌دهد استفاده شود</string>
-    <string name="aether_action_scan">اسکن برای یافتن سرور</string>
-    <string name="aether_action_scanning">در حال اسکن…</string>
-    <string name="aether_scan_success">سرور پیدا شد</string>
-    <string name="aether_scan_failed">سروری پیدا نشد</string>
-    <string name="aether_invalid_endpoint">یک نشانی IP و پورت وارد کنید، یا نشانی را خالی بگذارید تا اسکن شود</string>
-    <string name="aether_invalid_hop">نشانی و پورت را با هم بنویسید، مثل 162.159.192.1:2408</string>
-    <string name="aether_same_hop">دو مسیر باید نشانی متفاوت داشته باشند</string>
-    <string name="aether_invalid_fragment">یک عدد یا بازه مثل 16-32 بنویسید: اندازه 1 تا 4096 بایت، تأخیر 0 تا 1000 میلی‌ثانیه</string>
-    <string name="aether_listen_port_taken">پورت %1$d، که هستهٔ Aether روی آن گوش می‌دهد، در اختیار یکی از inboundهای این پیکربندی است، مانند پورت پروکسی محلی یا پورتی که سه تا بالاتر از پورت شنود Aether است؛ پورت شنود Aether را در تنظیمات، یا پورت‌های فرمان را تغییر دهید</string>
-    <string name="aether_secondary_port_taken">یکی از inboundهای این پیکربندی همین حالا روی %1$d گوش می‌دهد، که سه تا بالاتر از پورت شنود Aether است و هستهٔ Aether از راه آن به بیرون وصل می‌شود؛ پورت شنود Aether را در تنظیمات تغییر دهید</string>
-    <string name="aether_listen_port_in_use">پورت %1$d، که هستهٔ Aether روی آن گوش می‌دهد، در اختیار برنامهٔ دیگری است؛ پورت شنود Aether را در تنظیمات، یا پورت‌های فرمان را تغییر دهید</string>
-    <string name="aether_secondary_port_in_use">پورت %1$d، که سه تا بالاتر از پورت شنود Aether است و Xray آن را باز می‌کند تا هستهٔ Aether از راه آن به بیرون وصل شود، در اختیار برنامهٔ دیگری است؛ پورت شنود Aether را در تنظیمات تغییر دهید</string>
-    <string name="aether_listen_port_invalid">فرمان Aether به هسته می‌گوید روی %1$d گوش دهد که پورت نیست (1 تا 65535)؛ پورت‌های فرمان را تغییر دهید</string>
-    <string name="aether_listen_address_invalid">فرمان Aether به %1$s نشانی‌ای می‌دهد که هسته نمی‌پذیرد؛ پس از آن یک نشانی IP و یک پورت بنویسید، مانند 127.0.0.1:20808</string>
-    <string name="aether_listen_address_unreachable">فرمان Aether به %1$s نشانی‌ای می‌دهد که برنامه به آن وصل نمی‌شود: برنامه از راه 127.0.0.1 به هسته وصل می‌شود؛ بنابراین پس از آن 127.0.0.1 (یا 0.0.0.0 برای همهٔ نشانی‌ها) و یک پورت بنویسید</string>
-    <string name="aether_listen_port_shared">فرمان Aether به هسته می‌گوید با دو شنونده روی %1$d گوش دهد (شنونده‌ای که فرمان نامی از آن نمی‌برد باز هم گوش می‌دهد: آنکه برنامه به آن وصل می‌شود روی پورت شنود Aether، و بقیه روی پورت پیش‌فرض هسته: 1819، 1820 یا 1821)؛ به هر شنونده پورت جداگانه‌ای بدهید</string>
-    <string name="aether_lab_psiphon">سایفون</string>
-    <string name="aether_lab_psiphon_mode">نحوه اتصال سایفون</string>
-    <string name="aether_lab_psiphon_cdn_ips">آی‌پی‌های CDN</string>
-    <string name="aether_lab_psiphon_cdn_sni">نام سرورهای CDN (SNI)</string>
-    <string name="aether_hint_psiphon_list">با کاما جدا کنید؛ خالی بگذارید تا فهرست داخلی استفاده شود</string>
-    <string name="aether_lab_psiphon_region">کشور خروجی</string>
-    <string name="aether_psiphon_region_any">هر کشوری</string>
-    <string name="aether_lab_psiphon_bundled_list">شروع از فهرست سرورهای همراه برنامه</string>
-    <string name="aether_hint_psiphon_bundled_list">روشن: سایفون بی‌درنگ سرورهای psiphon_servers.dat را امتحان می‌کند و فهرست تازه را فقط وقتی می‌گیرد که آن‌ها کار نکنند. خاموش: پیش از نخستین اتصال فهرست تازه را می‌گیرد، پس فهرست باید در دسترس باشد، مثلاً از پشت WARP</string>
-    <string name="aether_action_clear_psiphon">پاک کردن داده‌های سایفون</string>
-    <string name="aether_hint_clear_psiphon">سرورهایی که سایفون یاد گرفته و فهرست‌هایی که گرفته فراموش می‌شوند. شروع بعدی دوباره از فهرست همراه برنامه است، یا اگر گزینهٔ بالا خاموش باشد، از یک دریافت تازه</string>
-    <string name="aether_log_psiphon_cleared">داده‌های سایفون پاک شد</string>
-    <string name="aether_log_psiphon_clear_failed">داده‌های سایفون پاک نشد</string>
-    <string name="aether_psiphon_clear_blocked">پیش از پاک کردن داده‌های سایفون، اتصال Aether را قطع کنید؛ اتصال فعلی از آن‌ها استفاده می‌کند</string>
-    <string name="aether_psiphon_unavailable">این نسخه کلاینت سایفون را ندارد؛ پروفایلی که از سایفون استفاده کند نمی‌تواند وصل شود</string>
-    <string name="aether_psiphon_needs_masque">حالت «اول سایفون، بعد WARP» فقط با پروتکل MASQUE کار می‌کند</string>
-    <string name="aether_next_port_taken">با تور یا سایفون در مسیر، هسته پورت‌های بعد از پورت شنود Aether را هم استفاده می‌کند و هیچ‌کدام نمی‌تواند پورت پروکسی محلی برنامه باشد؛ پورت شنود Aether را در تنظیمات تغییر دهید</string>
-    <string name="aether_lab_tor">تور (Tor)</string>
-    <string name="aether_lab_tor_bridges">پل‌ها</string>
-    <string name="aether_lab_tor_bridge_lines">خط‌های پل</string>
-    <string name="aether_hint_tor_bridge_lines">هر خط یک پل، مانند torrc: obfs4 1.2.3.4:443 FINGERPRINT cert=… iat-mode=0</string>
-    <string name="aether_tor_transports_unavailable">این نسخه انتقال‌های اتصال‌پذیر (pluggable transport) را ندارد، پس پل‌های تور قابل استفاده نیستند؛ تور فقط جایی وصل می‌شود که مسدود نباشد</string>
-    <string name="aether_tor_needs_masque">حالت «اول تور، بعد WARP» فقط با پروتکل MASQUE کار می‌کند</string>
-    <string name="aether_tor_psiphon_conflict">تور و سایفون فقط به این شکل با هم کار می‌کنند: یکی درون تونل و دیگری دور آن</string>
-    <string name="aether_tor_bridges_missing">دست‌کم یک خط پل بنویسید، یا تنظیم دیگری برای پل‌ها انتخاب کنید</string>
+    <string name="aether_hint_exit_node">┘ç╪│╪¬┘ç ╪º╪▓ ╪▒╪º┘ç ╪«╪▒┘ê╪¼█î ╪º█î┘å ┘╛╪▒┘ê┘ü╪º█î┘ä ╪¿┘ç ╪¿█î╪▒┘ê┘å ┘ê╪╡┘ä ┘à█îΓÇî╪┤┘ê╪»╪î ┘à╪º┘å┘å╪» ┌»╪º┘à█î ╪º╪▓ ╪▓┘å╪¼█î╪▒┘ç┘ö ┘╛╪▒┘ê┌⌐╪│█î╪¢ finalMask╪î dialMode ┘ê tcpUserTimeout ┘╛╪º█î█î┘å ┘ü┘é╪╖ ╪¿╪▒╪º█î freedom ╪º╪│╪¬</string>
+    <string name="aether_exit_node_unusable">┘╛╪▒┘ê┘ü╪º█î┘ä exit-node ┬½%1$s┬╗ ╪«╪▒┘ê╪¼█î ┘å┘à█îΓÇî╪│╪º╪▓╪»╪¢ ┘╛╪▒┘ê┘ü╪º█î┘ä ╪»█î┌»╪▒█î █î╪º freedom ╪▒╪º ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
+    <string name="aether_exit_node_ech_unusable">echOutbound ┘╛╪▒┘ê┘ü╪º█î┘ä exit-node ┬½%1$s┬╗ ┘é╪º╪¿┘ä ╪º╪│╪¬┘ü╪º╪»┘ç ┘å█î╪│╪¬╪¢ ╪ó┘å ╪▒╪º ╪»╪▒ ┘ç┘à╪º┘å ┘╛╪▒┘ê┘ü╪º█î┘ä ╪»╪▒╪│╪¬ ┌⌐┘å█î╪»╪î █î╪º ┘╛╪▒┘ê┘ü╪º█î┘ä ╪»█î┌»╪▒█î █î╪º freedom ╪▒╪º ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
+    <string name="toast_profile_name_not_found">┘ç█î┌å ┘╛╪▒┘ê┘ü╪º█î┘ä█î ╪¿╪º ┘å╪º┘à ┬½%1$s┬╗ ┘╛█î╪»╪º ┘å╪┤╪»</string>
+    <string name="toast_profile_name_duplicate">╪»┘ê ┘╛╪▒┘ê┘ü╪º█î┘ä ╪¿╪º ┘å╪º┘à ┬½%1$s┬╗ ┘╛█î╪»╪º ╪┤╪»╪¢ ┘ä╪╖┘ü╪º┘ï ┘å╪º┘à █î┌⌐█î ╪▒╪º ╪¬╪║█î█î╪▒ ╪»┘ç█î╪»</string>
+    <string name="toast_profile_no_server">┘╛╪▒┘ê┘ü╪º█î┘ä ┬½%1$s┬╗ ┘å╪┤╪º┘å█î ╪│╪▒┘ê╪▒ ┘å╪»╪º╪▒╪»╪î ┘╛╪│ ╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒┘ê┌⌐╪│█î ┘å┘à█îΓÇî╪¬┘ê╪º┘å╪» ╪º╪▓ ╪ó┘å ╪¿┌»╪░╪▒╪»</string>
+    <string name="toast_profile_group_not_fallback">┬½%1$s┬╗ █î┌⌐ ┌»╪▒┘ê┘ç ╪«╪╖ ┘à╪┤█î ╪º╪│╪¬╪î ┘ê ┌»╪▒┘ê┘ç ╪«╪╖ ┘à╪┤█î ┘å┘à█îΓÇî╪¬┘ê╪º┘å╪» ╪«╪▒┘ê╪¼█î ┘╛╪┤╪¬█î╪¿╪º┘å ╪¿╪º╪┤╪»╪¢ ┘╛╪▒┘ê┘ü╪º█î┘ä ╪»█î┌»╪▒█î ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
+    <string name="toast_profile_group_not_hop">┬½%1$s┬╗ █î┌⌐ ┌»╪▒┘ê┘ç ╪«╪╖ ┘à╪┤█î ╪º╪│╪¬╪î ┘╛╪│ ╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒┘ê┌⌐╪│█î ┘å┘à█îΓÇî╪¬┘ê╪º┘å╪» ╪º╪▓ ╪ó┘å ╪¿┌»╪░╪▒╪»╪¢ ┘╛╪▒┘ê┘ü╪º█î┘ä ╪»█î┌»╪▒█î ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
+    <string name="toast_profile_chain_not_hop">┬½%1$s┬╗ █î┌⌐ ╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒┘ê┌⌐╪│█î ╪º╪│╪¬╪î ┘╛╪│ ╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒┘ê┌⌐╪│█î ╪»█î┌»╪▒█î ┘å┘à█îΓÇî╪¬┘ê╪º┘å╪» ╪º╪▓ ╪ó┘å ╪¿┌»╪░╪▒╪»╪¢ ┘╛╪▒┘ê┘ü╪º█î┘ä ╪»█î┌»╪▒█î ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
+    <string name="toast_profile_custom_not_hop">┬½%1$s┬╗ █î┌⌐ ┌⌐╪º┘å┘ü█î┌» ╪│┘ü╪º╪▒╪┤█î ╪º╪│╪¬╪î ┘╛╪│ ╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒┘ê┌⌐╪│█î ┘å┘à█îΓÇî╪¬┘ê╪º┘å╪» ╪º╪▓ ╪ó┘å ╪¿┌»╪░╪▒╪»╪¢ ┘╛╪▒┘ê┘ü╪º█î┘ä ╪»█î┌»╪▒█î ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
+    <string name="toast_profile_custom_not_fallback">┬½%1$s┬╗ █î┌⌐ ┌⌐╪º┘å┘ü█î┌» ╪│┘ü╪º╪▒╪┤█î ╪º╪│╪¬╪î ┘ê ┌⌐╪º┘å┘ü█î┌» ╪│┘ü╪º╪▒╪┤█î ┘å┘à█îΓÇî╪¬┘ê╪º┘å╪» ╪«╪▒┘ê╪¼█î ┘╛╪┤╪¬█î╪¿╪º┘å ╪¿╪º╪┤╪»╪¢ ┘╛╪▒┘ê┘ü╪º█î┘ä ╪»█î┌»╪▒█î ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
+    <string name="aether_keys_hint_fragment">ClientHello ╪»╪▒╪«┘ê╪º╪│╪¬ΓÇî┘ç╪º█î WARP API ╪▒╪º ╪¬┌⌐┘çΓÇî╪¬┌⌐┘ç ┘à█îΓÇî┘ü╪▒╪│╪¬╪»╪î ╪¿╪▒╪º█î ╪┤╪¿┌⌐┘çΓÇî┘ç╪º█î█î ┌⌐┘ç ┘å╪º┘à API ╪▒╪º ┘ü█î┘ä╪¬╪▒ ┘à█îΓÇî┌⌐┘å┘å╪»</string>
+    <string name="aether_lab_fragment">╪¬┌⌐┘çΓÇî╪¬┌⌐┘ç ┌⌐╪▒╪»┘å ClientHello</string>
+    <string name="aether_lab_fragment_size">╪º┘å╪»╪º╪▓┘ç ╪¬┌⌐┘çΓÇî┘ç╪º (╪¿╪º█î╪¬)</string>
+    <string name="aether_lab_fragment_delay">╪¬╪ú╪«█î╪▒ ╪¿█î┘å ╪¬┌⌐┘çΓÇî┘ç╪º (┘à█î┘ä█îΓÇî╪½╪º┘å█î┘ç)</string>
+    <string name="aether_lab_wiw_outer">┘à╪│█î╪▒ ╪¿█î╪▒┘ê┘å█î</string>
+    <string name="aether_lab_wiw_inner">┘à╪│█î╪▒ ╪»╪▒┘ê┘å█î</string>
+    <string name="aether_hint_endpoint">╪«╪º┘ä█î ╪¿┌»╪░╪º╪▒█î╪» ╪¬╪º ╪º╪│┌⌐┘å ╪┤┘ê╪»</string>
+    <string name="aether_hint_gool_peer">╪«╪º┘ä█î ╪¿┌»╪░╪º╪▒█î╪» ╪¬╪º ┘å╪┤╪º┘å█îΓÇî╪º█î ┌⌐┘ç WARP ┘à█îΓÇî╪»┘ç╪» ╪º╪│╪¬┘ü╪º╪»┘ç ╪┤┘ê╪»</string>
+    <string name="aether_action_scan">╪º╪│┌⌐┘å ╪¿╪▒╪º█î █î╪º┘ü╪¬┘å ╪│╪▒┘ê╪▒</string>
+    <string name="aether_action_scanning">╪»╪▒ ╪¡╪º┘ä ╪º╪│┌⌐┘åΓÇª</string>
+    <string name="aether_scan_success">╪│╪▒┘ê╪▒ ┘╛█î╪»╪º ╪┤╪»</string>
+    <string name="aether_scan_failed">╪│╪▒┘ê╪▒█î ┘╛█î╪»╪º ┘å╪┤╪»</string>
+    <string name="aether_invalid_endpoint">█î┌⌐ ┘å╪┤╪º┘å█î IP ┘ê ┘╛┘ê╪▒╪¬ ┘ê╪º╪▒╪» ┌⌐┘å█î╪»╪î █î╪º ┘å╪┤╪º┘å█î ╪▒╪º ╪«╪º┘ä█î ╪¿┌»╪░╪º╪▒█î╪» ╪¬╪º ╪º╪│┌⌐┘å ╪┤┘ê╪»</string>
+    <string name="aether_invalid_hop">┘å╪┤╪º┘å█î ┘ê ┘╛┘ê╪▒╪¬ ╪▒╪º ╪¿╪º ┘ç┘à ╪¿┘å┘ê█î╪│█î╪»╪î ┘à╪½┘ä 162.159.192.1:2408</string>
+    <string name="aether_same_hop">╪»┘ê ┘à╪│█î╪▒ ╪¿╪º█î╪» ┘å╪┤╪º┘å█î ┘à╪¬┘ü╪º┘ê╪¬ ╪»╪º╪┤╪¬┘ç ╪¿╪º╪┤┘å╪»</string>
+    <string name="aether_invalid_fragment">█î┌⌐ ╪╣╪»╪» █î╪º ╪¿╪º╪▓┘ç ┘à╪½┘ä 16-32 ╪¿┘å┘ê█î╪│█î╪»: ╪º┘å╪»╪º╪▓┘ç 1 ╪¬╪º 4096 ╪¿╪º█î╪¬╪î ╪¬╪ú╪«█î╪▒ 0 ╪¬╪º 1000 ┘à█î┘ä█îΓÇî╪½╪º┘å█î┘ç</string>
+    <string name="aether_listen_port_taken">┘╛┘ê╪▒╪¬ %1$d╪î ┌⌐┘ç ┘ç╪│╪¬┘ç┘ö Aether ╪▒┘ê█î ╪ó┘å ┌»┘ê╪┤ ┘à█îΓÇî╪»┘ç╪»╪î ╪»╪▒ ╪º╪«╪¬█î╪º╪▒ █î┌⌐█î ╪º╪▓ inbound┘ç╪º█î ╪º█î┘å ┘╛█î┌⌐╪▒╪¿┘å╪»█î ╪º╪│╪¬╪î ┘à╪º┘å┘å╪» ┘╛┘ê╪▒╪¬ ┘╛╪▒┘ê┌⌐╪│█î ┘à╪¡┘ä█î █î╪º ┘╛┘ê╪▒╪¬█î ┌⌐┘ç ╪│┘ç ╪¬╪º ╪¿╪º┘ä╪º╪¬╪▒ ╪º╪▓ ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ╪º╪│╪¬╪¢ ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ╪▒╪º ╪»╪▒ ╪¬┘å╪╕█î┘à╪º╪¬╪î █î╪º ┘╛┘ê╪▒╪¬ΓÇî┘ç╪º█î ┘ü╪▒┘à╪º┘å ╪▒╪º ╪¬╪║█î█î╪▒ ╪»┘ç█î╪»</string>
+    <string name="aether_secondary_port_taken">█î┌⌐█î ╪º╪▓ inbound┘ç╪º█î ╪º█î┘å ┘╛█î┌⌐╪▒╪¿┘å╪»█î ┘ç┘à█î┘å ╪¡╪º┘ä╪º ╪▒┘ê█î %1$d ┌»┘ê╪┤ ┘à█îΓÇî╪»┘ç╪»╪î ┌⌐┘ç ╪│┘ç ╪¬╪º ╪¿╪º┘ä╪º╪¬╪▒ ╪º╪▓ ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ╪º╪│╪¬ ┘ê ┘ç╪│╪¬┘ç┘ö Aether ╪º╪▓ ╪▒╪º┘ç ╪ó┘å ╪¿┘ç ╪¿█î╪▒┘ê┘å ┘ê╪╡┘ä ┘à█îΓÇî╪┤┘ê╪»╪¢ ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ╪▒╪º ╪»╪▒ ╪¬┘å╪╕█î┘à╪º╪¬ ╪¬╪║█î█î╪▒ ╪»┘ç█î╪»</string>
+    <string name="aether_listen_port_in_use">┘╛┘ê╪▒╪¬ %1$d╪î ┌⌐┘ç ┘ç╪│╪¬┘ç┘ö Aether ╪▒┘ê█î ╪ó┘å ┌»┘ê╪┤ ┘à█îΓÇî╪»┘ç╪»╪î ╪»╪▒ ╪º╪«╪¬█î╪º╪▒ ╪¿╪▒┘å╪º┘à┘ç┘ö ╪»█î┌»╪▒█î ╪º╪│╪¬╪¢ ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ╪▒╪º ╪»╪▒ ╪¬┘å╪╕█î┘à╪º╪¬╪î █î╪º ┘╛┘ê╪▒╪¬ΓÇî┘ç╪º█î ┘ü╪▒┘à╪º┘å ╪▒╪º ╪¬╪║█î█î╪▒ ╪»┘ç█î╪»</string>
+    <string name="aether_secondary_port_in_use">┘╛┘ê╪▒╪¬ %1$d╪î ┌⌐┘ç ╪│┘ç ╪¬╪º ╪¿╪º┘ä╪º╪¬╪▒ ╪º╪▓ ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ╪º╪│╪¬ ┘ê Xray ╪ó┘å ╪▒╪º ╪¿╪º╪▓ ┘à█îΓÇî┌⌐┘å╪» ╪¬╪º ┘ç╪│╪¬┘ç┘ö Aether ╪º╪▓ ╪▒╪º┘ç ╪ó┘å ╪¿┘ç ╪¿█î╪▒┘ê┘å ┘ê╪╡┘ä ╪┤┘ê╪»╪î ╪»╪▒ ╪º╪«╪¬█î╪º╪▒ ╪¿╪▒┘å╪º┘à┘ç┘ö ╪»█î┌»╪▒█î ╪º╪│╪¬╪¢ ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ╪▒╪º ╪»╪▒ ╪¬┘å╪╕█î┘à╪º╪¬ ╪¬╪║█î█î╪▒ ╪»┘ç█î╪»</string>
+    <string name="aether_listen_port_invalid">┘ü╪▒┘à╪º┘å Aether ╪¿┘ç ┘ç╪│╪¬┘ç ┘à█îΓÇî┌»┘ê█î╪» ╪▒┘ê█î %1$d ┌»┘ê╪┤ ╪»┘ç╪» ┌⌐┘ç ┘╛┘ê╪▒╪¬ ┘å█î╪│╪¬ (1 ╪¬╪º 65535)╪¢ ┘╛┘ê╪▒╪¬ΓÇî┘ç╪º█î ┘ü╪▒┘à╪º┘å ╪▒╪º ╪¬╪║█î█î╪▒ ╪»┘ç█î╪»</string>
+    <string name="aether_listen_address_invalid">┘ü╪▒┘à╪º┘å Aether ╪¿┘ç %1$s ┘å╪┤╪º┘å█îΓÇî╪º█î ┘à█îΓÇî╪»┘ç╪» ┌⌐┘ç ┘ç╪│╪¬┘ç ┘å┘à█îΓÇî┘╛╪░█î╪▒╪»╪¢ ┘╛╪│ ╪º╪▓ ╪ó┘å █î┌⌐ ┘å╪┤╪º┘å█î IP ┘ê █î┌⌐ ┘╛┘ê╪▒╪¬ ╪¿┘å┘ê█î╪│█î╪»╪î ┘à╪º┘å┘å╪» 127.0.0.1:20808</string>
+    <string name="aether_listen_address_unreachable">┘ü╪▒┘à╪º┘å Aether ╪¿┘ç %1$s ┘å╪┤╪º┘å█îΓÇî╪º█î ┘à█îΓÇî╪»┘ç╪» ┌⌐┘ç ╪¿╪▒┘å╪º┘à┘ç ╪¿┘ç ╪ó┘å ┘ê╪╡┘ä ┘å┘à█îΓÇî╪┤┘ê╪»: ╪¿╪▒┘å╪º┘à┘ç ╪º╪▓ ╪▒╪º┘ç 127.0.0.1 ╪¿┘ç ┘ç╪│╪¬┘ç ┘ê╪╡┘ä ┘à█îΓÇî╪┤┘ê╪»╪¢ ╪¿┘å╪º╪¿╪▒╪º█î┘å ┘╛╪│ ╪º╪▓ ╪ó┘å 127.0.0.1 (█î╪º 0.0.0.0 ╪¿╪▒╪º█î ┘ç┘à┘ç┘ö ┘å╪┤╪º┘å█îΓÇî┘ç╪º) ┘ê █î┌⌐ ┘╛┘ê╪▒╪¬ ╪¿┘å┘ê█î╪│█î╪»</string>
+    <string name="aether_listen_port_shared">┘ü╪▒┘à╪º┘å Aether ╪¿┘ç ┘ç╪│╪¬┘ç ┘à█îΓÇî┌»┘ê█î╪» ╪¿╪º ╪»┘ê ╪┤┘å┘ê┘å╪»┘ç ╪▒┘ê█î %1$d ┌»┘ê╪┤ ╪»┘ç╪» (╪┤┘å┘ê┘å╪»┘çΓÇî╪º█î ┌⌐┘ç ┘ü╪▒┘à╪º┘å ┘å╪º┘à█î ╪º╪▓ ╪ó┘å ┘å┘à█îΓÇî╪¿╪▒╪» ╪¿╪º╪▓ ┘ç┘à ┌»┘ê╪┤ ┘à█îΓÇî╪»┘ç╪»: ╪ó┘å┌⌐┘ç ╪¿╪▒┘å╪º┘à┘ç ╪¿┘ç ╪ó┘å ┘ê╪╡┘ä ┘à█îΓÇî╪┤┘ê╪» ╪▒┘ê█î ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether╪î ┘ê ╪¿┘é█î┘ç ╪▒┘ê█î ┘╛┘ê╪▒╪¬ ┘╛█î╪┤ΓÇî┘ü╪▒╪╢ ┘ç╪│╪¬┘ç: 1819╪î 1820 █î╪º 1821)╪¢ ╪¿┘ç ┘ç╪▒ ╪┤┘å┘ê┘å╪»┘ç ┘╛┘ê╪▒╪¬ ╪¼╪»╪º┌»╪º┘å┘çΓÇî╪º█î ╪¿╪»┘ç█î╪»</string>
+    <string name="aether_lab_psiphon">╪│╪º█î┘ü┘ê┘å</string>
+    <string name="aether_lab_psiphon_mode">┘å╪¡┘ê┘ç ╪º╪¬╪╡╪º┘ä ╪│╪º█î┘ü┘ê┘å</string>
+    <string name="aether_lab_psiphon_cdn_ips">╪ó█îΓÇî┘╛█îΓÇî┘ç╪º█î CDN</string>
+    <string name="aether_lab_psiphon_cdn_sni">┘å╪º┘à ╪│╪▒┘ê╪▒┘ç╪º█î CDN (SNI)</string>
+    <string name="aether_hint_psiphon_list">╪¿╪º ┌⌐╪º┘à╪º ╪¼╪»╪º ┌⌐┘å█î╪»╪¢ ╪«╪º┘ä█î ╪¿┌»╪░╪º╪▒█î╪» ╪¬╪º ┘ü┘ç╪▒╪│╪¬ ╪»╪º╪«┘ä█î ╪º╪│╪¬┘ü╪º╪»┘ç ╪┤┘ê╪»</string>
+    <string name="aether_lab_psiphon_region">┌⌐╪┤┘ê╪▒ ╪«╪▒┘ê╪¼█î</string>
+    <string name="aether_psiphon_region_any">┘ç╪▒ ┌⌐╪┤┘ê╪▒█î</string>
+    <string name="aether_lab_psiphon_bundled_list">╪┤╪▒┘ê╪╣ ╪º╪▓ ┘ü┘ç╪▒╪│╪¬ ╪│╪▒┘ê╪▒┘ç╪º█î ┘ç┘à╪▒╪º┘ç ╪¿╪▒┘å╪º┘à┘ç</string>
+    <string name="aether_hint_psiphon_bundled_list">╪▒┘ê╪┤┘å: ╪│╪º█î┘ü┘ê┘å ╪¿█îΓÇî╪»╪▒┘å┌» ╪│╪▒┘ê╪▒┘ç╪º█î psiphon_servers.dat ╪▒╪º ╪º┘à╪¬╪¡╪º┘å ┘à█îΓÇî┌⌐┘å╪» ┘ê ┘ü┘ç╪▒╪│╪¬ ╪¬╪º╪▓┘ç ╪▒╪º ┘ü┘é╪╖ ┘ê┘é╪¬█î ┘à█îΓÇî┌»█î╪▒╪» ┌⌐┘ç ╪ó┘åΓÇî┘ç╪º ┌⌐╪º╪▒ ┘å┌⌐┘å┘å╪». ╪«╪º┘à┘ê╪┤: ┘╛█î╪┤ ╪º╪▓ ┘å╪«╪│╪¬█î┘å ╪º╪¬╪╡╪º┘ä ┘ü┘ç╪▒╪│╪¬ ╪¬╪º╪▓┘ç ╪▒╪º ┘à█îΓÇî┌»█î╪▒╪»╪î ┘╛╪│ ┘ü┘ç╪▒╪│╪¬ ╪¿╪º█î╪» ╪»╪▒ ╪»╪│╪¬╪▒╪│ ╪¿╪º╪┤╪»╪î ┘à╪½┘ä╪º┘ï ╪º╪▓ ┘╛╪┤╪¬ WARP</string>
+    <string name="aether_action_clear_psiphon">┘╛╪º┌⌐ ┌⌐╪▒╪»┘å ╪»╪º╪»┘çΓÇî┘ç╪º█î ╪│╪º█î┘ü┘ê┘å</string>
+    <string name="aether_hint_clear_psiphon">╪│╪▒┘ê╪▒┘ç╪º█î█î ┌⌐┘ç ╪│╪º█î┘ü┘ê┘å █î╪º╪» ┌»╪▒┘ü╪¬┘ç ┘ê ┘ü┘ç╪▒╪│╪¬ΓÇî┘ç╪º█î█î ┌⌐┘ç ┌»╪▒┘ü╪¬┘ç ┘ü╪▒╪º┘à┘ê╪┤ ┘à█îΓÇî╪┤┘ê┘å╪». ╪┤╪▒┘ê╪╣ ╪¿╪╣╪»█î ╪»┘ê╪¿╪º╪▒┘ç ╪º╪▓ ┘ü┘ç╪▒╪│╪¬ ┘ç┘à╪▒╪º┘ç ╪¿╪▒┘å╪º┘à┘ç ╪º╪│╪¬╪î █î╪º ╪º┌»╪▒ ┌»╪▓█î┘å┘ç┘ö ╪¿╪º┘ä╪º ╪«╪º┘à┘ê╪┤ ╪¿╪º╪┤╪»╪î ╪º╪▓ █î┌⌐ ╪»╪▒█î╪º┘ü╪¬ ╪¬╪º╪▓┘ç</string>
+    <string name="aether_log_psiphon_cleared">╪»╪º╪»┘çΓÇî┘ç╪º█î ╪│╪º█î┘ü┘ê┘å ┘╛╪º┌⌐ ╪┤╪»</string>
+    <string name="aether_log_psiphon_clear_failed">╪»╪º╪»┘çΓÇî┘ç╪º█î ╪│╪º█î┘ü┘ê┘å ┘╛╪º┌⌐ ┘å╪┤╪»</string>
+    <string name="aether_psiphon_clear_blocked">┘╛█î╪┤ ╪º╪▓ ┘╛╪º┌⌐ ┌⌐╪▒╪»┘å ╪»╪º╪»┘çΓÇî┘ç╪º█î ╪│╪º█î┘ü┘ê┘å╪î ╪º╪¬╪╡╪º┘ä Aether ╪▒╪º ┘é╪╖╪╣ ┌⌐┘å█î╪»╪¢ ╪º╪¬╪╡╪º┘ä ┘ü╪╣┘ä█î ╪º╪▓ ╪ó┘åΓÇî┘ç╪º ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî┌⌐┘å╪»</string>
+    <string name="aether_psiphon_unavailable">╪º█î┘å ┘å╪│╪«┘ç ┌⌐┘ä╪º█î┘å╪¬ ╪│╪º█î┘ü┘ê┘å ╪▒╪º ┘å╪»╪º╪▒╪»╪¢ ┘╛╪▒┘ê┘ü╪º█î┘ä█î ┌⌐┘ç ╪º╪▓ ╪│╪º█î┘ü┘ê┘å ╪º╪│╪¬┘ü╪º╪»┘ç ┌⌐┘å╪» ┘å┘à█îΓÇî╪¬┘ê╪º┘å╪» ┘ê╪╡┘ä ╪┤┘ê╪»</string>
+    <string name="aether_psiphon_needs_masque">╪¡╪º┘ä╪¬ ┬½╪º┘ê┘ä ╪│╪º█î┘ü┘ê┘å╪î ╪¿╪╣╪» WARP┬╗ ┘ü┘é╪╖ ╪¿╪º ┘╛╪▒┘ê╪¬┌⌐┘ä MASQUE ┌⌐╪º╪▒ ┘à█îΓÇî┌⌐┘å╪»</string>
+    <string name="aether_next_port_taken">╪¿╪º ╪¬┘ê╪▒ █î╪º ╪│╪º█î┘ü┘ê┘å ╪»╪▒ ┘à╪│█î╪▒╪î ┘ç╪│╪¬┘ç ┘╛┘ê╪▒╪¬ΓÇî┘ç╪º█î ╪¿╪╣╪» ╪º╪▓ ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ╪▒╪º ┘ç┘à ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî┌⌐┘å╪» ┘ê ┘ç█î┌åΓÇî┌⌐╪»╪º┘à ┘å┘à█îΓÇî╪¬┘ê╪º┘å╪» ┘╛┘ê╪▒╪¬ ┘╛╪▒┘ê┌⌐╪│█î ┘à╪¡┘ä█î ╪¿╪▒┘å╪º┘à┘ç ╪¿╪º╪┤╪»╪¢ ┘╛┘ê╪▒╪¬ ╪┤┘å┘ê╪» Aether ╪▒╪º ╪»╪▒ ╪¬┘å╪╕█î┘à╪º╪¬ ╪¬╪║█î█î╪▒ ╪»┘ç█î╪»</string>
+    <string name="aether_lab_tor">╪¬┘ê╪▒ (Tor)</string>
+    <string name="aether_lab_tor_bridges">┘╛┘äΓÇî┘ç╪º</string>
+    <string name="aether_lab_tor_bridge_lines">╪«╪╖ΓÇî┘ç╪º█î ┘╛┘ä</string>
+    <string name="aether_hint_tor_bridge_lines">┘ç╪▒ ╪«╪╖ █î┌⌐ ┘╛┘ä╪î ┘à╪º┘å┘å╪» torrc: obfs4 1.2.3.4:443 FINGERPRINT cert=ΓÇª iat-mode=0</string>
+    <string name="aether_tor_transports_unavailable">╪º█î┘å ┘å╪│╪«┘ç ╪º┘å╪¬┘é╪º┘äΓÇî┘ç╪º█î ╪º╪¬╪╡╪º┘äΓÇî┘╛╪░█î╪▒ (pluggable transport) ╪▒╪º ┘å╪»╪º╪▒╪»╪î ┘╛╪│ ┘╛┘äΓÇî┘ç╪º█î ╪¬┘ê╪▒ ┘é╪º╪¿┘ä ╪º╪│╪¬┘ü╪º╪»┘ç ┘å█î╪│╪¬┘å╪»╪¢ ╪¬┘ê╪▒ ┘ü┘é╪╖ ╪¼╪º█î█î ┘ê╪╡┘ä ┘à█îΓÇî╪┤┘ê╪» ┌⌐┘ç ┘à╪│╪»┘ê╪» ┘å╪¿╪º╪┤╪»</string>
+    <string name="aether_tor_needs_masque">╪¡╪º┘ä╪¬ ┬½╪º┘ê┘ä ╪¬┘ê╪▒╪î ╪¿╪╣╪» WARP┬╗ ┘ü┘é╪╖ ╪¿╪º ┘╛╪▒┘ê╪¬┌⌐┘ä MASQUE ┌⌐╪º╪▒ ┘à█îΓÇî┌⌐┘å╪»</string>
+    <string name="aether_tor_psiphon_conflict">╪¬┘ê╪▒ ┘ê ╪│╪º█î┘ü┘ê┘å ┘ü┘é╪╖ ╪¿┘ç ╪º█î┘å ╪┤┌⌐┘ä ╪¿╪º ┘ç┘à ┌⌐╪º╪▒ ┘à█îΓÇî┌⌐┘å┘å╪»: █î┌⌐█î ╪»╪▒┘ê┘å ╪¬┘ê┘å┘ä ┘ê ╪»█î┌»╪▒█î ╪»┘ê╪▒ ╪ó┘å</string>
+    <string name="aether_tor_bridges_missing">╪»╪│╪¬ΓÇî┌⌐┘à █î┌⌐ ╪«╪╖ ┘╛┘ä ╪¿┘å┘ê█î╪│█î╪»╪î █î╪º ╪¬┘å╪╕█î┘à ╪»█î┌»╪▒█î ╪¿╪▒╪º█î ┘╛┘äΓÇî┘ç╪º ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
     <string name="aether_lab_ech">Encrypted Client Hello (ECH)</string>
-    <string name="aether_hint_ech">نام سرور را در دست‌دهی MASQUE پنهان می‌کند؛ بدون کلید قابل استفاده، Aether وصل نمی‌شود</string>
-    <string name="aether_lab_ech_dns">DNS برای ECH</string>
-    <string name="aether_lab_ech_domain">دامنه‌ی ECH</string>
-    <string name="aether_invalid_ech_dns">DNS برای ECH باید udp://IP، tcp://IP یا نشانی https:// یک سرور DNS-over-HTTPS باشد</string>
-    <string name="aether_invalid_ech_domain">دامنه‌ی ECH باید نام دامنه باشد، مانند cloudflare-ech.com</string>
-    <string name="aether_invalid_masque_sni">نام سرور MASQUE (SNI) باید نام دامنه باشد، مانند www.cloudflare.com</string>
-    <string name="aether_lab_dns">DNS درون تونل</string>
-    <string name="aether_hint_dns">با کاما جدا کنید؛ خالی بگذارید تا 1.1.1.1 و 1.0.0.1 استفاده شود</string>
-    <string name="aether_invalid_dns">نشانی‌های DNS مانند 1.1.1.1 یا 10.0.0.1:5353 را با کاما جدا بنویسید</string>
-    <string name="aether_lab_exit_loc">کشور خروجی تونل</string>
-    <string name="aether_hint_exit_loc">DE,SE فقط همان‌ها را مجاز می‌کند؛ !IR,RU آن‌ها را رد می‌کند؛ خالی یعنی هر کشوری</string>
-    <string name="aether_invalid_exit_loc">کدهای دوحرفی کشور را با کاما جدا بنویسید، با ! در ابتدا برای رد کردن</string>
-    <string name="aether_lab_tor_relays">منبع پل‌ها</string>
-    <string name="aether_lab_other_settings">تنظیمات دیگر</string>
-    <string name="aether_lab_command">فرمان Aether</string>
-    <string name="aether_command_custom">دستی ویرایش شده: این فرمان همان‌طور که نوشته شده اجرا می‌شود و تنظیمات بالا اعمال نمی‌شوند، به‌جز تنظیمات Xray-core</string>
-    <string name="aether_action_use_settings">استفاده از تنظیمات</string>
-    <string name="aether_invalid_command">فرمان باید آرگومان‌های هسته Aether را داشته باشد و پورت گوش‌دادن پس از --bind بیاید</string>
-    <string name="aether_unsupported_abi">هسته Aether برای این دستگاه در دسترس نیست</string>
-    <string name="aether_core_stopped">هسته Aether متوقف شده است</string>
-    <string name="aether_core_stopped_no_ech_key">هسته Aether متوقف شد: ECH روشن است ولی هیچ کلید ECH قابل استفاده‌ای پیدا نشد. بدون آن، نام سرور به‌صورت آشکار فرستاده می‌شد.</string>
-    <string name="aether_core_stopped_chain_ended">تور یا سایفون درون تونل Aether از کار افتاد، پس اتصال متوقف شد: %1$s</string>
-    <string name="aether_core_connecting">هسته Aether هنوز در حال اتصال است</string>
-    <string name="menu_item_import_config_manually_aether">افزودن دستی کانفیگ Aether</string>
-    <string name="aether_action_renew_key">دریافت کلیدهای جدید WARP…</string>
-    <string name="aether_action_renewing_key">در حال دریافت کلیدهای جدید WARP…</string>
-    <string name="aether_log_title">لاگ</string>
-    <string name="aether_log_empty">نتیجه اسکن‌ها و وضعیت کلید WARP اینجا نمایش داده می‌شود</string>
-    <string name="aether_log_scan_started">در حال اسکن برای یافتن سرور…</string>
-    <string name="aether_log_scan_found">پیدا شد: %1$s</string>
-    <string name="aether_log_scan_found_hops">مسیر بیرونی %1$s و مسیر درونی %2$s پیدا شد</string>
-    <string name="aether_log_scan_cancelled">اسکن لغو شد</string>
-    <string name="aether_log_key_renewing">در حال ثبت کلیدهای جدید WARP؛ کلیدهای فعلی تا آماده شدن همه کلیدهای جدید سر جای خود می‌مانند…</string>
-    <string name="aether_log_key_renewed">کلیدهای جدید WARP جایگزین شدند و از اتصال بعدی استفاده می‌شوند</string>
-    <string name="aether_log_key_renew_failed">ثبت کلیدهای جدید WARP ناموفق بود؛ کلیدهای فعلی حفظ شد</string>
-    <string name="aether_log_key_renew_cancelled">دریافت کلیدهای جدید WARP لغو شد</string>
-    <string name="aether_log_masque_key_ready">کلید MASQUE: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
-    <string name="aether_log_masque_key_missing">کلید MASQUE: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
-    <string name="aether_log_wireguard_key_ready">کلید WireGuard: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
-    <string name="aether_log_wireguard_key_missing">کلید WireGuard: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
-    <string name="aether_log_outer_key_ready">کلید مسیر بیرونی: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
-    <string name="aether_log_outer_key_missing">کلید مسیر بیرونی: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
-    <string name="aether_log_inner_key_ready">کلید مسیر درونی: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
-    <string name="aether_log_inner_key_missing">کلید مسیر درونی: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
-    <string name="aether_log_wireguard_inner_key_ready">کلید مسیر درونی WireGuard: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
-    <string name="aether_log_wireguard_inner_key_missing">کلید مسیر درونی WireGuard: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
-    <string name="aether_log_masque_inner_key_ready">کلید مسیر درونی MASQUE: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
-    <string name="aether_log_masque_inner_key_missing">کلید مسیر درونی MASQUE: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
-    <string name="aether_log_gool_key_ready">کلید WireGuard over MASQUE: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
-    <string name="aether_log_gool_key_missing">کلید WireGuard over MASQUE: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
-    <string name="aether_renew_blocked">پیش از دریافت این کلیدها، اتصال Aether را قطع کنید؛ اتصال فعلی از آن‌ها استفاده می‌کند</string>
-    <string name="aether_action_get_keys">دریافت کلیدهای جدید WARP</string>
-    <string name="aether_keys_lab_kind">دریافت کلید جدید برای</string>
-    <string name="aether_keys_kind_all">همه</string>
-    <string name="aether_keys_lab_enroll_address">نشانی API</string>
-    <string name="aether_keys_hint_ech">نام سرور را در درخواست‌های WARP API پنهان می‌کند؛ بدون کلید ECH قابل استفاده، هیچ کلید WARP درخواست نمی‌شود</string>
-    <string name="aether_lab_fingerprint">اثرانگشت</string>
-    <string name="aether_keys_invalid_enroll_address">نشانی API باید یک نشانی IP یا نام دامنه باشد، با پورت یا بدون آن، مثل 188.114.97.6:443 یا [2606:4700::1]:8443</string>
-    <string name="aether_keys_lab_api_sni">نام سرور API (SNI)</string>
-    <string name="aether_keys_lab_api_host">میزبان API</string>
-    <string name="aether_keys_hint_enroll_address">خالی بگذارید تا نشانی نام سرور API استفاده شود</string>
-    <string name="aether_keys_hint_api_sni">خالی بگذارید تا میزبان API استفاده شود</string>
-    <string name="aether_keys_hint_api_host">خالی بگذارید تا api.devices.cloudflare.com استفاده شود؛ اگر پاسخی ندهد و نام سرور هم خالی باشد، api.cloudflareclient.com استفاده می‌شود. Cloudflare نام سروری را که با میزبان فرق داشته باشد نمی‌پذیرد</string>
-    <string name="aether_keys_invalid_api_sni">نام سرور API باید نام دامنه باشد، مانند api.devices.cloudflare.com</string>
-    <string name="aether_keys_invalid_api_host">میزبان API باید نام دامنه باشد، مانند api.devices.cloudflare.com</string>
-    <string name="aether_keys_invalid_command">فرمان باید کلید ثبت کند: --register و پس از آن all، wg، masque، mim، gool-classic (WARP-in-WARP) یا gool (WireGuard over MASQUE)</string>
-    <string name="aether_keys_log_empty">خروجی هسته و کلیدهای WARP اینجا نمایش داده می‌شود</string>
-    <string name="aether_scan_blocked">پیش از اسکن، اتصال Aether را قطع کنید؛ اسکن یک تونل دوم با کلید اتصال فعلی باز می‌کند</string>
-    <string name="aether_keys_missing">کلید WARP لازم را ندارید؛ لطفاً اول آن را دریافت کنید</string>
-    <string name="aether_action_save_anyway">با این حال ذخیره کن</string>
-    <string name="aether_action_scan_anyway">با این حال اسکن کن</string>
-    <string name="aether_chain_one_profile">یک زنجیره پروکسی فقط می‌تواند یک پروفایل Aether داشته باشد</string>
-    <string name="aether_exit_node_name_taken">در مسیریابی اینجا از پروفایلی با نام exit-node استفاده شده، و exit-node نام outbound ـی است که هستهٔ Aether از راه آن به بیرون وصل می‌شود؛ نام آن پروفایل را تغییر دهید</string>
-    <string name="aether_chain_hop_missing">گامی که پروفایل Aether این زنجیرهٔ پروکسی از راه آن به بیرون وصل می‌شود ساخته نشد، و هستهٔ Aether بدون آن به اینترنت می‌رسید</string>
-    <string name="config_main_outbound_missing">پروفایل انتخاب‌شده ساخته نشد، و همهٔ ترافیک بدون آن مستقیم به اینترنت می‌رسید؛ تنظیماتش را بررسی کنید</string>
-    <string name="config_routing_target_unbuilt">پروفایل «%1$s» که یک قانون مسیریابی ترافیک را به آن می‌فرستد ساخته نشد؛ آن را درست کنید، یا قانون‌هایی را که از آن استفاده می‌کنند خاموش کنید</string>
-    <string name="config_group_fallback_unbuilt">پروفایل «%1$s» که خروجی پشتیبان یک گروه خط مشی است ساخته نشد؛ آن را درست کنید، یا خروجی پشتیبان دیگری برای گروه انتخاب کنید</string>
-    <string name="aether_config_single_profile">یک پیکربندی فقط می‌تواند از یک پروفایل Aether استفاده کند</string>
-    <string name="aether_config_two_exits">اینجا یک هستهٔ Aether باید از دو راه به بیرون وصل شود: همان تونل هم به‌تنهایی و هم پشت یک گام زنجیرهٔ پروکسی، یا پشت دو گام متفاوت، یا با دو تنظیم متفاوت exit-node به کار رفته است</string>
-    <string name="aether_custom_no_outbound">هیچ خروجی SOCKS در پیکربندی به %1$s:%2$d وصل نمی‌شود؛ فرمان Aether همان‌جا گوش می‌دهد</string>
-    <string name="aether_custom_exit_node_selected">یک balancer یا observatory در این پیکربندی outbound هایی را برمی‌گزیند که تگشان با %1$s شروع می‌شود، و exit-node هم جزو آن‌هاست، همان outbound ـی که هستهٔ Aether از راه آن به بیرون وصل می‌شود؛ آن selector را تغییر دهید</string>
-    <string name="aether_custom_invalid_command">aetherCommand باید خط فرمان هسته Aether به صورت متن باشد و نشانی گوش‌دادن آن پس از --bind بیاید: %1$s</string>
-    <string name="title_aether_core">هسته Aether</string>
-    <string name="summary_aether_core">کلاینت WARP ساخته CluvexStudio که با مجوز AGPL-3.0 همراه برنامه است. برای دیدن کد منبع ضربه بزنید.</string>
+    <string name="aether_hint_ech">┘å╪º┘à ╪│╪▒┘ê╪▒ ╪▒╪º ╪»╪▒ ╪»╪│╪¬ΓÇî╪»┘ç█î MASQUE ┘╛┘å┘ç╪º┘å ┘à█îΓÇî┌⌐┘å╪»╪¢ ╪¿╪»┘ê┘å ┌⌐┘ä█î╪» ┘é╪º╪¿┘ä ╪º╪│╪¬┘ü╪º╪»┘ç╪î Aether ┘ê╪╡┘ä ┘å┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_lab_ech_dns">DNS ╪¿╪▒╪º█î ECH</string>
+    <string name="aether_lab_ech_domain">╪»╪º┘à┘å┘çΓÇî█î ECH</string>
+    <string name="aether_invalid_ech_dns">DNS ╪¿╪▒╪º█î ECH ╪¿╪º█î╪» udp://IP╪î tcp://IP █î╪º ┘å╪┤╪º┘å█î https:// █î┌⌐ ╪│╪▒┘ê╪▒ DNS-over-HTTPS ╪¿╪º╪┤╪»</string>
+    <string name="aether_invalid_ech_domain">╪»╪º┘à┘å┘çΓÇî█î ECH ╪¿╪º█î╪» ┘å╪º┘à ╪»╪º┘à┘å┘ç ╪¿╪º╪┤╪»╪î ┘à╪º┘å┘å╪» cloudflare-ech.com</string>
+    <string name="aether_invalid_masque_sni">┘å╪º┘à ╪│╪▒┘ê╪▒ MASQUE (SNI) ╪¿╪º█î╪» ┘å╪º┘à ╪»╪º┘à┘å┘ç ╪¿╪º╪┤╪»╪î ┘à╪º┘å┘å╪» www.cloudflare.com</string>
+    <string name="aether_lab_dns">DNS ╪»╪▒┘ê┘å ╪¬┘ê┘å┘ä</string>
+    <string name="aether_hint_dns">╪¿╪º ┌⌐╪º┘à╪º ╪¼╪»╪º ┌⌐┘å█î╪»╪¢ ╪«╪º┘ä█î ╪¿┌»╪░╪º╪▒█î╪» ╪¬╪º 1.1.1.1 ┘ê 1.0.0.1 ╪º╪│╪¬┘ü╪º╪»┘ç ╪┤┘ê╪»</string>
+    <string name="aether_invalid_dns">┘å╪┤╪º┘å█îΓÇî┘ç╪º█î DNS ┘à╪º┘å┘å╪» 1.1.1.1 █î╪º 10.0.0.1:5353 ╪▒╪º ╪¿╪º ┌⌐╪º┘à╪º ╪¼╪»╪º ╪¿┘å┘ê█î╪│█î╪»</string>
+    <string name="aether_lab_exit_loc">┌⌐╪┤┘ê╪▒ ╪«╪▒┘ê╪¼█î ╪¬┘ê┘å┘ä</string>
+    <string name="aether_hint_exit_loc">DE,SE ┘ü┘é╪╖ ┘ç┘à╪º┘åΓÇî┘ç╪º ╪▒╪º ┘à╪¼╪º╪▓ ┘à█îΓÇî┌⌐┘å╪»╪¢ !IR,RU ╪ó┘åΓÇî┘ç╪º ╪▒╪º ╪▒╪» ┘à█îΓÇî┌⌐┘å╪»╪¢ ╪«╪º┘ä█î █î╪╣┘å█î ┘ç╪▒ ┌⌐╪┤┘ê╪▒█î</string>
+    <string name="aether_invalid_exit_loc">┌⌐╪»┘ç╪º█î ╪»┘ê╪¡╪▒┘ü█î ┌⌐╪┤┘ê╪▒ ╪▒╪º ╪¿╪º ┌⌐╪º┘à╪º ╪¼╪»╪º ╪¿┘å┘ê█î╪│█î╪»╪î ╪¿╪º ! ╪»╪▒ ╪º╪¿╪¬╪»╪º ╪¿╪▒╪º█î ╪▒╪» ┌⌐╪▒╪»┘å</string>
+    <string name="aether_lab_tor_relays">┘à┘å╪¿╪╣ ┘╛┘äΓÇî┘ç╪º</string>
+    <string name="aether_lab_other_settings">╪¬┘å╪╕█î┘à╪º╪¬ ╪»█î┌»╪▒</string>
+    <string name="aether_lab_command">┘ü╪▒┘à╪º┘å Aether</string>
+    <string name="aether_command_custom">╪»╪│╪¬█î ┘ê█î╪▒╪º█î╪┤ ╪┤╪»┘ç: ╪º█î┘å ┘ü╪▒┘à╪º┘å ┘ç┘à╪º┘åΓÇî╪╖┘ê╪▒ ┌⌐┘ç ┘å┘ê╪┤╪¬┘ç ╪┤╪»┘ç ╪º╪¼╪▒╪º ┘à█îΓÇî╪┤┘ê╪» ┘ê ╪¬┘å╪╕█î┘à╪º╪¬ ╪¿╪º┘ä╪º ╪º╪╣┘à╪º┘ä ┘å┘à█îΓÇî╪┤┘ê┘å╪»╪î ╪¿┘çΓÇî╪¼╪▓ ╪¬┘å╪╕█î┘à╪º╪¬ Xray-core</string>
+    <string name="aether_action_use_settings">╪º╪│╪¬┘ü╪º╪»┘ç ╪º╪▓ ╪¬┘å╪╕█î┘à╪º╪¬</string>
+    <string name="aether_invalid_command">┘ü╪▒┘à╪º┘å ╪¿╪º█î╪» ╪ó╪▒┌»┘ê┘à╪º┘åΓÇî┘ç╪º█î ┘ç╪│╪¬┘ç Aether ╪▒╪º ╪»╪º╪┤╪¬┘ç ╪¿╪º╪┤╪» ┘ê ┘╛┘ê╪▒╪¬ ┌»┘ê╪┤ΓÇî╪»╪º╪»┘å ┘╛╪│ ╪º╪▓ --bind ╪¿█î╪º█î╪»</string>
+    <string name="aether_unsupported_abi">┘ç╪│╪¬┘ç Aether ╪¿╪▒╪º█î ╪º█î┘å ╪»╪│╪¬┌»╪º┘ç ╪»╪▒ ╪»╪│╪¬╪▒╪│ ┘å█î╪│╪¬</string>
+    <string name="aether_core_stopped">┘ç╪│╪¬┘ç Aether ┘à╪¬┘ê┘é┘ü ╪┤╪»┘ç ╪º╪│╪¬</string>
+    <string name="aether_core_stopped_no_ech_key">┘ç╪│╪¬┘ç Aether ┘à╪¬┘ê┘é┘ü ╪┤╪»: ECH ╪▒┘ê╪┤┘å ╪º╪│╪¬ ┘ê┘ä█î ┘ç█î┌å ┌⌐┘ä█î╪» ECH ┘é╪º╪¿┘ä ╪º╪│╪¬┘ü╪º╪»┘çΓÇî╪º█î ┘╛█î╪»╪º ┘å╪┤╪». ╪¿╪»┘ê┘å ╪ó┘å╪î ┘å╪º┘à ╪│╪▒┘ê╪▒ ╪¿┘çΓÇî╪╡┘ê╪▒╪¬ ╪ó╪┤┌⌐╪º╪▒ ┘ü╪▒╪│╪¬╪º╪»┘ç ┘à█îΓÇî╪┤╪».</string>
+    <string name="aether_core_stopped_chain_ended">╪¬┘ê╪▒ █î╪º ╪│╪º█î┘ü┘ê┘å ╪»╪▒┘ê┘å ╪¬┘ê┘å┘ä Aether ╪º╪▓ ┌⌐╪º╪▒ ╪º┘ü╪¬╪º╪»╪î ┘╛╪│ ╪º╪¬╪╡╪º┘ä ┘à╪¬┘ê┘é┘ü ╪┤╪»: %1$s</string>
+    <string name="aether_core_connecting">┘ç╪│╪¬┘ç Aether ┘ç┘å┘ê╪▓ ╪»╪▒ ╪¡╪º┘ä ╪º╪¬╪╡╪º┘ä ╪º╪│╪¬</string>
+    <string name="menu_item_import_config_manually_aether">╪º┘ü╪▓┘ê╪»┘å ╪»╪│╪¬█î ┌⌐╪º┘å┘ü█î┌» Aether</string>
+    <string name="aether_action_renew_key">╪»╪▒█î╪º┘ü╪¬ ┌⌐┘ä█î╪»┘ç╪º█î ╪¼╪»█î╪» WARPΓÇª</string>
+    <string name="aether_action_renewing_key">╪»╪▒ ╪¡╪º┘ä ╪»╪▒█î╪º┘ü╪¬ ┌⌐┘ä█î╪»┘ç╪º█î ╪¼╪»█î╪» WARPΓÇª</string>
+    <string name="aether_log_title">┘ä╪º┌»</string>
+    <string name="aether_log_empty">┘å╪¬█î╪¼┘ç ╪º╪│┌⌐┘åΓÇî┘ç╪º ┘ê ┘ê╪╢╪╣█î╪¬ ┌⌐┘ä█î╪» WARP ╪º█î┘å╪¼╪º ┘å┘à╪º█î╪┤ ╪»╪º╪»┘ç ┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_log_scan_started">╪»╪▒ ╪¡╪º┘ä ╪º╪│┌⌐┘å ╪¿╪▒╪º█î █î╪º┘ü╪¬┘å ╪│╪▒┘ê╪▒ΓÇª</string>
+    <string name="aether_log_scan_found">┘╛█î╪»╪º ╪┤╪»: %1$s</string>
+    <string name="aether_log_scan_found_hops">┘à╪│█î╪▒ ╪¿█î╪▒┘ê┘å█î %1$s ┘ê ┘à╪│█î╪▒ ╪»╪▒┘ê┘å█î %2$s ┘╛█î╪»╪º ╪┤╪»</string>
+    <string name="aether_log_scan_cancelled">╪º╪│┌⌐┘å ┘ä╪║┘ê ╪┤╪»</string>
+    <string name="aether_log_key_renewing">╪»╪▒ ╪¡╪º┘ä ╪½╪¿╪¬ ┌⌐┘ä█î╪»┘ç╪º█î ╪¼╪»█î╪» WARP╪¢ ┌⌐┘ä█î╪»┘ç╪º█î ┘ü╪╣┘ä█î ╪¬╪º ╪ó┘à╪º╪»┘ç ╪┤╪»┘å ┘ç┘à┘ç ┌⌐┘ä█î╪»┘ç╪º█î ╪¼╪»█î╪» ╪│╪▒ ╪¼╪º█î ╪«┘ê╪» ┘à█îΓÇî┘à╪º┘å┘å╪»ΓÇª</string>
+    <string name="aether_log_key_renewed">┌⌐┘ä█î╪»┘ç╪º█î ╪¼╪»█î╪» WARP ╪¼╪º█î┌»╪▓█î┘å ╪┤╪»┘å╪» ┘ê ╪º╪▓ ╪º╪¬╪╡╪º┘ä ╪¿╪╣╪»█î ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî╪┤┘ê┘å╪»</string>
+    <string name="aether_log_key_renew_failed">╪½╪¿╪¬ ┌⌐┘ä█î╪»┘ç╪º█î ╪¼╪»█î╪» WARP ┘å╪º┘à┘ê┘ü┘é ╪¿┘ê╪»╪¢ ┌⌐┘ä█î╪»┘ç╪º█î ┘ü╪╣┘ä█î ╪¡┘ü╪╕ ╪┤╪»</string>
+    <string name="aether_log_key_renew_cancelled">╪»╪▒█î╪º┘ü╪¬ ┌⌐┘ä█î╪»┘ç╪º█î ╪¼╪»█î╪» WARP ┘ä╪║┘ê ╪┤╪»</string>
+    <string name="aether_log_masque_key_ready">┌⌐┘ä█î╪» MASQUE: ╪»╪│╪¬┌»╪º┘ç %1$s╪î IPv4 %2$s╪î IPv6 %3$s</string>
+    <string name="aether_log_masque_key_missing">┌⌐┘ä█î╪» MASQUE: ┘ç┘å┘ê╪▓ ╪½╪¿╪¬ ┘å╪┤╪»┘ç╪¢ ╪»╪▒ ╪º┘ê┘ä█î┘å ╪º╪│┌⌐┘å █î╪º ╪º╪¬╪╡╪º┘ä ╪½╪¿╪¬ ┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_log_wireguard_key_ready">┌⌐┘ä█î╪» WireGuard: ╪»╪│╪¬┌»╪º┘ç %1$s╪î IPv4 %2$s╪î IPv6 %3$s</string>
+    <string name="aether_log_wireguard_key_missing">┌⌐┘ä█î╪» WireGuard: ┘ç┘å┘ê╪▓ ╪½╪¿╪¬ ┘å╪┤╪»┘ç╪¢ ╪»╪▒ ╪º┘ê┘ä█î┘å ╪º╪│┌⌐┘å █î╪º ╪º╪¬╪╡╪º┘ä ╪½╪¿╪¬ ┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_log_outer_key_ready">┌⌐┘ä█î╪» ┘à╪│█î╪▒ ╪¿█î╪▒┘ê┘å█î: ╪»╪│╪¬┌»╪º┘ç %1$s╪î IPv4 %2$s╪î IPv6 %3$s</string>
+    <string name="aether_log_outer_key_missing">┌⌐┘ä█î╪» ┘à╪│█î╪▒ ╪¿█î╪▒┘ê┘å█î: ┘ç┘å┘ê╪▓ ╪½╪¿╪¬ ┘å╪┤╪»┘ç╪¢ ╪»╪▒ ╪º┘ê┘ä█î┘å ╪º╪│┌⌐┘å █î╪º ╪º╪¬╪╡╪º┘ä ╪½╪¿╪¬ ┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_log_inner_key_ready">┌⌐┘ä█î╪» ┘à╪│█î╪▒ ╪»╪▒┘ê┘å█î: ╪»╪│╪¬┌»╪º┘ç %1$s╪î IPv4 %2$s╪î IPv6 %3$s</string>
+    <string name="aether_log_inner_key_missing">┌⌐┘ä█î╪» ┘à╪│█î╪▒ ╪»╪▒┘ê┘å█î: ┘ç┘å┘ê╪▓ ╪½╪¿╪¬ ┘å╪┤╪»┘ç╪¢ ╪»╪▒ ╪º┘ê┘ä█î┘å ╪º╪│┌⌐┘å █î╪º ╪º╪¬╪╡╪º┘ä ╪½╪¿╪¬ ┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_log_wireguard_inner_key_ready">┌⌐┘ä█î╪» ┘à╪│█î╪▒ ╪»╪▒┘ê┘å█î WireGuard: ╪»╪│╪¬┌»╪º┘ç %1$s╪î IPv4 %2$s╪î IPv6 %3$s</string>
+    <string name="aether_log_wireguard_inner_key_missing">┌⌐┘ä█î╪» ┘à╪│█î╪▒ ╪»╪▒┘ê┘å█î WireGuard: ┘ç┘å┘ê╪▓ ╪½╪¿╪¬ ┘å╪┤╪»┘ç╪¢ ╪»╪▒ ╪º┘ê┘ä█î┘å ╪º╪│┌⌐┘å █î╪º ╪º╪¬╪╡╪º┘ä ╪½╪¿╪¬ ┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_log_masque_inner_key_ready">┌⌐┘ä█î╪» ┘à╪│█î╪▒ ╪»╪▒┘ê┘å█î MASQUE: ╪»╪│╪¬┌»╪º┘ç %1$s╪î IPv4 %2$s╪î IPv6 %3$s</string>
+    <string name="aether_log_masque_inner_key_missing">┌⌐┘ä█î╪» ┘à╪│█î╪▒ ╪»╪▒┘ê┘å█î MASQUE: ┘ç┘å┘ê╪▓ ╪½╪¿╪¬ ┘å╪┤╪»┘ç╪¢ ╪»╪▒ ╪º┘ê┘ä█î┘å ╪º╪│┌⌐┘å █î╪º ╪º╪¬╪╡╪º┘ä ╪½╪¿╪¬ ┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_log_gool_key_ready">┌⌐┘ä█î╪» WireGuard over MASQUE: ╪»╪│╪¬┌»╪º┘ç %1$s╪î IPv4 %2$s╪î IPv6 %3$s</string>
+    <string name="aether_log_gool_key_missing">┌⌐┘ä█î╪» WireGuard over MASQUE: ┘ç┘å┘ê╪▓ ╪½╪¿╪¬ ┘å╪┤╪»┘ç╪¢ ╪»╪▒ ╪º┘ê┘ä█î┘å ╪º╪│┌⌐┘å █î╪º ╪º╪¬╪╡╪º┘ä ╪½╪¿╪¬ ┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_renew_blocked">┘╛█î╪┤ ╪º╪▓ ╪»╪▒█î╪º┘ü╪¬ ╪º█î┘å ┌⌐┘ä█î╪»┘ç╪º╪î ╪º╪¬╪╡╪º┘ä Aether ╪▒╪º ┘é╪╖╪╣ ┌⌐┘å█î╪»╪¢ ╪º╪¬╪╡╪º┘ä ┘ü╪╣┘ä█î ╪º╪▓ ╪ó┘åΓÇî┘ç╪º ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî┌⌐┘å╪»</string>
+    <string name="aether_action_get_keys">╪»╪▒█î╪º┘ü╪¬ ┌⌐┘ä█î╪»┘ç╪º█î ╪¼╪»█î╪» WARP</string>
+    <string name="aether_keys_lab_kind">╪»╪▒█î╪º┘ü╪¬ ┌⌐┘ä█î╪» ╪¼╪»█î╪» ╪¿╪▒╪º█î</string>
+    <string name="aether_keys_kind_all">┘ç┘à┘ç</string>
+    <string name="aether_keys_lab_enroll_address">┘å╪┤╪º┘å█î API</string>
+    <string name="aether_keys_hint_ech">┘å╪º┘à ╪│╪▒┘ê╪▒ ╪▒╪º ╪»╪▒ ╪»╪▒╪«┘ê╪º╪│╪¬ΓÇî┘ç╪º█î WARP API ┘╛┘å┘ç╪º┘å ┘à█îΓÇî┌⌐┘å╪»╪¢ ╪¿╪»┘ê┘å ┌⌐┘ä█î╪» ECH ┘é╪º╪¿┘ä ╪º╪│╪¬┘ü╪º╪»┘ç╪î ┘ç█î┌å ┌⌐┘ä█î╪» WARP ╪»╪▒╪«┘ê╪º╪│╪¬ ┘å┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_lab_fingerprint">╪º╪½╪▒╪º┘å┌»╪┤╪¬</string>
+    <string name="aether_keys_invalid_enroll_address">┘å╪┤╪º┘å█î API ╪¿╪º█î╪» █î┌⌐ ┘å╪┤╪º┘å█î IP █î╪º ┘å╪º┘à ╪»╪º┘à┘å┘ç ╪¿╪º╪┤╪»╪î ╪¿╪º ┘╛┘ê╪▒╪¬ █î╪º ╪¿╪»┘ê┘å ╪ó┘å╪î ┘à╪½┘ä 188.114.97.6:443 █î╪º [2606:4700::1]:8443</string>
+    <string name="aether_keys_lab_api_sni">┘å╪º┘à ╪│╪▒┘ê╪▒ API (SNI)</string>
+    <string name="aether_keys_lab_api_host">┘à█î╪▓╪¿╪º┘å API</string>
+    <string name="aether_keys_hint_enroll_address">╪«╪º┘ä█î ╪¿┌»╪░╪º╪▒█î╪» ╪¬╪º ┘å╪┤╪º┘å█î ┘å╪º┘à ╪│╪▒┘ê╪▒ API ╪º╪│╪¬┘ü╪º╪»┘ç ╪┤┘ê╪»</string>
+    <string name="aether_keys_hint_api_sni">╪«╪º┘ä█î ╪¿┌»╪░╪º╪▒█î╪» ╪¬╪º ┘à█î╪▓╪¿╪º┘å API ╪º╪│╪¬┘ü╪º╪»┘ç ╪┤┘ê╪»</string>
+    <string name="aether_keys_hint_api_host">╪«╪º┘ä█î ╪¿┌»╪░╪º╪▒█î╪» ╪¬╪º api.devices.cloudflare.com ╪º╪│╪¬┘ü╪º╪»┘ç ╪┤┘ê╪»╪¢ ╪º┌»╪▒ ┘╛╪º╪│╪«█î ┘å╪»┘ç╪» ┘ê ┘å╪º┘à ╪│╪▒┘ê╪▒ ┘ç┘à ╪«╪º┘ä█î ╪¿╪º╪┤╪»╪î api.cloudflareclient.com ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî╪┤┘ê╪». Cloudflare ┘å╪º┘à ╪│╪▒┘ê╪▒█î ╪▒╪º ┌⌐┘ç ╪¿╪º ┘à█î╪▓╪¿╪º┘å ┘ü╪▒┘é ╪»╪º╪┤╪¬┘ç ╪¿╪º╪┤╪» ┘å┘à█îΓÇî┘╛╪░█î╪▒╪»</string>
+    <string name="aether_keys_invalid_api_sni">┘å╪º┘à ╪│╪▒┘ê╪▒ API ╪¿╪º█î╪» ┘å╪º┘à ╪»╪º┘à┘å┘ç ╪¿╪º╪┤╪»╪î ┘à╪º┘å┘å╪» api.devices.cloudflare.com</string>
+    <string name="aether_keys_invalid_api_host">┘à█î╪▓╪¿╪º┘å API ╪¿╪º█î╪» ┘å╪º┘à ╪»╪º┘à┘å┘ç ╪¿╪º╪┤╪»╪î ┘à╪º┘å┘å╪» api.devices.cloudflare.com</string>
+    <string name="aether_keys_invalid_command">┘ü╪▒┘à╪º┘å ╪¿╪º█î╪» ┌⌐┘ä█î╪» ╪½╪¿╪¬ ┌⌐┘å╪»: --register ┘ê ┘╛╪│ ╪º╪▓ ╪ó┘å all╪î wg╪î masque╪î mim╪î gool-classic (WARP-in-WARP) █î╪º gool (WireGuard over MASQUE)</string>
+    <string name="aether_keys_log_empty">╪«╪▒┘ê╪¼█î ┘ç╪│╪¬┘ç ┘ê ┌⌐┘ä█î╪»┘ç╪º█î WARP ╪º█î┘å╪¼╪º ┘å┘à╪º█î╪┤ ╪»╪º╪»┘ç ┘à█îΓÇî╪┤┘ê╪»</string>
+    <string name="aether_scan_blocked">┘╛█î╪┤ ╪º╪▓ ╪º╪│┌⌐┘å╪î ╪º╪¬╪╡╪º┘ä Aether ╪▒╪º ┘é╪╖╪╣ ┌⌐┘å█î╪»╪¢ ╪º╪│┌⌐┘å █î┌⌐ ╪¬┘ê┘å┘ä ╪»┘ê┘à ╪¿╪º ┌⌐┘ä█î╪» ╪º╪¬╪╡╪º┘ä ┘ü╪╣┘ä█î ╪¿╪º╪▓ ┘à█îΓÇî┌⌐┘å╪»</string>
+    <string name="aether_keys_missing">┌⌐┘ä█î╪» WARP ┘ä╪º╪▓┘à ╪▒╪º ┘å╪»╪º╪▒█î╪»╪¢ ┘ä╪╖┘ü╪º┘ï ╪º┘ê┘ä ╪ó┘å ╪▒╪º ╪»╪▒█î╪º┘ü╪¬ ┌⌐┘å█î╪»</string>
+    <string name="aether_action_save_anyway">╪¿╪º ╪º█î┘å ╪¡╪º┘ä ╪░╪«█î╪▒┘ç ┌⌐┘å</string>
+    <string name="aether_action_scan_anyway">╪¿╪º ╪º█î┘å ╪¡╪º┘ä ╪º╪│┌⌐┘å ┌⌐┘å</string>
+    <string name="aether_chain_one_profile">█î┌⌐ ╪▓┘å╪¼█î╪▒┘ç ┘╛╪▒┘ê┌⌐╪│█î ┘ü┘é╪╖ ┘à█îΓÇî╪¬┘ê╪º┘å╪» █î┌⌐ ┘╛╪▒┘ê┘ü╪º█î┘ä Aether ╪»╪º╪┤╪¬┘ç ╪¿╪º╪┤╪»</string>
+    <string name="aether_exit_node_name_taken">╪»╪▒ ┘à╪│█î╪▒█î╪º╪¿█î ╪º█î┘å╪¼╪º ╪º╪▓ ┘╛╪▒┘ê┘ü╪º█î┘ä█î ╪¿╪º ┘å╪º┘à exit-node ╪º╪│╪¬┘ü╪º╪»┘ç ╪┤╪»┘ç╪î ┘ê exit-node ┘å╪º┘à outbound ┘Ç█î ╪º╪│╪¬ ┌⌐┘ç ┘ç╪│╪¬┘ç┘ö Aether ╪º╪▓ ╪▒╪º┘ç ╪ó┘å ╪¿┘ç ╪¿█î╪▒┘ê┘å ┘ê╪╡┘ä ┘à█îΓÇî╪┤┘ê╪»╪¢ ┘å╪º┘à ╪ó┘å ┘╛╪▒┘ê┘ü╪º█î┘ä ╪▒╪º ╪¬╪║█î█î╪▒ ╪»┘ç█î╪»</string>
+    <string name="aether_chain_hop_missing">┌»╪º┘à█î ┌⌐┘ç ┘╛╪▒┘ê┘ü╪º█î┘ä Aether ╪º█î┘å ╪▓┘å╪¼█î╪▒┘ç┘ö ┘╛╪▒┘ê┌⌐╪│█î ╪º╪▓ ╪▒╪º┘ç ╪ó┘å ╪¿┘ç ╪¿█î╪▒┘ê┘å ┘ê╪╡┘ä ┘à█îΓÇî╪┤┘ê╪» ╪│╪º╪«╪¬┘ç ┘å╪┤╪»╪î ┘ê ┘ç╪│╪¬┘ç┘ö Aether ╪¿╪»┘ê┘å ╪ó┘å ╪¿┘ç ╪º█î┘å╪¬╪▒┘å╪¬ ┘à█îΓÇî╪▒╪│█î╪»</string>
+    <string name="config_main_outbound_missing">┘╛╪▒┘ê┘ü╪º█î┘ä ╪º┘å╪¬╪«╪º╪¿ΓÇî╪┤╪»┘ç ╪│╪º╪«╪¬┘ç ┘å╪┤╪»╪î ┘ê ┘ç┘à┘ç┘ö ╪¬╪▒╪º┘ü█î┌⌐ ╪¿╪»┘ê┘å ╪ó┘å ┘à╪│╪¬┘é█î┘à ╪¿┘ç ╪º█î┘å╪¬╪▒┘å╪¬ ┘à█îΓÇî╪▒╪│█î╪»╪¢ ╪¬┘å╪╕█î┘à╪º╪¬╪┤ ╪▒╪º ╪¿╪▒╪▒╪│█î ┌⌐┘å█î╪»</string>
+    <string name="config_routing_target_unbuilt">┘╛╪▒┘ê┘ü╪º█î┘ä ┬½%1$s┬╗ ┌⌐┘ç █î┌⌐ ┘é╪º┘å┘ê┘å ┘à╪│█î╪▒█î╪º╪¿█î ╪¬╪▒╪º┘ü█î┌⌐ ╪▒╪º ╪¿┘ç ╪ó┘å ┘à█îΓÇî┘ü╪▒╪│╪¬╪» ╪│╪º╪«╪¬┘ç ┘å╪┤╪»╪¢ ╪ó┘å ╪▒╪º ╪»╪▒╪│╪¬ ┌⌐┘å█î╪»╪î █î╪º ┘é╪º┘å┘ê┘åΓÇî┘ç╪º█î█î ╪▒╪º ┌⌐┘ç ╪º╪▓ ╪ó┘å ╪º╪│╪¬┘ü╪º╪»┘ç ┘à█îΓÇî┌⌐┘å┘å╪» ╪«╪º┘à┘ê╪┤ ┌⌐┘å█î╪»</string>
+    <string name="config_group_fallback_unbuilt">┘╛╪▒┘ê┘ü╪º█î┘ä ┬½%1$s┬╗ ┌⌐┘ç ╪«╪▒┘ê╪¼█î ┘╛╪┤╪¬█î╪¿╪º┘å █î┌⌐ ┌»╪▒┘ê┘ç ╪«╪╖ ┘à╪┤█î ╪º╪│╪¬ ╪│╪º╪«╪¬┘ç ┘å╪┤╪»╪¢ ╪ó┘å ╪▒╪º ╪»╪▒╪│╪¬ ┌⌐┘å█î╪»╪î █î╪º ╪«╪▒┘ê╪¼█î ┘╛╪┤╪¬█î╪¿╪º┘å ╪»█î┌»╪▒█î ╪¿╪▒╪º█î ┌»╪▒┘ê┘ç ╪º┘å╪¬╪«╪º╪¿ ┌⌐┘å█î╪»</string>
+    <string name="aether_config_single_profile">█î┌⌐ ┘╛█î┌⌐╪▒╪¿┘å╪»█î ┘ü┘é╪╖ ┘à█îΓÇî╪¬┘ê╪º┘å╪» ╪º╪▓ █î┌⌐ ┘╛╪▒┘ê┘ü╪º█î┘ä Aether ╪º╪│╪¬┘ü╪º╪»┘ç ┌⌐┘å╪»</string>
+    <string name="aether_config_two_exits">╪º█î┘å╪¼╪º █î┌⌐ ┘ç╪│╪¬┘ç┘ö Aether ╪¿╪º█î╪» ╪º╪▓ ╪»┘ê ╪▒╪º┘ç ╪¿┘ç ╪¿█î╪▒┘ê┘å ┘ê╪╡┘ä ╪┤┘ê╪»: ┘ç┘à╪º┘å ╪¬┘ê┘å┘ä ┘ç┘à ╪¿┘çΓÇî╪¬┘å┘ç╪º█î█î ┘ê ┘ç┘à ┘╛╪┤╪¬ █î┌⌐ ┌»╪º┘à ╪▓┘å╪¼█î╪▒┘ç┘ö ┘╛╪▒┘ê┌⌐╪│█î╪î █î╪º ┘╛╪┤╪¬ ╪»┘ê ┌»╪º┘à ┘à╪¬┘ü╪º┘ê╪¬╪î █î╪º ╪¿╪º ╪»┘ê ╪¬┘å╪╕█î┘à ┘à╪¬┘ü╪º┘ê╪¬ exit-node ╪¿┘ç ┌⌐╪º╪▒ ╪▒┘ü╪¬┘ç ╪º╪│╪¬</string>
+    <string name="aether_custom_no_outbound">┘ç█î┌å ╪«╪▒┘ê╪¼█î SOCKS ╪»╪▒ ┘╛█î┌⌐╪▒╪¿┘å╪»█î ╪¿┘ç %1$s:%2$d ┘ê╪╡┘ä ┘å┘à█îΓÇî╪┤┘ê╪»╪¢ ┘ü╪▒┘à╪º┘å Aether ┘ç┘à╪º┘åΓÇî╪¼╪º ┌»┘ê╪┤ ┘à█îΓÇî╪»┘ç╪»</string>
+    <string name="aether_custom_exit_node_selected">█î┌⌐ balancer █î╪º observatory ╪»╪▒ ╪º█î┘å ┘╛█î┌⌐╪▒╪¿┘å╪»█î outbound ┘ç╪º█î█î ╪▒╪º ╪¿╪▒┘à█îΓÇî┌»╪▓█î┘å╪» ┌⌐┘ç ╪¬┌»╪┤╪º┘å ╪¿╪º %1$s ╪┤╪▒┘ê╪╣ ┘à█îΓÇî╪┤┘ê╪»╪î ┘ê exit-node ┘ç┘à ╪¼╪▓┘ê ╪ó┘åΓÇî┘ç╪º╪│╪¬╪î ┘ç┘à╪º┘å outbound ┘Ç█î ┌⌐┘ç ┘ç╪│╪¬┘ç┘ö Aether ╪º╪▓ ╪▒╪º┘ç ╪ó┘å ╪¿┘ç ╪¿█î╪▒┘ê┘å ┘ê╪╡┘ä ┘à█îΓÇî╪┤┘ê╪»╪¢ ╪ó┘å selector ╪▒╪º ╪¬╪║█î█î╪▒ ╪»┘ç█î╪»</string>
+    <string name="aether_custom_invalid_command">aetherCommand ╪¿╪º█î╪» ╪«╪╖ ┘ü╪▒┘à╪º┘å ┘ç╪│╪¬┘ç Aether ╪¿┘ç ╪╡┘ê╪▒╪¬ ┘à╪¬┘å ╪¿╪º╪┤╪» ┘ê ┘å╪┤╪º┘å█î ┌»┘ê╪┤ΓÇî╪»╪º╪»┘å ╪ó┘å ┘╛╪│ ╪º╪▓ --bind ╪¿█î╪º█î╪»: %1$s</string>
+    <string name="title_aether_core">┘ç╪│╪¬┘ç Aether</string>
+    <string name="summary_aether_core">┌⌐┘ä╪º█î┘å╪¬ WARP ╪│╪º╪«╪¬┘ç CluvexStudio ┌⌐┘ç ╪¿╪º ┘à╪¼┘ê╪▓ AGPL-3.0 ┘ç┘à╪▒╪º┘ç ╪¿╪▒┘å╪º┘à┘ç ╪º╪│╪¬. ╪¿╪▒╪º█î ╪»█î╪»┘å ┌⌐╪» ┘à┘å╪¿╪╣ ╪╢╪▒╪¿┘ç ╪¿╪▓┘å█î╪».</string>
     <string-array name="aether_scan_entries">
-        <item>توربو</item>
-        <item>متعادل</item>
-        <item>دقیق</item>
-        <item>تأییدشده</item>
-        <item>تضمینی</item>
+        <item>╪¬┘ê╪▒╪¿┘ê</item>
+        <item>┘à╪¬╪╣╪º╪»┘ä</item>
+        <item>╪»┘é█î┘é</item>
+        <item>╪¬╪ú█î█î╪»╪┤╪»┘ç</item>
+        <item>╪¬╪╢┘à█î┘å█î</item>
     </string-array>
     <string-array name="aether_psiphon_entries">
-        <item>خاموش</item>
-        <item>اول WARP، بعد سایفون</item>
-        <item>اول سایفون، بعد WARP</item>
-        <item>فقط سایفون</item>
+        <item>╪«╪º┘à┘ê╪┤</item>
+        <item>╪º┘ê┘ä WARP╪î ╪¿╪╣╪» ╪│╪º█î┘ü┘ê┘å</item>
+        <item>╪º┘ê┘ä ╪│╪º█î┘ü┘ê┘å╪î ╪¿╪╣╪» WARP</item>
+        <item>┘ü┘é╪╖ ╪│╪º█î┘ü┘ê┘å</item>
     </string-array>
-    <string name="aether_lab_psiphon_cdn_sets">فهرست‌های لبهٔ CDN برای اسکن</string>
-    <string name="aether_hint_psiphon_cdn_sets">کدام فهرست‌های لبهٔ داخلی سایفون در اسکن فرانتینگ امتحان شوند. هیچ‌کدام یعنی همه؛ در کنار IPهای خودتان، پس از آن‌ها امتحان می‌شوند</string>
-    <string name="aether_psiphon_cdn_sets_all">همهٔ فهرست‌های داخلی سایفون</string>
+    <string name="aether_lab_psiphon_cdn_sets">┘ü┘ç╪▒╪│╪¬ΓÇî┘ç╪º█î ┘ä╪¿┘ç┘ö CDN ╪¿╪▒╪º█î ╪º╪│┌⌐┘å</string>
+    <string name="aether_hint_psiphon_cdn_sets">┌⌐╪»╪º┘à ┘ü┘ç╪▒╪│╪¬ΓÇî┘ç╪º█î ┘ä╪¿┘ç┘ö ╪»╪º╪«┘ä█î ╪│╪º█î┘ü┘ê┘å ╪»╪▒ ╪º╪│┌⌐┘å ┘ü╪▒╪º┘å╪¬█î┘å┌» ╪º┘à╪¬╪¡╪º┘å ╪┤┘ê┘å╪». ┘ç█î┌åΓÇî┌⌐╪»╪º┘à █î╪╣┘å█î ┘ç┘à┘ç╪¢ ╪»╪▒ ┌⌐┘å╪º╪▒ IP┘ç╪º█î ╪«┘ê╪»╪¬╪º┘å╪î ┘╛╪│ ╪º╪▓ ╪ó┘åΓÇî┘ç╪º ╪º┘à╪¬╪¡╪º┘å ┘à█îΓÇî╪┤┘ê┘å╪»</string>
+    <string name="aether_psiphon_cdn_sets_all">┘ç┘à┘ç┘ö ┘ü┘ç╪▒╪│╪¬ΓÇî┘ç╪º█î ╪»╪º╪«┘ä█î ╪│╪º█î┘ü┘ê┘å</string>
     <string-array name="aether_psiphon_cdn_set_entries">
         <item>Cloudflare</item>
         <item>Fastly</item>
         <item>CloudFront</item>
-        <item>Akamai (فهرست سایفون)</item>
-        <item>Bunny (فهرست سایفون)</item>
+        <item>Akamai (┘ü┘ç╪▒╪│╪¬ ╪│╪º█î┘ü┘ê┘å)</item>
+        <item>Bunny (┘ü┘ç╪▒╪│╪¬ ╪│╪º█î┘ü┘ê┘å)</item>
         <item>Vercel</item>
         <item>GitHub</item>
-        <item>لبه‌های گزینش‌شدهٔ فرانتینگ</item>
-        <item>بازنویسی‌های قدیمی اندروید</item>
+        <item>┘ä╪¿┘çΓÇî┘ç╪º█î ┌»╪▓█î┘å╪┤ΓÇî╪┤╪»┘ç┘ö ┘ü╪▒╪º┘å╪¬█î┘å┌»</item>
+        <item>╪¿╪º╪▓┘å┘ê█î╪│█îΓÇî┘ç╪º█î ┘é╪»█î┘à█î ╪º┘å╪»╪▒┘ê█î╪»</item>
     </string-array>
     <string-array name="aether_psiphon_mode_entries">
-        <item>خودکار</item>
-        <item>فقط از طریق CDN</item>
-        <item>فقط مستقیم</item>
+        <item>╪«┘ê╪»┌⌐╪º╪▒</item>
+        <item>┘ü┘é╪╖ ╪º╪▓ ╪╖╪▒█î┘é CDN</item>
+        <item>┘ü┘é╪╖ ┘à╪│╪¬┘é█î┘à</item>
     </string-array>
     <string-array name="aether_tor_entries">
-        <item>خاموش</item>
-        <item>اول WARP، بعد تور</item>
-        <item>اول تور، بعد WARP</item>
-        <item>فقط تور</item>
+        <item>╪«╪º┘à┘ê╪┤</item>
+        <item>╪º┘ê┘ä WARP╪î ╪¿╪╣╪» ╪¬┘ê╪▒</item>
+        <item>╪º┘ê┘ä ╪¬┘ê╪▒╪î ╪¿╪╣╪» WARP</item>
+        <item>┘ü┘é╪╖ ╪¬┘ê╪▒</item>
     </string-array>
     <string-array name="aether_tor_bridges_entries">
-        <item>وقتی تور مسدود است</item>
-        <item>از همان ابتدا</item>
-        <item>هرگز</item>
-        <item>خط‌های پل خودم</item>
+        <item>┘ê┘é╪¬█î ╪¬┘ê╪▒ ┘à╪│╪»┘ê╪» ╪º╪│╪¬</item>
+        <item>╪º╪▓ ┘ç┘à╪º┘å ╪º╪¿╪¬╪»╪º</item>
+        <item>┘ç╪▒┌»╪▓</item>
+        <item>╪«╪╖ΓÇî┘ç╪º█î ┘╛┘ä ╪«┘ê╪»┘à</item>
     </string-array>
     <string-array name="aether_tor_relays_entries">
-        <item>bridgedb و رله‌های عمومی</item>
-        <item>فقط رله‌های عمومی</item>
-        <item>فقط bridgedb</item>
+        <item>bridgedb ┘ê ╪▒┘ä┘çΓÇî┘ç╪º█î ╪╣┘à┘ê┘à█î</item>
+        <item>┘ü┘é╪╖ ╪▒┘ä┘çΓÇî┘ç╪º█î ╪╣┘à┘ê┘à█î</item>
+        <item>┘ü┘é╪╖ bridgedb</item>
     </string-array>
     <string-array name="aether_obfuscation_entries">
-        <item>خودکار</item>
-        <item>خاموش</item>
-        <item>سبک</item>
-        <item>فایروال</item>
-        <item>متعادل</item>
+        <item>╪«┘ê╪»┌⌐╪º╪▒</item>
+        <item>╪«╪º┘à┘ê╪┤</item>
+        <item>╪│╪¿┌⌐</item>
+        <item>┘ü╪º█î╪▒┘ê╪º┘ä</item>
+        <item>┘à╪¬╪╣╪º╪»┘ä</item>
         <item>GFW</item>
-        <item>شدید</item>
+        <item>╪┤╪»█î╪»</item>
     </string-array>
-    <string name="sub_info_open_support">باز کردن لینک پشتیبانی</string>
-    <string name="sub_info_open_page">باز کردن صفحه اطلاعات اشتراک</string>
-    <string name="sub_info_unlimited">نامحدود</string>
+    <string name="sub_info_open_support">╪¿╪º╪▓ ┌⌐╪▒╪»┘å ┘ä█î┘å┌⌐ ┘╛╪┤╪¬█î╪¿╪º┘å█î</string>
+    <string name="sub_info_open_page">╪¿╪º╪▓ ┌⌐╪▒╪»┘å ╪╡┘ü╪¡┘ç ╪º╪╖┘ä╪º╪╣╪º╪¬ ╪º╪┤╪¬╪▒╪º┌⌐</string>
+    <string name="sub_info_unlimited">┘å╪º┘à╪¡╪»┘ê╪»</string>
 
-    <string name="action_exit">خروج</string>
-    <string name="action_back">بازگشت</string>
-    <string name="action_more">بیشتر</string>
-    <string name="action_clear">پاک کردن</string>
-    <string name="connection_connected_tv">متصل است</string>
+    <string name="action_exit">╪«╪▒┘ê╪¼</string>
+    <string name="action_back">╪¿╪º╪▓┌»╪┤╪¬</string>
+    <string name="action_more">╪¿█î╪┤╪¬╪▒</string>
+    <string name="action_clear">┘╛╪º┌⌐ ┌⌐╪▒╪»┘å</string>
+    <string name="connection_connected_tv">┘à╪¬╪╡┘ä ╪º╪│╪¬</string>
 
-    <string name="nav_home">خانه</string>
-    <string name="nav_configs">کانفیگ‌ها</string>
-    <string name="nav_settings">تنظیمات</string>
-    <string name="action_connect">اتصال</string>
-    <string name="action_disconnect">قطع اتصال</string>
-    <string name="connection_connecting">در حال اتصال…</string>
-    <string name="connection_disconnecting">در حال قطع…</string>
-    <string name="connection_status_connected">متصل</string>
-    <string name="connection_status_disconnected">قطع</string>
-    <string name="nova_acc_cancel_connection">لغو اتصال</string>
-    <string name="nova_label_protocol">پروتکل</string>
-    <string name="nova_label_transport">ترنسپورت</string>
-    <string name="nova_label_security">امنیت</string>
-    <string name="nova_label_core">هسته</string>
-    <string name="nova_label_ping">پینگ</string>
-    <string name="nova_label_connection_time">مدت اتصال</string>
-    <string name="nova_label_download">دانلود</string>
-    <string name="nova_label_upload">آپلود</string>
-    <string name="nova_label_total_usage">مصرف کل</string>
-    <string name="nova_label_downloaded">دانلودشده</string>
-    <string name="nova_label_uploaded">آپلودشده</string>
-    <string name="nova_label_current_config">کانفیگ فعلی</string>
-    <string name="nova_no_config_selected">کانفیگی انتخاب نشده</string>
-    <string name="nova_tap_to_select_config">برای انتخاب کانفیگ ضربه بزنید</string>
-    <string name="nova_unavailable">ناموجود</string>
-    <string name="nova_ping_testing">در حال تست…</string>
-    <string name="nova_ip_copied">IP کپی شد</string>
-    <string name="nova_add_config_title">افزودن کانفیگ</string>
-    <string name="nova_tools_section">ابزارها و اشتراک‌ها</string>
-    <string name="nova_acc_qr_scan">اسکن کد QR</string>
-    <string name="nova_acc_copy_ip">برای کپی IP نگه دارید</string>
-    <string name="nova_acc_test_ping">تست پینگ اتصال</string>
-    <string name="nova_empty_configs">هنوز کانفیگی نیست. برای افزودن + را بزنید.</string>
-    <string name="nova_license_gpl3_title">مجوز عمومی همگانی گنو نسخه ۳ (GPL-3.0)</string>
-    <string name="nova_license_gpl3_summary">کد برنامه Nova Client تحت مجوز GNU GPLv3 منتشر شده است.</string>
+    <string name="nav_home">╪«╪º┘å┘ç</string>
+    <string name="nav_configs">┌⌐╪º┘å┘ü█î┌»ΓÇî┘ç╪º</string>
+    <string name="nav_settings">╪¬┘å╪╕█î┘à╪º╪¬</string>
+    <string name="action_connect">╪º╪¬╪╡╪º┘ä</string>
+    <string name="action_disconnect">┘é╪╖╪╣ ╪º╪¬╪╡╪º┘ä</string>
+    <string name="connection_connecting">╪»╪▒ ╪¡╪º┘ä ╪º╪¬╪╡╪º┘äΓÇª</string>
+    <string name="connection_disconnecting">╪»╪▒ ╪¡╪º┘ä ┘é╪╖╪╣ΓÇª</string>
+    <string name="connection_status_connected">┘à╪¬╪╡┘ä</string>
+    <string name="connection_status_disconnected">┘é╪╖╪╣</string>
+    <string name="nova_acc_cancel_connection">┘ä╪║┘ê ╪º╪¬╪╡╪º┘ä</string>
+    <string name="nova_label_protocol">┘╛╪▒┘ê╪¬┌⌐┘ä</string>
+    <string name="nova_label_transport">╪¬╪▒┘å╪│┘╛┘ê╪▒╪¬</string>
+    <string name="nova_label_security">╪º┘à┘å█î╪¬</string>
+    <string name="nova_label_core">┘ç╪│╪¬┘ç</string>
+    <string name="nova_label_ping">┘╛█î┘å┌»</string>
+    <string name="nova_label_connection_time">┘à╪»╪¬ ╪º╪¬╪╡╪º┘ä</string>
+    <string name="nova_label_download">╪»╪º┘å┘ä┘ê╪»</string>
+    <string name="nova_label_upload">╪ó┘╛┘ä┘ê╪»</string>
+    <string name="nova_label_total_usage">┘à╪╡╪▒┘ü ┌⌐┘ä</string>
+    <string name="nova_label_downloaded">╪»╪º┘å┘ä┘ê╪»╪┤╪»┘ç</string>
+    <string name="nova_label_uploaded">╪ó┘╛┘ä┘ê╪»╪┤╪»┘ç</string>
+    <string name="nova_label_current_config">┌⌐╪º┘å┘ü█î┌» ┘ü╪╣┘ä█î</string>
+    <string name="nova_no_config_selected">┌⌐╪º┘å┘ü█î┌»█î ╪º┘å╪¬╪«╪º╪¿ ┘å╪┤╪»┘ç</string>
+    <string name="nova_tap_to_select_config">╪¿╪▒╪º█î ╪º┘å╪¬╪«╪º╪¿ ┌⌐╪º┘å┘ü█î┌» ╪╢╪▒╪¿┘ç ╪¿╪▓┘å█î╪»</string>
+    <string name="nova_unavailable">┘å╪º┘à┘ê╪¼┘ê╪»</string>
+    <string name="nova_ping_testing">╪»╪▒ ╪¡╪º┘ä ╪¬╪│╪¬ΓÇª</string>
+    <string name="nova_ip_copied">IP ┌⌐┘╛█î ╪┤╪»</string>
+    <string name="nova_add_config_title">╪º┘ü╪▓┘ê╪»┘å ┌⌐╪º┘å┘ü█î┌»</string>
+    <string name="nova_tools_section">╪º╪¿╪▓╪º╪▒┘ç╪º ┘ê ╪º╪┤╪¬╪▒╪º┌⌐ΓÇî┘ç╪º</string>
+    <string name="nova_acc_qr_scan">╪º╪│┌⌐┘å ┌⌐╪» QR</string>
+    <string name="nova_acc_copy_ip">╪¿╪▒╪º█î ┌⌐┘╛█î IP ┘å┌»┘ç ╪»╪º╪▒█î╪»</string>
+    <string name="nova_acc_test_ping">╪¬╪│╪¬ ┘╛█î┘å┌» ╪º╪¬╪╡╪º┘ä</string>
+    <string name="nova_empty_configs">┘ç┘å┘ê╪▓ ┌⌐╪º┘å┘ü█î┌»█î ┘å█î╪│╪¬. ╪¿╪▒╪º█î ╪º┘ü╪▓┘ê╪»┘å + ╪▒╪º ╪¿╪▓┘å█î╪».</string>
+    <string name="nova_license_gpl3_title">┘à╪¼┘ê╪▓ ╪╣┘à┘ê┘à█î ┘ç┘à┌»╪º┘å█î ┌»┘å┘ê ┘å╪│╪«┘ç █│ (GPL-3.0)</string>
+    <string name="nova_license_gpl3_summary">┌⌐╪» ╪¿╪▒┘å╪º┘à┘ç Nova Client ╪¬╪¡╪¬ ┘à╪¼┘ê╪▓ GNU GPLv3 ┘à┘å╪¬╪┤╪▒ ╪┤╪»┘ç ╪º╪│╪¬.</string>
+    <string name="import_custom_invalid_outbound">┘╛█î┌⌐╪▒╪¿┘å╪»█î ╪│┘ü╪º╪▒╪┤█î ┘å╪º┘à╪╣╪¬╪¿╪▒ ╪º╪│╪¬ (%1$s)</string>
 </resources>

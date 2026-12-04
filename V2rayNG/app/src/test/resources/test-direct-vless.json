@@ -1,0 +1,107 @@
+{
+  "remarks": "TestFixture",
+  "log": {
+    "loglevel": "warning"
+  },
+  "dns": {
+    "servers": [
+      "1.1.1.1",
+      "1.0.0.1"
+    ]
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled": true
+      },
+      "tag": "socks-in"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "ip": [
+          "geoip:private"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      }
+    ]
+  },
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "tag": "proxy",
+      "settings": {
+        "address": "203.0.113.10",
+        "port": 443,
+        "id": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision"
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "fingerprint": "firefox",
+          "publicKey": "DUMMY_PUBLIC_KEY_FOR_TEST_ONLY_0000000000000",
+          "serverName": "www.example.com",
+          "shortId": "0123456789abcdef",
+          "spiderX": "/"
+        },
+        "sockopt": {
+          "dialerProxy": "masque-out"
+        }
+      }
+    },
+    {
+      "protocol": "masque",
+      "tag": "masque-out",
+      "settings": {
+        "address": "162.159.198.36",
+        "port": 443
+      },
+      "streamSettings": {
+        "network": "masque",
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": [
+            "h2"
+          ],
+          "serverName": "cloudflare.com"
+        },
+        "masqueSettings": {
+          "warp": {
+            "address": [
+              "172.16.0.2/32",
+              "2606:4700:110:0000:0000:0000:0000:0001/128"
+            ],
+            "privateKey": "DUMMY_PRIVATE_KEY_FOR_TEST_ONLY",
+            "publicKey": "DUMMY_EDGE_PUBLIC_KEY_FOR_TEST_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block"
+    }
+  ]
+}

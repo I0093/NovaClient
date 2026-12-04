@@ -837,4 +837,5 @@
     <string name="connection_status_connected">Подключено</string>
     <string name="connection_status_disconnected">Отключено</string>
     <string name="nova_acc_cancel_connection">Отменить подключение</string>
+    <string name="import_custom_invalid_outbound">Недопустимая пользовательская конфигурация (%1$s)</string>
 </resources>

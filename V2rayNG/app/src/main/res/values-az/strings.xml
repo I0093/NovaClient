@@ -835,4 +835,5 @@
     <string name="connection_status_connected">Qoşulu</string>
     <string name="connection_status_disconnected">Qoşulmayıb</string>
     <string name="nova_acc_cancel_connection">Qoşulmanı ləğv et</string>
+    <string name="import_custom_invalid_outbound">Yanlış fərdi konfiqurasiya (%1$s)</string>
 </resources>

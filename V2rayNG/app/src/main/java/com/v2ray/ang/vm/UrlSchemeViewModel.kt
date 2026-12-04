@@ -53,7 +53,16 @@ class UrlSchemeViewModel(application: Application) : BaseViewModel(application) 
                 val (profiles, subscriptions) = AngConfigManager.importBatchConfig(config, "", false)
                 profiles > 0 || subscriptions > 0
             }
-            toast(if (imported) R.string.import_subscription_success else R.string.import_subscription_failure)
+            if (imported) {
+                toast(R.string.import_subscription_success)
+            } else {
+                val importError = AngConfigManager.consumeLastImportError()
+                if (importError != null) {
+                    toastError(getString(R.string.import_custom_invalid_outbound, importError))
+                } else {
+                    toast(R.string.import_subscription_failure)
+                }
+            }
             _viewModelEvent.send(UrlSchemeViewModelEvent.ImportFinished(imported))
         }
     }
