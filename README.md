@@ -23,8 +23,8 @@ Requirements: Android Studio with JDK 17+ and Android SDK 37.1.
 
 The native libraries are prebuilt; no Rust/Go/NDK build is needed:
 
-1. Download `libv2ray.aar` from the AndroidLibXrayLite releases and place it in `V2rayNG/app/libs/`.
-2. Place the required native `.so` libraries in `V2rayNG/app/libs/arm64-v8a/`.
+1. Download `libv2ray.aar` from the AndroidLibXrayLite releases and place it in `NovaClient/app/libs/`.
+2. Place the required native `.so` libraries in `NovaClient/app/libs/arm64-v8a/`.
 3. Build: `./gradlew :app:assemblePlaystoreDebug` and run tests with `./gradlew :app:testPlaystoreDebugUnitTest`.
 
 ## License
