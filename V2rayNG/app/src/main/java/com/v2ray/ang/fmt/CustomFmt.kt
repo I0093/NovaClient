@@ -20,7 +20,9 @@ object CustomFmt : FmtBase() {
      *
      * @throws InvalidCustomConfigException if the JSON is malformed or missing required outbound fields.
      */
-    fun parseAndNormalize(str: String): Pair<ProfileItem, String> {
+    fun parseAndNormalize(str: String): Pair<ProfileItem, String> = parseInternal(str, validate = true)
+
+    private fun parseInternal(str: String, validate: Boolean): Pair<ProfileItem, String> {
         val json = try {
             JsonUtil.parseString(str)?.takeIf { it.isJsonObject }?.asJsonObject
         } catch (_: Exception) {
@@ -28,7 +30,7 @@ object CustomFmt : FmtBase() {
         } ?: throw InvalidCustomConfigException("invalid JSON")
 
         normalizeOutbounds(json)
-        validateNormalizedConfig(json)
+        if (validate) validateNormalizedConfig(json)
 
         val normalizedJson = JsonUtil.toJsonPretty(json) ?: str
         val fullConfig = JsonUtil.fromJson(normalizedJson, V2rayConfig::class.java)
@@ -48,7 +50,7 @@ object CustomFmt : FmtBase() {
      * @param str the JSON string to parse
      * @return the parsed ProfileItem object
      */
-    fun parse(str: String): ProfileItem = parseAndNormalize(str).first
+    fun parse(str: String): ProfileItem = parseInternal(str, validate = false).first
 
     /**
      * Normalizes `settings.vnext[0]` outbounds (VLESS and VMess) into direct `settings` form

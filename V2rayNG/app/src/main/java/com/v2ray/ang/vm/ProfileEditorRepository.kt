@@ -123,7 +123,7 @@ class ProfileEditorRepository : ProfileEditorSource {
     override suspend fun parseCustomConfig(guid: String, content: String): Result<ProfileItem> =
         withContext(Dispatchers.Default) {
             try {
-                Result.success(CustomFmt.parse(content))
+                Result.success(CustomFmt.parseAndNormalize(content).first)
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "Custom configuration editor: failed to parse the configuration of profile $guid", e)
                 Result.failure(e)
