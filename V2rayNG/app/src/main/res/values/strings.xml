@@ -151,7 +151,7 @@
     <string name="server_lab_xdrive_service">xdrive service</string>
     <string name="server_lab_xdrive_remote_folder">xdrive remote folder</string>
     <string name="server_lab_xdrive_secrets">xdrive secrets, comma separated (Google Drive: ClientID,ClientSecret,RefreshToken; S3: AccessKey,SecretKey[,SessionToken])</string>
-    <string name="server_lab_xdrive_extra">xdrive Extra raw JSON, format: { XDriveObject } (s3, template, xmuxΓÇª)</string>
+    <string name="server_lab_xdrive_extra">xdrive Extra raw JSON, format: { XDriveObject } (s3, template, xmux…)</string>
     <string name="server_lab_final_mask">finalMask raw JSON, format: { FinalMaskObject }</string>
     <string name="preset_replace_title">Replace the %1$s?</string>
     <string name="preset_replace_message">The current %1$s is not on the list and will be lost. Replace it with %2$s?</string>
@@ -250,7 +250,7 @@
     <string name="summary_pref_route_only_enabled">Use the sniffed domain name for routing only, and keep the target address as the IP address.</string>
 
     <string name="title_pref_local_dns_enabled">Enable local DNS</string>
-    <string name="summary_pref_local_dns_enabled">DNS processed by coreΓÇÿs DNS module (Recommended if you need routing bypassing LAN and mainland addresses)</string>
+    <string name="summary_pref_local_dns_enabled">DNS processed by core‘s DNS module (Recommended if you need routing bypassing LAN and mainland addresses)</string>
 
     <string name="title_pref_fake_dns_enabled">Enable FakeDNS</string>
     <string name="summary_pref_fake_dns_enabled">FakeDNS returns synthetic IP addresses for domain lookups (faster, but may not work with some apps).</string>
@@ -283,8 +283,8 @@
     <string name="title_dns_serve_stale">DNS Serve Stale</string>
     <string name="summary_dns_serve_stale">When enabled, reduces DNS lookup waits; expired results are still used while the latest result is fetched.</string>
 
-    <string name="title_pref_dns_hosts">DNS host mappings (format: domain:address,ΓÇª)</string>
-    <string name="summary_pref_dns_hosts">domain:address,ΓÇª</string>
+    <string name="title_pref_dns_hosts">DNS host mappings (format: domain:address,…)</string>
+    <string name="summary_pref_dns_hosts">domain:address,…</string>
 
     <string name="title_pref_delay_test_url">Real delay test URL</string>
     <string name="summary_pref_delay_test_url" translatable="false">URL</string>
@@ -440,7 +440,7 @@
     <string name="routing_settings_locked">Locked; keep this rule when importing presets</string>
     <string name="routing_settings_domain" translatable="false">domain</string>
     <string name="routing_settings_ip" translatable="false">ip</string>
-    <string name="routing_settings_process">process (Package Name ΓÇö only supported when using Xray TUN, routeOnly enabled, and Android 10+)</string>
+    <string name="routing_settings_process">process (Package Name — only supported when using Xray TUN, routeOnly enabled, and Android 10+)</string>
     <string name="routing_settings_process_select">Select package name</string>
     <string name="routing_settings_port" translatable="false">port</string>
     <string name="routing_settings_protocol" translatable="false">protocol</string>
@@ -450,8 +450,8 @@
     <string name="routing_settings_outbound_tag" translatable="false">outboundTag</string>
 
     <string name="connection_test_pending">Check connectivity</string>
-    <string name="connection_test_testing">TestingΓÇª</string>
-    <string name="connection_test_testing_count">Testing %d configsΓÇª</string>
+    <string name="connection_test_testing">Testing…</string>
+    <string name="connection_test_testing_count">Testing %d configs…</string>
     <string name="connection_test_available">Connection succeeded in %1$s</string>
     <string name="server_test_delay_value">%1$d ms</string>
     <string name="connection_test_error">Connection test failed: %s</string>
@@ -480,7 +480,7 @@
     <string name="update_new_version_found">New version found: %s</string>
     <string name="update_now">Update now</string>
     <string name="update_check_pre_release">Check pre-release versions</string>
-    <string name="update_checking_for_update">Checking for updateΓÇª</string>
+    <string name="update_checking_for_update">Checking for update…</string>
 
     <string name="title_policy_group_type">Policy group type</string>
     <string name="title_policy_group_subscription_id">From subscription group</string>
@@ -643,13 +643,13 @@
     <string name="aether_hint_endpoint">Leave blank to scan</string>
     <string name="aether_hint_gool_peer">Leave blank for the endpoint WARP assigns</string>
     <string name="aether_action_scan">Scan for an endpoint</string>
-    <string name="aether_action_scanning">ScanningΓÇª</string>
+    <string name="aether_action_scanning">Scanning…</string>
     <string name="aether_scan_success">Endpoint found</string>
     <string name="aether_scan_failed">No endpoint found</string>
     <string name="aether_invalid_endpoint">Use an IP address and a port, or leave the address empty to scan</string>
     <string name="aether_invalid_hop">Write an address and a port, such as 162.159.192.1:2408</string>
     <string name="aether_same_hop">The two hops must be different addresses</string>
-    <string name="aether_invalid_fragment">Use a number or a range such as 16-32: size 1ΓÇô4096 bytes, delay 0ΓÇô1000 ms</string>
+    <string name="aether_invalid_fragment">Use a number or a range such as 16-32: size 1–4096 bytes, delay 0–1000 ms</string>
     <string name="aether_listen_port_taken">Port %1$d, which the Aether core listens on, is taken by an inbound of the configuration, such as the local proxy or the port three above the Aether listen port; change the Aether listen port in the settings, or the ports of the command</string>
     <string name="aether_secondary_port_taken">An inbound of this configuration already listens on %1$d, the port three above the Aether listen port, which the Aether core dials out through; change the Aether listen port in the settings</string>
     <string name="aether_listen_port_in_use">Port %1$d, which the Aether core listens on, is in use by another app; change the Aether listen port in the settings, or the ports of the command</string>
@@ -673,14 +673,14 @@
     <string name="aether_log_psiphon_clear_failed">Psiphon data could not be cleared</string>
     <string name="aether_psiphon_clear_blocked">Disconnect the Aether profile before clearing Psiphon data; the running connection uses it</string>
     <string name="aether_psiphon_unavailable">This build does not include the Psiphon client, so a profile with Psiphon cannot connect</string>
-    <string name="aether_psiphon_needs_masque">Psiphon ΓåÆ WARP works with the MASQUE protocol only</string>
+    <string name="aether_psiphon_needs_masque">Psiphon → WARP works with the MASQUE protocol only</string>
     <string name="aether_next_port_taken">With Tor or Psiphon in the path the core also uses the ports after the Aether listen port, and none of them can be the local proxy port of the app; change the Aether listen port in the settings</string>
     <string name="aether_lab_tor">Tor</string>
     <string name="aether_lab_tor_bridges">Bridges</string>
     <string name="aether_lab_tor_bridge_lines">Bridge lines</string>
-    <string name="aether_hint_tor_bridge_lines">One per line, as in torrc: obfs4 1.2.3.4:443 FINGERPRINT cert=ΓÇª iat-mode=0</string>
+    <string name="aether_hint_tor_bridge_lines">One per line, as in torrc: obfs4 1.2.3.4:443 FINGERPRINT cert=… iat-mode=0</string>
     <string name="aether_tor_transports_unavailable">This build has no pluggable transports, so Tor bridges cannot be used; Tor connects only where it is not blocked</string>
-    <string name="aether_tor_needs_masque">Tor ΓåÆ WARP works with the MASQUE protocol only</string>
+    <string name="aether_tor_needs_masque">Tor → WARP works with the MASQUE protocol only</string>
     <string name="aether_tor_psiphon_conflict">Tor and Psiphon go together only with one inside the tunnel and the other around it</string>
     <string name="aether_tor_bridges_missing">Write at least one bridge line, or choose another bridge setting</string>
     <string name="aether_lab_ech">Encrypted Client Hello</string>
@@ -708,15 +708,15 @@
     <string name="aether_core_stopped_chain_ended">Tor or Psiphon inside the Aether tunnel ended, so the connection was stopped: %1$s</string>
     <string name="aether_core_connecting">The Aether core is still connecting</string>
     <string name="menu_item_import_config_manually_aether">Add Aether config manually</string>
-    <string name="aether_action_renew_key">Get new WARP keysΓÇª</string>
-    <string name="aether_action_renewing_key">Getting new WARP keysΓÇª</string>
+    <string name="aether_action_renew_key">Get new WARP keys…</string>
+    <string name="aether_action_renewing_key">Getting new WARP keys…</string>
     <string name="aether_log_title">Log</string>
     <string name="aether_log_empty">Scan results and the WARP key status appear here</string>
-    <string name="aether_log_scan_started">Scanning for an endpointΓÇª</string>
+    <string name="aether_log_scan_started">Scanning for an endpoint…</string>
     <string name="aether_log_scan_found">Found %1$s</string>
     <string name="aether_log_scan_found_hops">Found outer hop %1$s and inner hop %2$s</string>
     <string name="aether_log_scan_cancelled">Scan cancelled</string>
-    <string name="aether_log_key_renewing">Registering new WARP keys; the keys in use stay in place until all the new ones are readyΓÇª</string>
+    <string name="aether_log_key_renewing">Registering new WARP keys; the keys in use stay in place until all the new ones are ready…</string>
     <string name="aether_log_key_renewed">The new WARP keys are in place and are used from the next connection</string>
     <string name="aether_log_key_renew_failed">Registering the new WARP keys failed; the current keys were kept</string>
     <string name="aether_log_key_renew_cancelled">Getting new WARP keys cancelled</string>
@@ -777,8 +777,8 @@
     </string-array>
     <string-array name="aether_psiphon_entries">
         <item>Off</item>
-        <item>WARP ΓåÆ Psiphon</item>
-        <item>Psiphon ΓåÆ WARP</item>
+        <item>WARP → Psiphon</item>
+        <item>Psiphon → WARP</item>
         <item>Psiphon only</item>
     </string-array>
     <string name="aether_lab_psiphon_cdn_sets">CDN edge lists to scan</string>
@@ -802,8 +802,8 @@
     </string-array>
     <string-array name="aether_tor_entries">
         <item>Off</item>
-        <item>WARP ΓåÆ Tor</item>
-        <item>Tor ΓåÆ WARP</item>
+        <item>WARP → Tor</item>
+        <item>Tor → WARP</item>
         <item>Tor only</item>
     </string-array>
     <string-array name="aether_tor_bridges_entries">
@@ -842,8 +842,8 @@
     <string name="nav_settings">Settings</string>
     <string name="action_connect">Connect</string>
     <string name="action_disconnect">Disconnect</string>
-    <string name="connection_connecting">ConnectingΓÇª</string>
-    <string name="connection_disconnecting">DisconnectingΓÇª</string>
+    <string name="connection_connecting">Connecting…</string>
+    <string name="connection_disconnecting">Disconnecting…</string>
     <string name="connection_status_connected">Connected</string>
     <string name="connection_status_disconnected">Disconnected</string>
     <string name="nova_acc_cancel_connection">Cancel connection</string>
@@ -868,7 +868,7 @@
     <string name="nova_tap_to_select_config">Tap to choose a config</string>
     <string name="nova_unavailable">Unavailable</string>
     <string name="nova_ping_ms" translatable="false">%1$d ms</string>
-    <string name="nova_ping_testing">TestingΓÇª</string>
+    <string name="nova_ping_testing">Testing…</string>
     <string name="nova_ip_copied">IP copied</string>
     <string name="nova_add_config_title">Add Config</string>
     <string name="nova_tools_section">Tools &amp; Subscriptions</string>
