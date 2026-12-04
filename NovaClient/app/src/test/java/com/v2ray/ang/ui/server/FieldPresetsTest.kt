@@ -172,7 +172,7 @@ class FieldPresetsTest {
 
     @Test
     fun theCurvePreferencesFieldOffersNoneThenTheThreeLists() {
-        // PattNG: not a preset field but a dropdown of a few lists, as alpn's is; PattN's Global.CurvePreferences is the same.
+        // Nova: not a preset field but a dropdown of a few lists, as alpn's is; the legacy code's Global.CurvePreferences is the same.
         assertEquals(listOf("", "X25519MLKEM768", "X25519", "X25519MLKEM768,X25519"), AppResources.stringArray("curve_preferences"))
     }
 

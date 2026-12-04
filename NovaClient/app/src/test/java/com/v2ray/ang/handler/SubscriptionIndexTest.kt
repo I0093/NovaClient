@@ -785,7 +785,7 @@ class SubscriptionIndexTest {
                 MmkvManager.decodeServerRaw("test-initialize")
                 MmkvManager.decodeServerAffiliationInfo("test-initialize")
             }
-            // PattNG: the settings handle answers every read with the default passed to it, as an empty store does, and
+            // Nova: the settings handle answers every read with the default passed to it, as an empty store does, and
             // as those of CoreOutboundBuilderTest, CoreConfigManagerTest and UserAssetViewModelTest do: whichever binds
             // the storage first, the others read the same ("Enable IPv6", on by default, in CoreOutboundBuilderTest).
             whenever(settings.decodeBool(any(), any())).thenAnswer { it.getArgument<Boolean>(1) }

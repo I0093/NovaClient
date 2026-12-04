@@ -1189,7 +1189,7 @@ class AetherCoreManagerTest {
     @Test
     fun thePsiphonDatastoreLivesBesideTheIdentityDirectoryAndMovesOutOfItOnce() {
         assertEquals("AETHER_PSIPHON_DIR", AetherCoreManager.PSIPHON_DIR_ENV)
-        val files = Files.createTempDirectory("pattng-files").toFile()
+        val files = Files.createTempDirectory("nova-files").toFile()
         val work = File(files, "aether").apply { mkdirs() }
         try {
             // Nothing to move: the directory is named, not made; the core makes it.
@@ -1255,7 +1255,7 @@ class AetherCoreManagerTest {
 
     @Test
     fun clearingThePsiphonDataRemovesTheDatastoreWhereverItIs() {
-        val files = Files.createTempDirectory("pattng-files").toFile()
+        val files = Files.createTempDirectory("nova-files").toFile()
         val work = File(files, "aether").apply { mkdirs() }
         try {
             assertTrue(AetherCoreManager.clearPsiphonState(files, work))
@@ -1711,7 +1711,7 @@ class AetherCoreManagerTest {
         // Tor inside the tunnel listens there in the core's place.
         val torOnIt = listOf("--masque", "--tor", "--tor-bind", "127.0.0.1:10819", "--bind", "127.0.0.1:10820")
         assertTrue(AetherCoreManager.isProbeOn(torOnIt, ownerAlive = true, sessionMarked = false, ports = ports))
-        // PattNG: a test's core on another port the session takes, a default both commands leave out among them.
+        // Nova: a test's core on another port the session takes, a default both commands leave out among them.
         val ownLeftOut = listOf("--wg", "--tor", "--tor-bind", "127.0.0.1:20808")
         assertTrue(AetherCoreManager.isProbeOn(ownLeftOut, ownerAlive = true, sessionMarked = false, ports = setOf(1819, 10819)))
         assertFalse(AetherCoreManager.isProbeOn(ownLeftOut, ownerAlive = true, sessionMarked = false, ports = ports))

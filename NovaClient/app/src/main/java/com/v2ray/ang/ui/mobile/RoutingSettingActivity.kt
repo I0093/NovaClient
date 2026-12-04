@@ -98,7 +98,7 @@ class RoutingSettingActivity : HelperBaseComponentActivity() {
             onBackClick = { finish() },
             onAddRule = { startActivity(Intent(this, RoutingEditActivity::class.java)) },
             onEditRule = { position, id ->
-                // PattNG: with the rule's id, by which the editor finds it, the list's order having maybe changed since.
+                // Nova: with the rule's id, by which the editor finds it, the list's order having maybe changed since.
                 startActivity(Intent(this, RoutingEditActivity::class.java).putExtra("position", position).putExtra(EXTRA_RULE_ID, id))
             },
             onDomainStrategySelected = { value -> viewModel.setDomainStrategy(value) },
@@ -145,7 +145,7 @@ fun RoutingSettingScreen(
     val lazyListState = rememberLazyListState()
     val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
         // Lazy list indices include the preceding non-rule content, so resolve the stable rule keys.
-        // PattNG: by the ids, which the view model finds in the list it holds.
+        // Nova: by the ids, which the view model finds in the list it holds.
         viewModel.move(from.key as? String ?: return@rememberReorderableLazyListState, to.key as? String ?: return@rememberReorderableLazyListState)
     }
 

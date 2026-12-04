@@ -166,7 +166,7 @@ class CoreOutboundBuilderTest {
 
     @Test
     fun test_populateTlsSettings_offersTheCurvePreferencesAsAListAndSessionResumptionOnlyWhenOn() {
-        // PattNG: curvePreferences split on ',' and trimmed as alpn's are, none written for none; enableSessionResumption
+        // Nova: curvePreferences split on ',' and trimmed as alpn's are, none written for none; enableSessionResumption
         // left out while it is off.
         val offered = mapOf(
             "X25519MLKEM768,X25519" to listOf("X25519MLKEM768", "X25519"),
@@ -512,7 +512,7 @@ class CoreOutboundBuilderTest {
         }
     }
 
-    // PattNG: tcpUserTimeout, in sockopt beside the dialMode, where the outbound connects over TCP (TcpUserTimeoutRule).
+    // Nova: tcpUserTimeout, in sockopt beside the dialMode, where the outbound connects over TCP (TcpUserTimeoutRule).
     @Test
     fun test_applyTcpUserTimeout_setsItBesideTheDialModeAndKeepsTheOtherSockoptOptions() {
         val outbound = OutboundBean(

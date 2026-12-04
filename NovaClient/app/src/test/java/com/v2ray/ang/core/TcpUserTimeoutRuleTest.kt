@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test
 import java.security.MessageDigest
 
 /**
- * PattNG (PattN TcpUserTimeoutRuleTests): where the tcpUserTimeout of a profile counts, which is only where the
+ * Nova Client (the legacy code TcpUserTimeoutRuleTests): where the tcpUserTimeout of a profile counts, which is only where the
  * connection of its outbound is TCP as the fork core dials it, and how a link's or a field's text is read.
  */
 class TcpUserTimeoutRuleTest {

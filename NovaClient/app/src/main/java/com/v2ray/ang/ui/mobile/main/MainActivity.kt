@@ -53,11 +53,11 @@ import com.v2ray.ang.util.Utils
 
 open class MainActivity : HelperBaseComponentActivity() {
 
-    /** PattNG: whether this screen hands over to the TV screen, see [televisionDestination]. */
+    /** Nova: whether this screen hands over to the TV screen, see [televisionDestination]. */
     private var forwardingToTv = false
 
     /**
-     * PattNG: the TV screen, when the phone's main screen opens on a TV, as from the notification, after an import or
+     * Nova: the TV screen, when the phone's main screen opens on a TV, as from the notification, after an import or
      * from the scanner shortcut (upstream opens it from the TV launcher alone), with the intent's extras, so that an
      * import's refresh (EXTRA_REFRESH_AFTER_IMPORT) reaches it too; null on other devices, and for [TvMainActivity].
      */

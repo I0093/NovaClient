@@ -322,8 +322,8 @@ class ServerProxyChainViewModelTest {
         assertEquals(ProxyChainOpening("chain", listOf("", ""), listOf("entry", "exit")), viewModel(guid = "chain-id").opened.value)
     }
 
-    // PattNG: a chain still stored the way PattNG wrote it before upstream #6438's list, as after a backup of an older
-    // PattNG is restored, opens with its names whole, a comma inside one included.
+    // Nova: a chain still stored the way Nova Client wrote it before upstream #6438's list, as after a backup of an older
+    // Nova Client is restored, opens with its names whole, a comma inside one included.
     @Test
     @Suppress("DEPRECATION")
     fun aChainStoredTheOldWayOpensWithItsNamesWhole() {

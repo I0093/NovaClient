@@ -147,7 +147,7 @@ class TlsSettingsCheckTest {
         }
     }
 
-    // PattNG: curvePreferences are weighed as cipherSuites are: the fork passes uTLS no curve preferences either.
+    // Nova: curvePreferences are weighed as cipherSuites are: the fork passes uTLS no curve preferences either.
     @Test
     fun curvePreferencesNeedTheUnsafeFingerprintAsCipherSuitesDo() {
         val curves = "X25519MLKEM768,X25519"

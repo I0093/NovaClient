@@ -31,13 +31,13 @@ class UtilsTest {
 
     @Test
     fun ipv6IsOnByDefault() {
-        // PattNG: "Enable IPv6" reads as this while no value is stored.
+        // Nova: "Enable IPv6" reads as this while no value is stored.
         assertTrue(AppConfig.DEFAULT_IPV6_ENABLED)
     }
 
     @Test
     fun everyReadOfEnableIpv6TakesItsDefault() {
-        // PattNG: so that "Enable IPv6" reads as on everywhere while no value is stored. Upstream's default is off, and
+        // Nova: so that "Enable IPv6" reads as on everywhere while no value is stored. Upstream's default is off, and
         // its code reads the setting without one: the MASQUE outbound did after the merge of 2026-11-11, and left out
         // its IPv6 address and DNS servers while the VPN routed IPv6.
         val sources = File("src/main/java")

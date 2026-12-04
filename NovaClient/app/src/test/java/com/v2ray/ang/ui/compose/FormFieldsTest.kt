@@ -46,7 +46,7 @@ class FormFieldsTest {
         assertEquals(emptyList<String>(), filterDropdownOptions(names, "zzz"))
     }
 
-    // PattNG: a tap opens the menu only when it has something to list.
+    // Nova: a tap opens the menu only when it has something to list.
 
     @Test
     fun aMenuWithNothingToListStaysClosed() {

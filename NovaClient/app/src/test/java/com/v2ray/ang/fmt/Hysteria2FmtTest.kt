@@ -156,7 +156,7 @@ class Hysteria2FmtTest {
         assertEquals(null, reparsed.maxPacketSize)
     }
 
-    // PattNG: the ECH and finalMask share-link parameters.
+    // Nova: the ECH and finalMask share-link parameters.
 
     private fun createConfig(): ProfileItem =
         ProfileItem.create(EConfigType.HYSTERIA2).apply {
@@ -196,7 +196,7 @@ class Hysteria2FmtTest {
 
     @Test
     fun test_toUriAndParse_roundTripPreservesFinalMask() {
-        // PattNG: parse reads fm as the other links do, so toUri writes it as well.
+        // Nova: parse reads fm as the other links do, so toUri writes it as well.
         val json = """{"udp": [{"type": "salamander", "settings": {"password": "fm-pass"}}]}"""
         val config = createConfig().apply { finalMask = json }
 

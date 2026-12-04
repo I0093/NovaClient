@@ -61,7 +61,7 @@ class MainTestRequestsTest {
         assertFalse(requests.isTesting)
     }
 
-    // PattNG: the service answers a current request twice, the delay and then the IP lookup.
+    // Nova: the service answers a current request twice, the delay and then the IP lookup.
 
     @Test
     fun aCurrentRequestTakesItsSecondAnswerButNoOtherRequestsAnswer() {

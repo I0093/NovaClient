@@ -66,7 +66,7 @@ class ServerUiStateTest {
 
     @Test
     fun theCurvePreferencesAndSessionResumptionAreCarriedToTheProfile() {
-        // PattNG: the editor's curvePreferences dropdown and enableSessionResumption switch, after cipherSuites.
+        // Nova: the editor's curvePreferences dropdown and enableSessionResumption switch, after cipherSuites.
         val profile = ProfileItem.create(EConfigType.VLESS).apply {
             security = AppConfig.TLS
             curvePreferences = "X25519MLKEM768,X25519"
@@ -369,7 +369,7 @@ class ServerUiStateTest {
         assertEquals(false, state.hasOtherAetherSettings)
     }
 
-    // PattNG: the tcpUserTimeout, as typed, saved as a whole number above 0, kept where it does not count.
+    // Nova: the tcpUserTimeout, as typed, saved as a whole number above 0, kept where it does not count.
     @Test
     fun theTcpUserTimeoutOpensAsTheProfileHoldsItAndIsSavedAsAWholeNumberAboveZeroOrNone() {
         val profile = ProfileItem.create(EConfigType.VLESS).apply { tcpUserTimeout = 10000 }
@@ -577,7 +577,7 @@ class ServerUiStateTest {
 
     @Test
     fun theHysteria2ObfsShownIsTheOneTheOutboundUses() {
-        // PattNG: packet sizes make a profile gecko (ProfileItem.isGeckoObfs), so the screen shows gecko for them.
+        // Nova: packet sizes make a profile gecko (ProfileItem.isGeckoObfs), so the screen shows gecko for them.
         fun shown(fields: ProfileItem.() -> Unit) =
             ServerUiState.from(ProfileItem.create(EConfigType.HYSTERIA2).apply(fields)).shownHysteria2Obfs
 
@@ -592,7 +592,7 @@ class ServerUiStateTest {
 
     @Test
     fun anotherHysteria2ObfsDropsWhatWouldKeepTheOldOne() {
-        // PattNG: as a gecko link is imported, with its default packet sizes.
+        // Nova: as a gecko link is imported, with its default packet sizes.
         val profile = ProfileItem.create(EConfigType.HYSTERIA2).apply {
             obfs = "gecko"
             obfsPassword = "secret"

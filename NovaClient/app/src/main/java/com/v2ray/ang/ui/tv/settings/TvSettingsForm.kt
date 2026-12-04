@@ -379,7 +379,7 @@ internal fun TvSettingsRows.TvSettingsForm(
             enabled = effectiveLocalProxy,
             onCheckedChange = { socksEnableUdp = it }
         )
-        // PattNG: the port every Aether core listens on, the three after it taken as well; it is there with or without the local proxy.
+        // Nova: the port every Aether core listens on, the three after it taken as well; it is there with or without the local proxy.
         EditRow(
             title = stringResource(R.string.title_pref_aether_listen_port),
             value = aetherListenPort,

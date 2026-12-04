@@ -122,7 +122,7 @@ class UserAssetViewModelTest {
 
     companion object {
         /**
-         * PattNG: the settings storage as a subclass-mocked handle, as CoreOutboundBuilderTest makes one. The view model
+         * Nova: the settings storage as a subclass-mocked handle, as CoreOutboundBuilderTest makes one. The view model
          * reads the geo files source as it is made, and MMKV.initialize never runs in unit tests, so that the read threw
          * unless a test class that binds the storage happened to run first. The handle answers every read with the default
          * passed to it, as an empty store does, and as those of CoreOutboundBuilderTest, CoreConfigManagerTest and

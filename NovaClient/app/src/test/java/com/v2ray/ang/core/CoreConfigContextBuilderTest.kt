@@ -133,7 +133,7 @@ class CoreConfigContextBuilderTest {
         assertEquals(listOf(shared) to null, hops("shared"))
     }
 
-    // PattNG: before upstream #6438 PattNG wrote the names of a chain into proxyChainProfiles, a comma or a backslash
+    // Nova: before upstream #6438 Nova Client wrote the names of a chain into proxyChainProfiles, a comma or a backslash
     // inside a name after a backslash; such a chain moves into proxyChainProfileList with its names whole.
     @Test
     @Suppress("DEPRECATION")
@@ -148,7 +148,7 @@ class CoreConfigContextBuilderTest {
         assertEquals(emptyList<String>(), ProfileItem.proxyChainMembersOf(""))
 
         val chain = ProfileItem.create(EConfigType.PROXYCHAIN).apply { proxyChainProfiles = written }
-        // Not moved yet, as after a backup of an older PattNG is restored: its names read all the same.
+        // Not moved yet, as after a backup of an older Nova Client is restored: its names read all the same.
         assertEquals(names, chain.proxyChainMembers())
         assertTrue(chain.moveLegacyProxyChain())
         assertEquals(names, chain.proxyChainProfileList)

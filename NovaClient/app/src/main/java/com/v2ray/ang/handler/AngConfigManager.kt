@@ -283,7 +283,7 @@ object AngConfigManager {
 
             val v2raynConfigs = V2rayNFmt.parse(v2raynLines, subid)
             val allConfigs = v2raynConfigs + configs
-            // PattNG: WebSocket and HTTPUpgrade connect only with alpn http/1.1 or none, which shared links often lack
+            // Nova: WebSocket and HTTPUpgrade connect only with alpn http/1.1 or none, which shared links often lack
             allConfigs.forEach(TlsSettingsCheck::fixImportedAlpn)
 
             if (allConfigs.isNotEmpty()) {
@@ -599,7 +599,7 @@ object AngConfigManager {
                 it.subscription.lastUpdated = System.currentTimeMillis()
                 // Replaced on every successful update so the box disappears if the panel stops sending the headers.
                 it.subscription.usageInfo = usageInfo
-                // PattNG: the time and the usage info go onto the subscription as stored now, which keeps what an edit
+                // Nova: the time and the usage info go onto the subscription as stored now, which keeps what an edit
                 // wrote during the download; one removed meanwhile is not listed again, and the profiles just stored for
                 // it go with it.
                 if (!MmkvManager.finishSubscriptionUpdate(it.guid, it.subscription.lastUpdated, it.subscription.usageInfo)) {
@@ -627,7 +627,7 @@ object AngConfigManager {
      * @param subId The subscription ID.
      */
     fun removeInvalidServer(subId: String) {
-        // PattNG: among the profiles listed under the profile index lock, so that a profile an update stored, or a delete
+        // Nova: among the profiles listed under the profile index lock, so that a profile an update stored, or a delete
         // of the subscription removed, meanwhile, is not undone, by their results under the lock of the test results, so
         // that a test passing one meanwhile keeps it; a refusal is logged there.
         MmkvManager.tryRemoveFailedServers(subId)
@@ -639,7 +639,7 @@ object AngConfigManager {
      * @param subId The subscription ID.
      */
     fun sortByTestResultsForSub(subId: String) {
-        // PattNG: the list as stored under the profile index lock, so that a profile an update stored, or a delete of the
+        // Nova: the list as stored under the profile index lock, so that a profile an update stored, or a delete of the
         // subscription removed, meanwhile, is not undone; a refusal is logged there.
         MmkvManager.trySortServerList(subId) { guid ->
             val delay = MmkvManager.decodeServerAffiliationInfo(guid)?.testDelayMillis ?: 0L
@@ -683,7 +683,7 @@ object AngConfigManager {
         val subItem = SubscriptionItem()
         subItem.remarks = uri.fragment ?: "import sub"
         subItem.url = url
-        // PattNG: stored and listed in one hold of the profile index lock, checked; a refusal is logged there.
+        // Nova: stored and listed in one hold of the profile index lock, checked; a refusal is logged there.
         return if (MmkvManager.tryEncodeSubscription("", subItem) != null) 1 else 0
     }
 

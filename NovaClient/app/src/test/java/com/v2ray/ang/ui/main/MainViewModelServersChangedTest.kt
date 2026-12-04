@@ -199,7 +199,7 @@ class MainViewModelServersChangedTest {
 
     @Test
     fun theCurrentServerTestTakesTheTwoRepliesOfItsOwnRequestOnly() = runBlocking {
-        // PattNG: the service answers the delay and then the IP lookup of one request. A cancel before the delay ends the
+        // Nova: the service answers the delay and then the IP lookup of one request. A cancel before the delay ends the
         // test; a cancelled IP lookup keeps the delay shown; a reply to an older request changes nothing.
         val source = FakeSource()
         val viewModel = MainViewModel(mock<Application>(), SavedStateHandle(), source)

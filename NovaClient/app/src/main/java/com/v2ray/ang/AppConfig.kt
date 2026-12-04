@@ -66,10 +66,10 @@ object AppConfig {
     const val PREF_SOCKS_PASSWORD = "pref_socks_password"
     const val PREF_SOCKS_ENABLE_UDP = "pref_socks_enable_udp"
 
-    /** PattNG: the loopback port every Aether core listens on, whatever its profile; see SettingsManager.getAetherListenPort. */
+    /** Nova: the loopback port every Aether core listens on, whatever its profile; see SettingsManager.getAetherListenPort. */
     const val PREF_AETHER_LISTEN_PORT = "pref_aether_listen_port"
 
-    /** PattNG: the settings of the page that gets new WARP keys, which no profile shares; see AetherKeysSettings. */
+    /** Nova: the settings of the page that gets new WARP keys, which no profile shares; see AetherKeysSettings. */
     const val PREF_AETHER_KEYS_KIND = "pref_aether_keys_kind"
     const val PREF_AETHER_KEYS_ENROLL_ADDRESS = "pref_aether_keys_enroll_address"
     const val PREF_AETHER_KEYS_API_SNI = "pref_aether_keys_api_sni"
@@ -155,7 +155,7 @@ object AppConfig {
     const val TAG_BALANCER = "balancer-main"
     const val TAG_BALANCER_PRE = "balancer"
 
-    /** PattNG: the inbound the Aether core dials out through, and the outbound its traffic leaves Xray by. */
+    /** Nova: the inbound the Aether core dials out through, and the outbound its traffic leaves Xray by. */
     const val TAG_SECONDARY_SOCKS = "secondary-socks"
     const val TAG_EXIT_NODE = "exit-node"
 
@@ -213,12 +213,12 @@ object AppConfig {
     const val PORT_SOCKS = "10808"
     const val PORT_AETHER_SOCKS = "10819"
 
-    /** PattNG: where the Aether core asks for the ECH key, and the domain whose key it takes, unless a profile names others. */
+    /** Nova: where the Aether core asks for the ECH key, and the domain whose key it takes, unless a profile names others. */
     const val AETHER_ECH_DNS = "udp://1.1.1.1"
     const val AETHER_ECH_DOMAIN = "cloudflare-ech.com"
 
     /**
-     * PattNG: the server name the MASQUE handshakes of the Aether core put in their ClientHello, unless a profile names
+     * Nova: the server name the MASQUE handshakes of the Aether core put in their ClientHello, unless a profile names
      * another; the core's own default as well. The HTTP host of the CONNECT request stays the core's.
      */
     const val AETHER_MASQUE_SNI = "www.cloudflare.com"

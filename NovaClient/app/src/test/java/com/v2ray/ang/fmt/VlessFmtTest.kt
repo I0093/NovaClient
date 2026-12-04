@@ -92,7 +92,7 @@ class VlessFmtTest {
         assertEquals("code-1", reparsed?.dialMode)
     }
 
-    // PattNG: "cp" carries curvePreferences as the profile holds them, the comma percent-encoded, and "esr=1"
+    // Nova: "cp" carries curvePreferences as the profile holds them, the comma percent-encoded, and "esr=1"
     // enableSessionResumption when it is on; neither is written when unset.
     @Test
     fun test_toUriAndParse_carryCurvePreferencesAndSessionResumption() {
@@ -123,7 +123,7 @@ class VlessFmtTest {
         assertEquals(false, reparsedPlain?.enableSessionResumption)
     }
 
-    // PattNG: tcpUserTimeout, a sockopt option like dialMode, carried where the outbound connects over TCP
+    // Nova: tcpUserTimeout, a sockopt option like dialMode, carried where the outbound connects over TCP
     // (TcpUserTimeoutRule), and read back as a whole number above 0.
     @Test
     fun test_toUriAndParse_carryTcpUserTimeoutWhereItCounts() {

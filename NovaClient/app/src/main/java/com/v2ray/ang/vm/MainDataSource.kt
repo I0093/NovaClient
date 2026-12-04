@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.Flow
 import java.io.Closeable
 
 /**
- * PattNG: the storage and the services the main screen's view model uses, see MainViewModel, whose helpers call
- * them: upstream folded them into the view model, PattNG keeps them here for its tests to replace, see
+ * Nova: the storage and the services the main screen's view model uses, see MainViewModel, whose helpers call
+ * them: upstream folded them into the view model, Nova Client keeps them here for its tests to replace, see
  * MainViewModelServersChangedTest. [MainRepository] is the one the app uses.
  */
 interface MainDataSource : Closeable {
@@ -38,12 +38,12 @@ interface MainDataSource : Closeable {
     fun decodeAffiliationInfo(guid: String): ServerAffiliationInfo?
 
     /**
-     * PattNG: moves the profile [fromGuid] names to where the one [toGuid] names stands in the stored list of [groupId];
+     * Nova: moves the profile [fromGuid] names to where the one [toGuid] names stands in the stored list of [groupId];
      * false when the storage refused it, which leaves the list as it was.
      */
     fun moveServer(groupId: String, fromGuid: String, toGuid: String): Boolean
 
-    /** PattNG: removes the profile [guid] names; false when the storage refused it, which leaves the profile as it was. */
+    /** Nova: removes the profile [guid] names; false when the storage refused it, which leaves the profile as it was. */
     fun removeServer(guid: String): Boolean
     fun removeAllServer(): Int
     fun removeInvalidServerByGuid(guid: String): Int

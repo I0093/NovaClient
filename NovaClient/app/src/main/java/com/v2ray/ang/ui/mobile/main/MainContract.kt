@@ -59,7 +59,7 @@ data class MainUiState(
     val doubleColumnDisplay: Boolean = false,
     val shareQRCodeBitmap: Bitmap? = null,
     /**
-     * PattNG: a move of a profile the storage refused, still to be told, by a number of its own, so that a refusal set
+     * Nova: a move of a profile the storage refused, still to be told, by a number of its own, so that a refusal set
      * again right after the last one was told is told too; null when none, see [MainAction.MoveRefusalShown].
      */
     val moveRefusal: Int? = null
@@ -98,7 +98,7 @@ sealed interface MainAction {
     data class SelectServer(val guid: String) : MainAction
     data class RemoveServer(val guid: String) : MainAction
 
-    /** PattNG: a drag moved the profile [fromGuid] names to where the one [toGuid] names stands in [groupId]. */
+    /** Nova: a drag moved the profile [fromGuid] names to where the one [toGuid] names stands in [groupId]. */
     data class MoveServer(val groupId: String, val fromGuid: String, val toGuid: String) : MainAction
 
     data class EditServer(val guid: String, val profile: ProfileItem) : MainAction
@@ -113,7 +113,7 @@ sealed interface MainAction {
     data class LocateHandled(val target: LocateTarget) : MainAction
     data object Exit : MainAction
 
-    /** PattNG: the refusal of a move numbered [refusal], see [MainUiState.moveRefusal], was told. */
+    /** Nova: the refusal of a move numbered [refusal], see [MainUiState.moveRefusal], was told. */
     data class MoveRefusalShown(val refusal: Int) : MainAction
 }
 
@@ -156,7 +156,7 @@ internal class MainTestRequests {
 
     private var current: String? = null
 
-    // PattNG: the current request whose delay came in while its IP lookup may still answer, see answerCurrent.
+    // Nova: the current request whose delay came in while its IP lookup may still answer, see answerCurrent.
     private var answered: String? = null
     var bulk: Bulk? = null
         private set
@@ -174,7 +174,7 @@ internal class MainTestRequests {
     }
 
     /**
-     * PattNG: whether a reply belongs to the current request. The service answers it twice, the delay and then
+     * Nova: whether a reply belongs to the current request. The service answers it twice, the delay and then
      * the IP lookup: the first completes the request, the second is taken too, and a reply to any other request
      * is refused.
      */

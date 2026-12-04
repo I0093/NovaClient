@@ -132,7 +132,7 @@ class VmessFmtTest {
         assertEquals("code-1", reparsed?.dialMode)
     }
 
-    // PattNG: tcpUserTimeout, the "tut" member of the QR-code JSON, as PattN writes it: the number where it counts
+    // Nova: tcpUserTimeout, the "tut" member of the QR-code JSON, as the legacy code writes it: the number where it counts
     // (TcpUserTimeoutRule), blank otherwise.
     @Test
     fun test_toUriAndParse_carryTcpUserTimeoutInQrCodeJsonWhereItCounts() {
@@ -163,7 +163,7 @@ class VmessFmtTest {
         }
     }
 
-    // PattNG: the QR-code JSON carries them as its own "cp" and "esr" members, after "cs".
+    // Nova: the QR-code JSON carries them as its own "cp" and "esr" members, after "cs".
     @Test
     fun test_toUriAndParse_carryCurvePreferencesAndSessionResumptionInQrCodeJson() {
         val config = createConfig(null).apply {

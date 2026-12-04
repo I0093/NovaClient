@@ -32,7 +32,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** PattNG: the storage and the services of the main screen, as the app has them, see [MainDataSource]. */
+/** Nova: the storage and the services of the main screen, as the app has them, see [MainDataSource]. */
 class MainRepository(
     private val app: AngApplication
 ) : MainDataSource {

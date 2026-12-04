@@ -213,7 +213,7 @@ class AetherFmtTest {
         assertNull(bare?.dialMode)
     }
 
-    // PattNG: the exit-node's tcpUserTimeout, under the name of an ordinary link, only where the core of the link dials
+    // Nova: the exit-node's tcpUserTimeout, under the name of an ordinary link, only where the core of the link dials
     // out over TCP (TcpUserTimeoutRule): MASQUE over HTTP/2 here, not over HTTP/3.
     @Test
     fun theExitNodesTcpUserTimeoutSurvivesTheRoundTripWhereTheCoreConnectsOverTcp() {
