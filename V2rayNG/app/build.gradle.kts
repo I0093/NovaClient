@@ -18,7 +18,7 @@ android {
         minSdk = 29
         targetSdk = 37
         versionCode = 1
-        versionName = (project.findProperty("pattngVersion") as? String)?.takeIf { it.isNotBlank() } ?: "1.0"
+        versionName = (project.findProperty("novaVersion") as? String)?.takeIf { it.isNotBlank() } ?: "1.0"
 
         val abiFilterList = (properties["ABI_FILTERS"] as? String)?.split(';')
         splits {

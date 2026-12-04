@@ -69,7 +69,7 @@ import com.v2ray.ang.ui.mobile.main.component.MainDestination
 import com.v2ray.ang.ui.mobile.main.component.drawerItems
 import com.v2ray.ang.ui.mobile.main.component.primaryDrawerItems
 
-private val V2rayNgFontFamily = FontFamily(Font(R.font.montserrat_thin))
+private val NovaFontFamily = FontFamily(Font(R.font.montserrat_thin))
 private val TvDrawerCollapsedWidth = 72.dp
 private val TvDrawerExpandedWidth = 272.dp
 private const val TV_DRAWER_WIDTH_ANIMATION_DURATION_MILLIS = 100
@@ -84,7 +84,7 @@ internal fun AppBrandTitle(
         text = stringResource(R.string.app_name),
         modifier = modifier,
         style = style.copy(
-            fontFamily = V2rayNgFontFamily,
+            fontFamily = NovaFontFamily,
             fontWeight = FontWeight.Thin
         ),
         textAlign = textAlign
