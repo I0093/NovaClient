@@ -845,6 +845,7 @@
     <string name="connection_connecting">Connecting…</string>
     <string name="connection_disconnecting">Disconnecting…</string>
     <string name="connection_status_connected">Connected</string>
+    <string name="connection_status_connected_no_internet">Connected — no internet</string>
     <string name="connection_status_disconnected">Disconnected</string>
     <string name="nova_acc_cancel_connection">Cancel connection</string>
     <string name="nova_core_xray" translatable="false">Xray Core</string>

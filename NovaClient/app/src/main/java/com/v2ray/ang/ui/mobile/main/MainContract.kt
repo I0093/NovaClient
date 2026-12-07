@@ -13,6 +13,7 @@ import java.util.UUID
 sealed interface MainStatus {
     data object Disconnected : MainStatus
     data object Connected : MainStatus
+    data object ConnectedNoInternet : MainStatus
 
     /** Running, but the profile is still bringing its tunnel up; the daemon supplies the text. */
     data class Connecting(val message: String) : MainStatus
@@ -46,6 +47,7 @@ data class MainUiState(
     val selectedGuid: String? = null,
     val selectedProfile: ProfileItem? = null,
     val isRunning: Boolean = false,
+    val isInternetReachable: Boolean = false,
     val isTesting: Boolean = false,
     val status: MainStatus = MainStatus.Disconnected,
     val connectedAtMillis: Long = 0L,

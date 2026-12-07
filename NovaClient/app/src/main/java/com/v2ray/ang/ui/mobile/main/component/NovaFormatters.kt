@@ -9,6 +9,7 @@ import java.util.Locale
 enum class ConnectVisualState {
     DISCONNECTED,
     CONNECTING,
+    CONNECTED_NO_INTERNET,
     CONNECTED,
     DISCONNECTING,
 }
@@ -29,10 +30,16 @@ private const val UNAVAILABLE_DASH = "—"
 private const val REGIONAL_INDICATOR_START = 0x1F1E6
 private const val REGIONAL_INDICATOR_END = 0x1F1FF
 
-/** Resolves the four real service states for both the connect button and the status header. */
-fun resolveConnectVisualState(isRunning: Boolean, status: MainStatus): ConnectVisualState = when {
+/** Resolves the real service states for both the connect button and the status header. */
+fun resolveConnectVisualState(
+    isRunning: Boolean,
+    status: MainStatus,
+    hasInternet: Boolean = true,
+): ConnectVisualState = when {
     status is MainStatus.Disconnecting -> ConnectVisualState.DISCONNECTING
     status is MainStatus.Connecting -> ConnectVisualState.CONNECTING
+    isRunning && (status is MainStatus.ConnectedNoInternet || !hasInternet) ->
+        ConnectVisualState.CONNECTED_NO_INTERNET
     isRunning -> ConnectVisualState.CONNECTED
     else -> ConnectVisualState.DISCONNECTED
 }

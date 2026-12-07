@@ -105,7 +105,9 @@ fun NovaHomeScreen(
     val haptic = LocalHapticFeedback.current
     val colors = NovaTheme.colors
     val scrollState = rememberScrollState()
-    val connectState = resolveConnectVisualState(uiState.isRunning, uiState.status)
+    val connectState = resolveConnectVisualState(uiState.isRunning, uiState.status, uiState.isInternetReachable)
+    val isSessionActive = connectState == ConnectVisualState.CONNECTED ||
+        connectState == ConnectVisualState.CONNECTED_NO_INTERNET
     val selectedProfile = uiState.selectedProfile
     val specs = remember(selectedProfile) { extractProfileSpecs(selectedProfile) }
 
@@ -120,7 +122,7 @@ fun NovaHomeScreen(
 
     var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(connectState, uiState.connectedAtMillis) {
-        if (connectState == ConnectVisualState.CONNECTED && uiState.connectedAtMillis > 0L) {
+        if (isSessionActive && uiState.connectedAtMillis > 0L) {
             while (true) {
                 nowMillis = System.currentTimeMillis()
                 val remainder = ((nowMillis - uiState.connectedAtMillis).coerceAtLeast(0L)) % 1000L
@@ -129,7 +131,7 @@ fun NovaHomeScreen(
         }
     }
     val elapsedMillis = when {
-        connectState == ConnectVisualState.CONNECTED && uiState.connectedAtMillis > 0L ->
+        isSessionActive && uiState.connectedAtMillis > 0L ->
             (nowMillis - uiState.connectedAtMillis).coerceAtLeast(0L)
         connectState == ConnectVisualState.DISCONNECTING && uiState.connectedAtMillis > 0L ->
             (nowMillis - uiState.connectedAtMillis).coerceAtLeast(0L)
@@ -591,7 +593,9 @@ private fun NovaServerCard(
         }
     }
     val validExitIp = exitIp?.takeIf { it.isNotBlank() }
-    val showPingChip = pingMillis != null || isTestingPing || connectState == ConnectVisualState.CONNECTED
+    val showPingChip = pingMillis != null || isTestingPing ||
+        connectState == ConnectVisualState.CONNECTED ||
+        connectState == ConnectVisualState.CONNECTED_NO_INTERNET
     val showMetaRow = validExitIp != null || showPingChip
     val titleText = profile?.remarks?.takeIf { it.isNotBlank() }
         ?: stringResource(R.string.nova_no_config_selected)
@@ -835,7 +839,8 @@ private fun NovaServerCard(
                                     .height(30.dp)
                                     .clip(RoundedCornerShape(12.dp))
                                     .clickable(
-                                        enabled = connectState == ConnectVisualState.CONNECTED,
+                                        enabled = connectState == ConnectVisualState.CONNECTED ||
+                                            connectState == ConnectVisualState.CONNECTED_NO_INTERNET,
                                         role = Role.Button,
                                         onClick = onTestPing,
                                     ),
@@ -1207,13 +1212,15 @@ private fun NovaConnectButtonCard(
 
     val stateLabel = when (connectState) {
         ConnectVisualState.CONNECTED -> stringResource(R.string.connection_status_connected)
+        ConnectVisualState.CONNECTED_NO_INTERNET -> stringResource(R.string.connection_status_connected_no_internet)
         ConnectVisualState.DISCONNECTED -> stringResource(R.string.connection_status_disconnected)
         ConnectVisualState.CONNECTING -> stringResource(R.string.connection_connecting)
         ConnectVisualState.DISCONNECTING -> stringResource(R.string.connection_disconnecting)
     }
 
     val accessibilityLabel = when (connectState) {
-        ConnectVisualState.CONNECTED -> stringResource(R.string.action_disconnect)
+        ConnectVisualState.CONNECTED,
+        ConnectVisualState.CONNECTED_NO_INTERNET -> stringResource(R.string.action_disconnect)
         ConnectVisualState.DISCONNECTED -> stringResource(R.string.action_connect)
         ConnectVisualState.CONNECTING -> stringResource(R.string.nova_acc_cancel_connection)
         ConnectVisualState.DISCONNECTING -> stringResource(R.string.connection_disconnecting)
@@ -1221,6 +1228,7 @@ private fun NovaConnectButtonCard(
 
     val contentColor = when (connectState) {
         ConnectVisualState.CONNECTED -> colors.onLime
+        ConnectVisualState.CONNECTED_NO_INTERNET -> Color.White
         ConnectVisualState.DISCONNECTED,
         ConnectVisualState.CONNECTING,
         ConnectVisualState.DISCONNECTING -> colors.onNeutralButton
@@ -1229,6 +1237,9 @@ private fun NovaConnectButtonCard(
     val containerBrush = when (connectState) {
         ConnectVisualState.CONNECTED -> Brush.horizontalGradient(
             listOf(colors.lime, colors.limePressed)
+        )
+        ConnectVisualState.CONNECTED_NO_INTERNET -> Brush.horizontalGradient(
+            listOf(colors.pingFairOrange, colors.pingFairOrange.copy(alpha = 0.85f))
         )
         ConnectVisualState.DISCONNECTED -> Brush.horizontalGradient(
             listOf(colors.disconnectedButton, colors.disconnectedButton)
@@ -1243,15 +1254,18 @@ private fun NovaConnectButtonCard(
 
     val shadowColor = when (connectState) {
         ConnectVisualState.CONNECTED -> colors.lime.copy(alpha = if (colors.isDark) 0.45f else 0.60f)
+        ConnectVisualState.CONNECTED_NO_INTERNET -> colors.pingFairOrange.copy(alpha = if (colors.isDark) 0.40f else 0.50f)
         ConnectVisualState.DISCONNECTED,
         ConnectVisualState.CONNECTING,
         ConnectVisualState.DISCONNECTING -> colors.cardShadow.copy(alpha = if (colors.isDark) 0.45f else 0.18f)
     }
-    val elevation = if (connectState == ConnectVisualState.CONNECTED) 16.dp else 8.dp
-    val borderColor = if (connectState == ConnectVisualState.CONNECTED) {
-        colors.limePressed.copy(alpha = 0.6f)
-    } else {
-        colors.cardBorder
+    val elevation = if (connectState == ConnectVisualState.CONNECTED ||
+        connectState == ConnectVisualState.CONNECTED_NO_INTERNET
+    ) 16.dp else 8.dp
+    val borderColor = when (connectState) {
+        ConnectVisualState.CONNECTED -> colors.limePressed.copy(alpha = 0.6f)
+        ConnectVisualState.CONNECTED_NO_INTERNET -> colors.pingFairOrange.copy(alpha = 0.8f)
+        else -> colors.cardBorder
     }
 
     Surface(
@@ -1352,11 +1366,11 @@ private fun NovaConnectButtonCard(
                 Text(
                     text = stateLabel,
                     fontFamily = NovaTheme.uiFontFamily,
-                    fontSize = 15.sp,
-                    lineHeight = 20.sp,
+                    fontSize = if (connectState == ConnectVisualState.CONNECTED_NO_INTERNET) 13.sp else 15.sp,
+                    lineHeight = if (connectState == ConnectVisualState.CONNECTED_NO_INTERNET) 16.sp else 20.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = contentColor,
-                    maxLines = 1,
+                    maxLines = if (connectState == ConnectVisualState.CONNECTED_NO_INTERNET) 2 else 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

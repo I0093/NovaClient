@@ -1,7 +1,11 @@
 package com.v2ray.ang.vm
 
 import android.app.Application
+import android.content.Context
 import android.graphics.Bitmap
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -174,9 +178,11 @@ class MainViewModel(
     private var bulkTestJob: Job? = null
     private var remoteIpJob: Job? = null
     private var autoPingJob: Job? = null
+    private var networkProbeJob: Job? = null
     private var connectTimeoutJob: Job? = null
     private var connectAttemptCancelled: Boolean = false
     private var selectedProfileJob: Job? = null
+    private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
     private val initialPageReady = CompletableDeferred<Unit>()
 
@@ -197,6 +203,7 @@ class MainViewModel(
     init {
         collectServiceEvents()
         setupGroupTab()
+        registerNetworkCallback()
     }
 
     private fun collectServiceEvents() {
@@ -217,6 +224,14 @@ class MainViewModel(
         connectTimeoutJob?.cancel()
         connectTimeoutJob = null
         autoPingJob?.cancel()
+        networkProbeJob?.cancel()
+        networkCallback?.let { cb ->
+            runCatching {
+                val cm = getApplication<Application>().getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+                cm?.unregisterNetworkCallback(cb)
+            }
+            networkCallback = null
+        }
         remoteIpJob?.cancel()
         _uiState.update {
             it.copy(
@@ -255,7 +270,8 @@ class MainViewModel(
                 connectTimeoutJob = null
                 updateRunningState(true, clearTestingText = false)
                 refreshRemoteEndpointIfConnected()
-                startAutoPingLoop(immediate = _uiState.value.lastPingMillis == null)
+                val lastPing = _uiState.value.lastPingMillis
+                startAutoPingLoop(immediate = lastPing == null || lastPing < 0L)
             }
             MainServiceEvent.StateNotRunning -> {
                 initIntendedState(false)
@@ -274,11 +290,14 @@ class MainViewModel(
                 connectTimeoutJob?.cancel()
                 connectTimeoutJob = null
                 _uiState.update { current ->
-                    if (current.connectedAtMillis == 0L) {
-                        current.copy(connectedAtMillis = System.currentTimeMillis())
-                    } else {
-                        current
-                    }
+                    current.copy(
+                        isInternetReachable = false,
+                        connectedAtMillis = if (current.connectedAtMillis == 0L) {
+                            System.currentTimeMillis()
+                        } else {
+                            current.connectedAtMillis
+                        }
+                    )
                 }
                 updateRunningState(true)
                 refreshRemoteEndpointIfConnected(force = true)
@@ -368,6 +387,7 @@ class MainViewModel(
                     }
                     current.copy(
                         isTesting = testRequests.isTesting,
+                        isInternetReachable = event.result.delayMillis >= 0L,
                         status = MainStatus.ConnectionTest(event.result),
                         lastPingMillis = event.result.delayMillis,
                         lastPingError = event.result.errorMessage.takeIf { it.isNotBlank() },
@@ -451,6 +471,7 @@ class MainViewModel(
     internal fun formatStatus(status: MainStatus): String = when (status) {
         MainStatus.Disconnected -> getString(R.string.connection_not_connected)
         MainStatus.Connected -> getString(R.string.connection_connected)
+        MainStatus.ConnectedNoInternet -> getString(R.string.connection_status_connected_no_internet)
         is MainStatus.Connecting -> status.message.ifBlank { getString(R.string.connection_connecting) }
         MainStatus.Disconnecting -> getString(R.string.connection_disconnecting)
         MainStatus.Testing -> getString(R.string.connection_test_testing)
@@ -1362,16 +1383,68 @@ class MainViewModel(
     private fun clearLiveConnectionTelemetry() {
         autoPingJob?.cancel()
         autoPingJob = null
+        networkProbeJob?.cancel()
+        networkProbeJob = null
         remoteIpJob?.cancel()
         remoteIpJob = null
         _uiState.update {
             it.copy(
+                isInternetReachable = false,
                 connectedAtMillis = 0L,
                 endpoint = RemoteEndpointUiState(),
                 lastPingMillis = null,
                 lastPingError = null,
                 traffic = TrafficUiState(),
             )
+        }
+    }
+
+    private fun registerNetworkCallback() {
+        runCatching {
+            val cm = getApplication<Application>().getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+                ?: return
+            val callback = object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) {
+                    onNetworkChanged(networkAvailable = true)
+                }
+
+                override fun onLost(network: Network) {
+                    val active = cm.activeNetwork
+                    val hasInternet = active != null &&
+                        cm.getNetworkCapabilities(active)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+                    onNetworkChanged(networkAvailable = hasInternet)
+                }
+
+                override fun onCapabilitiesChanged(network: Network, networkCapabilities: NetworkCapabilities) {
+                    if (networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) {
+                        onNetworkChanged(networkAvailable = true)
+                    }
+                }
+            }
+            networkCallback = callback
+            cm.registerDefaultNetworkCallback(callback)
+        }
+    }
+
+    internal fun onNetworkChanged(networkAvailable: Boolean) {
+        val state = _uiState.value
+        if (!state.isRunning || state.status is MainStatus.Connecting || state.status is MainStatus.Disconnecting) return
+        if (!networkAvailable) {
+            networkProbeJob?.cancel()
+            networkProbeJob = null
+            _uiState.update { it.copy(isInternetReachable = false) }
+            return
+        }
+        networkProbeJob?.cancel()
+        networkProbeJob = viewModelScope.launch {
+            delay(NETWORK_CHANGE_PROBE_DELAY_MS)
+            val current = _uiState.value
+            if (!current.isRunning || current.status is MainStatus.Connecting || current.status is MainStatus.Disconnecting) {
+                return@launch
+            }
+            if (!testRequests.isTesting) {
+                testCurrentServerRealPing(showLoadingIndicator = !current.isInternetReachable)
+            }
         }
     }
 
@@ -1394,6 +1467,14 @@ class MainViewModel(
         reloadJob?.cancel()
         filterJob?.cancel()
         autoPingJob?.cancel()
+        networkProbeJob?.cancel()
+        networkCallback?.let { cb ->
+            runCatching {
+                val cm = getApplication<Application>().getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+                cm?.unregisterNetworkCallback(cb)
+            }
+            networkCallback = null
+        }
         remoteIpJob?.cancel()
         selectedProfileJob?.cancel()
         cancelAllPing()
@@ -1531,6 +1612,7 @@ class MainViewModel(
         private const val TEST_RESULT_FLUSH_INTERVAL_MS = 500L
         private const val AUTO_PING_INITIAL_DELAY_MS = 300L
         private const val AUTO_PING_REFRESH_INTERVAL_MS = 30_000L
+        private const val NETWORK_CHANGE_PROBE_DELAY_MS = 600L
         private const val CONNECT_TIMEOUT_MS = 30_000L
         private const val ENDPOINT_RETRY_DELAY_MS = 1_500L
         internal const val TRAFFIC_HISTORY_LIMIT = 30
