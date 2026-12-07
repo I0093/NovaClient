@@ -486,7 +486,7 @@ class CoreConfigManagerTest {
     }
 
     @Test
-    fun twoHopChainRecordsOnlyOutermostHopAsWireOutbound() {
+    fun twoHopChainRecordsOnlyFirstHopAsCountedOutbound() {
         val hop0 = ProfileItem.create(EConfigType.VLESS).apply {
             remarks = "hop0"; server = "1.1.1.1"; serverPort = "443"; password = "11111111-1111-1111-1111-111111111111"
         }
@@ -519,13 +519,13 @@ class CoreConfigManagerTest {
             nonWireTags = nonWireTags,
         )
 
-        val wireTags = CoreConfigManager.wireOutboundTagsOf(v2rayConfig.outbounds, nonWireTags)
-        assertEquals(setOf("proxy-proxy-1", AppConfig.TAG_DIRECT), wireTags)
-        assertEquals(setOf(AppConfig.TAG_PROXY), nonWireTags)
+        val countedTags = CoreConfigManager.wireOutboundTagsOf(v2rayConfig.outbounds, nonWireTags)
+        assertEquals(setOf(AppConfig.TAG_PROXY, AppConfig.TAG_DIRECT), countedTags)
+        assertEquals(setOf("proxy-proxy-1"), nonWireTags)
     }
 
     @Test
-    fun threeHopChainRecordsOnlyOutermostHopAsWireOutbound() {
+    fun threeHopChainRecordsOnlyFirstHopAsCountedOutbound() {
         val hop0 = ProfileItem.create(EConfigType.VLESS).apply {
             remarks = "hop0"; server = "1.1.1.1"; serverPort = "443"; password = "11111111-1111-1111-1111-111111111111"
         }
@@ -561,9 +561,47 @@ class CoreConfigManagerTest {
             nonWireTags = nonWireTags,
         )
 
-        val wireTags = CoreConfigManager.wireOutboundTagsOf(v2rayConfig.outbounds, nonWireTags)
-        assertEquals(setOf("proxy-proxy-2", AppConfig.TAG_DIRECT), wireTags)
-        assertEquals(setOf(AppConfig.TAG_PROXY, "proxy-proxy-1"), nonWireTags)
+        val countedTags = CoreConfigManager.wireOutboundTagsOf(v2rayConfig.outbounds, nonWireTags)
+        assertEquals(setOf(AppConfig.TAG_PROXY, AppConfig.TAG_DIRECT), countedTags)
+        assertEquals(setOf("proxy-proxy-1", "proxy-proxy-2"), nonWireTags)
+    }
+
+    @Test
+    fun customJsonChainCountsOnlyFirstHopAndExcludesDialedTargets() {
+        val twoHopJson = JsonUtil.parseString(
+            """
+            {
+              "outbounds": [
+                { "tag": "proxy", "protocol": "vless", "streamSettings": { "sockopt": { "dialerProxy": "masque-out" } } },
+                { "tag": "masque-out", "protocol": "freedom" },
+                { "tag": "direct", "protocol": "freedom" },
+                { "tag": "block", "protocol": "blackhole" },
+                { "tag": "exit-node", "protocol": "freedom" }
+              ]
+            }
+            """.trimIndent()
+        )!!.asJsonObject
+        assertEquals(
+            setOf(AppConfig.TAG_PROXY, AppConfig.TAG_DIRECT),
+            CoreConfigManager.wireOutboundTagsOfCustomJson(twoHopJson),
+        )
+
+        val threeHopJson = JsonUtil.parseString(
+            """
+            {
+              "outbounds": [
+                { "tag": "proxy", "protocol": "vless", "streamSettings": { "sockopt": { "dialerProxy": "hop-1" } } },
+                { "tag": "hop-1", "protocol": "vless", "streamSettings": { "sockopt": { "dialerProxy": "hop-2" } } },
+                { "tag": "hop-2", "protocol": "freedom" },
+                { "tag": "direct", "protocol": "freedom" }
+              ]
+            }
+            """.trimIndent()
+        )!!.asJsonObject
+        assertEquals(
+            setOf(AppConfig.TAG_PROXY, AppConfig.TAG_DIRECT),
+            CoreConfigManager.wireOutboundTagsOfCustomJson(threeHopJson),
+        )
     }
 
     @Test

@@ -982,16 +982,16 @@ object CoreServiceManager {
 
 /**
  * Returns true when [tag] should contribute to the UI traffic counters for a config whose
- * wire-level outbound tags are [wireOutboundTags]. Excludes [AppConfig.TAG_EXIT_NODE] and
- * [AppConfig.TAG_BLOCKED], and when [wireOutboundTags] is non-empty, requires [tag] to be in it.
+ * first-hop outbound tags are [wireOutboundTags]. Excludes [AppConfig.TAG_EXIT_NODE] and
+ * [AppConfig.TAG_BLOCKED], and requires [tag] to be in [wireOutboundTags].
  */
 internal fun isCountedWireOutbound(tag: String, wireOutboundTags: Set<String>): Boolean {
     if (tag == AppConfig.TAG_EXIT_NODE || tag == AppConfig.TAG_BLOCKED) return false
-    return wireOutboundTags.isEmpty() || tag in wireOutboundTags
+    return tag in wireOutboundTags
 }
 
 /**
- * Holds the per-session outbound traffic counters and wire-level outbound filter for
+ * Holds the per-session outbound traffic counters and first-hop outbound filter for
  * [CoreServiceManager]. Callers must synchronize access under `statsLock`.
  */
 internal class SessionTrafficState {
@@ -1008,6 +1008,7 @@ internal class SessionTrafficState {
 
     fun pollPayload(payload: String) {
         val wireTags = wireOutboundTags
+        val fallbackPerTag = if (wireTags.isEmpty()) linkedMapOf<String, Pair<Long, Long>>() else null
         payload.split(';').forEach { entry ->
             if (entry.isBlank()) return@forEach
 
@@ -1021,11 +1022,27 @@ internal class SessionTrafficState {
             val key = tag to direction
             notificationPendingStats[key] = (notificationPendingStats[key] ?: 0L) + value
 
-            if (isCountedWireOutbound(tag, wireTags)) {
+            if (fallbackPerTag != null) {
+                if (tag != AppConfig.TAG_EXIT_NODE && tag != AppConfig.TAG_BLOCKED) {
+                    val current = fallbackPerTag[tag] ?: (0L to 0L)
+                    fallbackPerTag[tag] = when (direction) {
+                        AppConfig.DOWNLINK -> (current.first + value) to current.second
+                        AppConfig.UPLINK -> current.first to (current.second + value)
+                        else -> current
+                    }
+                }
+            } else if (isCountedWireOutbound(tag, wireTags)) {
                 when (direction) {
                     AppConfig.DOWNLINK -> uiPendingDownlink += value
                     AppConfig.UPLINK -> uiPendingUplink += value
                 }
+            }
+        }
+        if (fallbackPerTag != null) {
+            val busiest = fallbackPerTag.entries.maxByOrNull { (_, traffic) -> traffic.first + traffic.second }
+            if (busiest != null) {
+                uiPendingDownlink += busiest.value.first
+                uiPendingUplink += busiest.value.second
             }
         }
     }

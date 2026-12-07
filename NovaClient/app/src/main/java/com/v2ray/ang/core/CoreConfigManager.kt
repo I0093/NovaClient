@@ -467,18 +467,10 @@ object CoreConfigManager {
             if (i == aetherHop) continue
             chainOutbounds[i].ensureSockopt().dialerProxy = chainOutbounds[i + 1].tag
         }
-        // Only the outermost hop writes to the wire; for an Aether chain, keep the Aether hop itself
-        // counted once and exclude upstream dialerProxy hops as well as downstream exit-node hops.
-        if (aetherHop < 0) {
-            for (i in 0 until chainOutbounds.size - 1) {
-                nonWireTags.add(chainOutbounds[i].tag)
-            }
-        } else {
-            for (i in chainOutbounds.indices) {
-                if (i != aetherHop) {
-                    nonWireTags.add(chainOutbounds[i].tag)
-                }
-            }
+        // Count only the first (innermost) chain hop so payload traffic is measured without outer encryption overhead;
+        // all outer hops dialed through another hop are excluded.
+        for (i in 1 until chainOutbounds.size) {
+            nonWireTags.add(chainOutbounds[i].tag)
         }
 
         if (prepend) {
@@ -622,9 +614,8 @@ object CoreConfigManager {
      * used fails it with a message from [context] meant for the screen.
      */
     /**
-     * Returns outbound tags in [outbounds] that write directly to the wire, excluding
-     * [AppConfig.TAG_EXIT_NODE], [AppConfig.TAG_BLOCKED], and any [nonWireTags] recorded while
-     * building proxy chains.
+     * Returns first-hop outbound tags in [outbounds] counted for UI traffic, excluding
+     * [AppConfig.TAG_EXIT_NODE], [AppConfig.TAG_BLOCKED], and any outer chain hop tags in [nonWireTags].
      */
     internal fun wireOutboundTagsOf(
         outbounds: List<V2rayConfig.OutboundBean>,
@@ -640,23 +631,32 @@ object CoreConfigManager {
         }
         .toSet()
 
-    private fun wireOutboundTagsOfCustomJson(json: JsonObject): Set<String> {
+    internal fun wireOutboundTagsOfCustomJson(json: JsonObject): Set<String> {
         val outbounds = json.getAsJsonArray("outbounds") ?: return emptySet()
-        return outbounds
+        val outboundObjects = outbounds
             .asSequence()
             .mapNotNull { element -> element.takeIf { it.isJsonObject }?.asJsonObject }
+            .toList()
+        val dialedTargets = outboundObjects
+            .asSequence()
             .mapNotNull { outbound ->
-                val tag = outbound.get("tag")?.takeIf { it.isJsonPrimitive }?.asString.orEmpty()
-                if (tag.isBlank() || tag == AppConfig.TAG_EXIT_NODE || tag == AppConfig.TAG_BLOCKED) {
-                    return@mapNotNull null
-                }
-                val dialerProxy = outbound
+                outbound
                     .getAsJsonObject("streamSettings")
                     ?.getAsJsonObject("sockopt")
                     ?.get("dialerProxy")
                     ?.takeIf { it.isJsonPrimitive }
                     ?.asString
-                if (!dialerProxy.isNullOrBlank()) return@mapNotNull null
+                    ?.takeIf { it.isNotBlank() }
+            }
+            .toSet()
+        return outboundObjects
+            .asSequence()
+            .mapNotNull { outbound ->
+                val tag = outbound.get("tag")?.takeIf { it.isJsonPrimitive }?.asString.orEmpty()
+                if (tag.isBlank() || tag == AppConfig.TAG_EXIT_NODE || tag == AppConfig.TAG_BLOCKED) {
+                    return@mapNotNull null
+                }
+                if (tag in dialedTargets) return@mapNotNull null
                 tag
             }
             .toSet()
