@@ -16,6 +16,7 @@ import com.v2ray.ang.BuildConfig
 import com.v2ray.ang.contracts.ServiceControl
 import com.v2ray.ang.contracts.Tun2SocksControl
 import com.v2ray.ang.core.CoreServiceManager
+import com.v2ray.ang.core.LauncherManager
 import com.v2ray.ang.handler.AppLocaleManager
 import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.handler.NotificationManager
@@ -80,19 +81,41 @@ class CoreVpnService : VpnService(), ServiceControl {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         NotificationManager.ensureForeground()
+        val hasIntendedState = MmkvManager.hasVpnIntendedOn()
+        val serviceRunning = CoreServiceManager.isServiceRunning()
+        val intendedOn = if (hasIntendedState) {
+            MmkvManager.decodeVpnIntendedOn()
+        } else {
+            serviceRunning.also { MmkvManager.encodeVpnIntendedOn(it) }
+        }
+        val decision = resolveStartDecision(
+            intentAction = intent?.action,
+            isNullIntent = intent == null,
+            isBootStart = intent?.getBooleanExtra(LauncherManager.EXTRA_BOOT_START, false) == true,
+            hasIntendedState = hasIntendedState,
+            intendedOn = intendedOn,
+            serviceRunning = serviceRunning,
+        )
+        LogUtil.i(
+            AppConfig.TAG,
+            "StartCore-VPN: start=${decision.source.label} blockedByIntendedState=${decision.blockedByIntendedState}"
+        )
+        if (decision.blockedByIntendedState) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
         // Always-on VPN restarts from OS deliver intent.action == SERVICE_INTERFACE or null intent.
         // Reset any stuck start lock left by a killed process to allow setupVpnService() to run.
-        val isSystemVpnStart = intent == null || intent.action == SERVICE_INTERFACE
-        if (isSystemVpnStart) {
+        if (decision.isSystemVpnStart) {
             unlockStart()
         }
         if (!tryLockStart()) {
             LogUtil.w(AppConfig.TAG, "StartCore-VPN: Start already in progress")
             return START_NOT_STICKY
         }
-        LogUtil.i(AppConfig.TAG, "StartCore-VPN: Service command received, systemVpnStart=$isSystemVpnStart")
         if (!setupVpnService()) {
             unlockStart()
+            MmkvManager.encodeVpnIntendedOn(false)
             // Stop service if setup fails to avoid infinite restart loops (START_STICKY)
             stopSelf()
             return START_NOT_STICKY
@@ -369,6 +392,7 @@ class CoreVpnService : VpnService(), ServiceControl {
         CoreServiceManager.stopCoreLoop()
 
         if (isForced) {
+            MmkvManager.encodeVpnIntendedOn(false)
             //stopSelf has to be called ahead of mInterface.close(). otherwise v2ray core cannot be stooped
             //It's strage but true.
             //This can be verified by putting stopself() behind and call stopLoop and startLoop
@@ -404,6 +428,44 @@ class CoreVpnService : VpnService(), ServiceControl {
     fun unlockStart() {
         isStartingLock.set(false)
         LogUtil.w(AppConfig.TAG, "StartCore-VPN: unlockStart")
+    }
+
+    internal enum class StartSource(val label: String) {
+        USER("user"),
+        BOOT_RECEIVER("boot receiver"),
+        STICKY_RESTART("sticky restart"),
+        SYSTEM_VPN_START("system VPN start"),
+    }
+
+    internal data class StartDecision(
+        val source: StartSource,
+        val isSystemVpnStart: Boolean,
+        val blockedByIntendedState: Boolean,
+    )
+
+    internal companion object {
+        internal fun resolveStartDecision(
+            intentAction: String?,
+            isNullIntent: Boolean,
+            isBootStart: Boolean,
+            hasIntendedState: Boolean,
+            intendedOn: Boolean,
+            serviceRunning: Boolean,
+        ): StartDecision {
+            val source = when {
+                isNullIntent -> StartSource.STICKY_RESTART
+                intentAction == SERVICE_INTERFACE -> StartSource.SYSTEM_VPN_START
+                isBootStart -> StartSource.BOOT_RECEIVER
+                else -> StartSource.USER
+            }
+            val isSystemVpnStart = source == StartSource.STICKY_RESTART || source == StartSource.SYSTEM_VPN_START
+            val effectiveIntendedOn = if (hasIntendedState) intendedOn else serviceRunning
+            return StartDecision(
+                source = source,
+                isSystemVpnStart = isSystemVpnStart,
+                blockedByIntendedState = isSystemVpnStart && !effectiveIntendedOn,
+            )
+        }
     }
 }
 

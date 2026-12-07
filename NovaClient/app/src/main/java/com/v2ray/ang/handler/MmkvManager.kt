@@ -1233,6 +1233,19 @@ object MmkvManager {
         return decodeSettingsBool(PREF_IS_BOOTED, false)
     }
 
+    private const val PREF_VPN_INTENDED_ON = "pref_vpn_intended_on"
+
+    /** Whether the user's intended VPN state has been recorded in settings yet. */
+    fun hasVpnIntendedOn(): Boolean = settingsStorage.containsKey(PREF_VPN_INTENDED_ON)
+
+    /** Returns whether the user last intended the VPN to be on. */
+    fun decodeVpnIntendedOn(): Boolean = decodeSettingsBool(PREF_VPN_INTENDED_ON, false)
+
+    /** Persists the user's intended VPN state across reboots and sticky restarts. */
+    fun encodeVpnIntendedOn(intendedOn: Boolean) {
+        encodeSettings(PREF_VPN_INTENDED_ON, intendedOn)
+    }
+
     //endregion
 
     //region WebDAV

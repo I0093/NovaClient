@@ -55,8 +55,13 @@ class BootReceiver : BroadcastReceiver() {
             return
         }
 
-        LogUtil.i(AppConfig.TAG, "BootReceiver: Starting V2Ray service")
-        LauncherManager.startService(context)
-        SubscriptionUpdater.sync(context)
+        if (LauncherManager.hasAvailableNetwork(context)) {
+            LogUtil.i(AppConfig.TAG, "BootReceiver: Starting V2Ray service")
+            LauncherManager.startServiceFromBoot(context)
+            SubscriptionUpdater.sync(context)
+        } else {
+            LogUtil.i(AppConfig.TAG, "BootReceiver: No network available, deferring boot start")
+            LauncherManager.scheduleDeferredBootStart(context)
+        }
     }
 }

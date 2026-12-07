@@ -97,6 +97,13 @@ class MainViewModel(
     private val savedStateHandle: SavedStateHandle,
     // Nova: the storage and the services, see MainDataSource, which a test replaces.
     private val dataSource: MainDataSource = MainRepository(application as AngApplication),
+    private val initIntendedState: (Boolean) -> Unit = { running ->
+        runCatching {
+            if (!com.v2ray.ang.handler.MmkvManager.hasVpnIntendedOn()) {
+                com.v2ray.ang.handler.MmkvManager.encodeVpnIntendedOn(running)
+            }
+        }
+    },
 ) : BaseViewModel(application) {
 
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -239,6 +246,7 @@ class MainViewModel(
     private fun handleServiceEvent(event: MainServiceEvent) {
         when (event) {
             MainServiceEvent.StateRunning -> {
+                initIntendedState(true)
                 if (connectAttemptCancelled) {
                     com.v2ray.ang.core.LauncherManager.stopService(getApplication())
                     return
@@ -250,6 +258,7 @@ class MainViewModel(
                 startAutoPingLoop(immediate = _uiState.value.lastPingMillis == null)
             }
             MainServiceEvent.StateNotRunning -> {
+                initIntendedState(false)
                 connectAttemptCancelled = false
                 connectTimeoutJob?.cancel()
                 connectTimeoutJob = null
@@ -257,6 +266,7 @@ class MainViewModel(
                 clearLiveConnectionTelemetry()
             }
             MainServiceEvent.StateStartSuccess -> {
+                initIntendedState(true)
                 if (connectAttemptCancelled) {
                     com.v2ray.ang.core.LauncherManager.stopService(getApplication())
                     return
@@ -309,6 +319,7 @@ class MainViewModel(
             }
 
             MainServiceEvent.StateStopSuccess -> {
+                initIntendedState(false)
                 connectAttemptCancelled = false
                 connectTimeoutJob?.cancel()
                 connectTimeoutJob = null
