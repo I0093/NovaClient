@@ -8,6 +8,7 @@ import java.util.Locale
 
 enum class ConnectVisualState {
     DISCONNECTED,
+    NO_INTERNET,
     CONNECTING,
     CONNECTED_NO_INTERNET,
     CONNECTED,
@@ -41,6 +42,7 @@ fun resolveConnectVisualState(
     isRunning && (status is MainStatus.ConnectedNoInternet || !hasInternet) ->
         ConnectVisualState.CONNECTED_NO_INTERNET
     isRunning -> ConnectVisualState.CONNECTED
+    status is MainStatus.NoInternet -> ConnectVisualState.NO_INTERNET
     else -> ConnectVisualState.DISCONNECTED
 }
 

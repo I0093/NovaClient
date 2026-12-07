@@ -1214,6 +1214,7 @@ private fun NovaConnectButtonCard(
         ConnectVisualState.CONNECTED -> stringResource(R.string.connection_status_connected)
         ConnectVisualState.CONNECTED_NO_INTERNET -> stringResource(R.string.connection_status_connected_no_internet)
         ConnectVisualState.DISCONNECTED -> stringResource(R.string.connection_status_disconnected)
+        ConnectVisualState.NO_INTERNET -> stringResource(R.string.connection_status_no_internet)
         ConnectVisualState.CONNECTING -> stringResource(R.string.connection_connecting)
         ConnectVisualState.DISCONNECTING -> stringResource(R.string.connection_disconnecting)
     }
@@ -1221,7 +1222,8 @@ private fun NovaConnectButtonCard(
     val accessibilityLabel = when (connectState) {
         ConnectVisualState.CONNECTED,
         ConnectVisualState.CONNECTED_NO_INTERNET -> stringResource(R.string.action_disconnect)
-        ConnectVisualState.DISCONNECTED -> stringResource(R.string.action_connect)
+        ConnectVisualState.DISCONNECTED,
+        ConnectVisualState.NO_INTERNET -> stringResource(R.string.action_connect)
         ConnectVisualState.CONNECTING -> stringResource(R.string.nova_acc_cancel_connection)
         ConnectVisualState.DISCONNECTING -> stringResource(R.string.connection_disconnecting)
     }
@@ -1230,6 +1232,7 @@ private fun NovaConnectButtonCard(
         ConnectVisualState.CONNECTED -> colors.onLime
         ConnectVisualState.CONNECTED_NO_INTERNET -> Color.White
         ConnectVisualState.DISCONNECTED,
+        ConnectVisualState.NO_INTERNET,
         ConnectVisualState.CONNECTING,
         ConnectVisualState.DISCONNECTING -> colors.onNeutralButton
     }
@@ -1241,7 +1244,8 @@ private fun NovaConnectButtonCard(
         ConnectVisualState.CONNECTED_NO_INTERNET -> Brush.horizontalGradient(
             listOf(colors.pingFairOrange, colors.pingFairOrange.copy(alpha = 0.85f))
         )
-        ConnectVisualState.DISCONNECTED -> Brush.horizontalGradient(
+        ConnectVisualState.DISCONNECTED,
+        ConnectVisualState.NO_INTERNET -> Brush.horizontalGradient(
             listOf(colors.disconnectedButton, colors.disconnectedButton)
         )
         ConnectVisualState.CONNECTING -> Brush.horizontalGradient(
@@ -1256,6 +1260,7 @@ private fun NovaConnectButtonCard(
         ConnectVisualState.CONNECTED -> colors.lime.copy(alpha = if (colors.isDark) 0.45f else 0.60f)
         ConnectVisualState.CONNECTED_NO_INTERNET -> colors.pingFairOrange.copy(alpha = if (colors.isDark) 0.40f else 0.50f)
         ConnectVisualState.DISCONNECTED,
+        ConnectVisualState.NO_INTERNET,
         ConnectVisualState.CONNECTING,
         ConnectVisualState.DISCONNECTING -> colors.cardShadow.copy(alpha = if (colors.isDark) 0.45f else 0.18f)
     }
@@ -1336,7 +1341,6 @@ private fun NovaConnectButtonCard(
                 )
 
                 Box(
-                    modifier = Modifier.weight(1f),
                     contentAlignment = Alignment.Center,
                 ) {
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -1352,6 +1356,7 @@ private fun NovaConnectButtonCard(
                                 color = contentColor,
                             ),
                             maxLines = 1,
+                            softWrap = false,
                         )
                     }
                 }
@@ -1365,6 +1370,8 @@ private fun NovaConnectButtonCard(
                 )
                 Text(
                     text = stateLabel,
+                    modifier = Modifier.weight(1f),
+                    textAlign = TextAlign.Center,
                     fontFamily = NovaTheme.uiFontFamily,
                     fontSize = if (connectState == ConnectVisualState.CONNECTED_NO_INTERNET) 13.sp else 15.sp,
                     lineHeight = if (connectState == ConnectVisualState.CONNECTED_NO_INTERNET) 16.sp else 20.sp,

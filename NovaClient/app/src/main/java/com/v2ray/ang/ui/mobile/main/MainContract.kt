@@ -12,6 +12,7 @@ import java.util.UUID
 /** Locale-neutral state formatted only when it reaches the main UI. */
 sealed interface MainStatus {
     data object Disconnected : MainStatus
+    data object NoInternet : MainStatus
     data object Connected : MainStatus
     data object ConnectedNoInternet : MainStatus
 

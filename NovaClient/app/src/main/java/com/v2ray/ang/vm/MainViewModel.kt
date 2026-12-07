@@ -101,6 +101,7 @@ class MainViewModel(
     private val savedStateHandle: SavedStateHandle,
     // Nova: the storage and the services, see MainDataSource, which a test replaces.
     private val dataSource: MainDataSource = MainRepository(application as AngApplication),
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val initIntendedState: (Boolean) -> Unit = { running ->
         runCatching {
             if (!com.v2ray.ang.handler.MmkvManager.hasVpnIntendedOn()) {
@@ -110,7 +111,6 @@ class MainViewModel(
     },
 ) : BaseViewModel(application) {
 
-    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
     private val preloadDispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1)
 
@@ -179,6 +179,7 @@ class MainViewModel(
     private var remoteIpJob: Job? = null
     private var autoPingJob: Job? = null
     private var networkProbeJob: Job? = null
+    private var preConnectProbeJob: Job? = null
     private var connectTimeoutJob: Job? = null
     private var connectAttemptCancelled: Boolean = false
     private var selectedProfileJob: Job? = null
@@ -219,12 +220,49 @@ class MainViewModel(
         startConnectTimeoutWatchdog()
     }
 
+    fun probeAndStartConnection(
+        onNoInternet: () -> Unit = { toastError(R.string.connection_status_no_internet) },
+        onStartService: () -> Unit,
+    ) {
+        val current = _uiState.value
+        if (current.isRunning || current.status is MainStatus.Connecting || current.status is MainStatus.Disconnecting) {
+            return
+        }
+        preConnectProbeJob?.cancel()
+        preConnectProbeJob = viewModelScope.launch {
+            val reachable = withContext(ioDispatcher) {
+                dataSource.checkPreConnectInternet()
+            }
+            val latest = _uiState.value
+            if (latest.isRunning || latest.status is MainStatus.Connecting || latest.status is MainStatus.Disconnecting) {
+                return@launch
+            }
+            if (!reachable) {
+                _uiState.update {
+                    it.copy(
+                        isRunning = false,
+                        isInternetReachable = false,
+                        status = MainStatus.NoInternet,
+                        connectedAtMillis = 0L,
+                    )
+                }
+                onNoInternet()
+                return@launch
+            }
+            onConnectionStartRequested()
+            onStartService()
+        }
+    }
+
     fun cancelConnecting() {
         connectAttemptCancelled = true
+        preConnectProbeJob?.cancel()
+        preConnectProbeJob = null
         connectTimeoutJob?.cancel()
         connectTimeoutJob = null
         autoPingJob?.cancel()
         networkProbeJob?.cancel()
+        preConnectProbeJob?.cancel()
         networkCallback?.let { cb ->
             runCatching {
                 val cm = getApplication<Application>().getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
@@ -291,7 +329,7 @@ class MainViewModel(
                 connectTimeoutJob = null
                 _uiState.update { current ->
                     current.copy(
-                        isInternetReachable = false,
+                        isInternetReachable = true,
                         connectedAtMillis = if (current.connectedAtMillis == 0L) {
                             System.currentTimeMillis()
                         } else {
@@ -470,6 +508,7 @@ class MainViewModel(
 
     internal fun formatStatus(status: MainStatus): String = when (status) {
         MainStatus.Disconnected -> getString(R.string.connection_not_connected)
+        MainStatus.NoInternet -> getString(R.string.connection_status_no_internet)
         MainStatus.Connected -> getString(R.string.connection_connected)
         MainStatus.ConnectedNoInternet -> getString(R.string.connection_status_connected_no_internet)
         is MainStatus.Connecting -> status.message.ifBlank { getString(R.string.connection_connecting) }
@@ -1468,6 +1507,7 @@ class MainViewModel(
         filterJob?.cancel()
         autoPingJob?.cancel()
         networkProbeJob?.cancel()
+        preConnectProbeJob?.cancel()
         networkCallback?.let { cb ->
             runCatching {
                 val cm = getApplication<Application>().getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager

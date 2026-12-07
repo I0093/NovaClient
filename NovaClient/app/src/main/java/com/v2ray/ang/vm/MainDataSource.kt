@@ -71,6 +71,7 @@ interface MainDataSource : Closeable {
     fun sendMsg2TestService(msg: TestServiceMessage, requestId: String? = null)
     fun cancelAllPing()
     fun testCurrentServerRealPing(requestId: String)
+    suspend fun checkPreConnectInternet(): Boolean = true
     fun fetchRemoteIpInfo(): SpeedtestManager.RemoteEndpointInfo? = null
 
     fun syncSubscriptions()

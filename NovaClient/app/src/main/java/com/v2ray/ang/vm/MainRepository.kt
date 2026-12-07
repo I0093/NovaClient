@@ -4,6 +4,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import androidx.core.content.ContextCompat
 import com.v2ray.ang.AngApplication
 import com.v2ray.ang.AppConfig
@@ -227,6 +229,36 @@ class MainRepository(
             // Only the daemon takes this message as well, so a test nobody took found no service either.
             MainServiceEvent.forStateQuery(handled)?.let { mainServiceEventChannel.trySend(it) }
         }
+    }
+
+    override suspend fun checkPreConnectInternet(): Boolean {
+        val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
+        val active = cm.activeNetwork ?: return false
+        val caps = cm.getNetworkCapabilities(active) ?: return false
+        if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) return false
+        if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return true
+
+        // Fallback probe when Android has not marked the active network validated yet:
+        // reuse the configured delay-test URLs directly before starting the tunnel.
+        for (urlStr in listOf(SettingsManager.getDelayTestUrl(), SettingsManager.getDelayTestUrl(true))) {
+            val reachable = runCatching {
+                val conn = (java.net.URL(urlStr).openConnection() as java.net.HttpURLConnection).apply {
+                    requestMethod = "HEAD"
+                    instanceFollowRedirects = false
+                    connectTimeout = 2500
+                    readTimeout = 2500
+                    setRequestProperty("Connection", "close")
+                }
+                try {
+                    conn.connect()
+                    conn.responseCode in 200..399
+                } finally {
+                    conn.disconnect()
+                }
+            }.getOrDefault(false)
+            if (reachable) return true
+        }
+        return false
     }
 
     override fun fetchRemoteIpInfo(): SpeedtestManager.RemoteEndpointInfo? =

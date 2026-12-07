@@ -223,8 +223,9 @@ open class MainActivity : HelperBaseComponentActivity() {
         ) {
             checkAndRequestPermission(PermissionType.ACCESS_LOCAL_NETWORK) {}
         }
-        mainViewModel.onConnectionStartRequested()
-        LauncherManager.startService(this)
+        mainViewModel.probeAndStartConnection {
+            LauncherManager.startService(this)
+        }
     }
 
     private fun importManually(createConfigType: Int) {

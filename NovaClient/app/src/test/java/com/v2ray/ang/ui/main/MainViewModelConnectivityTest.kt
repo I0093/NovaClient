@@ -11,6 +11,7 @@ import com.v2ray.ang.dto.entities.SubscriptionCache
 import com.v2ray.ang.dto.entities.SubscriptionItem
 import com.v2ray.ang.handler.SpeedtestManager
 import com.v2ray.ang.ui.mobile.main.MainServiceEvent
+import com.v2ray.ang.ui.mobile.main.MainStatus
 import com.v2ray.ang.ui.mobile.main.component.ConnectVisualState
 import com.v2ray.ang.ui.mobile.main.component.resolveConnectVisualState
 import com.v2ray.ang.vm.MainDataSource
@@ -41,6 +42,7 @@ class MainViewModelConnectivityTest {
     private class FakeDataSource : MainDataSource {
         val events = Channel<MainServiceEvent>(Channel.UNLIMITED)
         val probeRequestIds = mutableListOf<String>()
+        var preConnectInternet = true
 
         override val mainServiceEvent: Flow<MainServiceEvent> = events.receiveAsFlow()
         override fun getSelectedSubscriptionId(): String = ""
@@ -72,6 +74,7 @@ class MainViewModelConnectivityTest {
         override fun testCurrentServerRealPing(requestId: String) {
             probeRequestIds += requestId
         }
+        override suspend fun checkPreConnectInternet(): Boolean = preConnectInternet
         override fun fetchRemoteIpInfo(): SpeedtestManager.RemoteEndpointInfo? = null
         override fun syncSubscriptions() = Unit
         override fun initAssets() = Unit
@@ -91,6 +94,54 @@ class MainViewModelConnectivityTest {
     }
 
     @Test
+    fun preConnectProbeFailureDoesNotStartServiceAndShowsNoInternet() = runTest(testDispatcher) {
+        val dataSource = FakeDataSource().apply { preConnectInternet = false }
+        val app = mock<Application>()
+        val vm = MainViewModel(app, SavedStateHandle(), dataSource, ioDispatcher = testDispatcher)
+
+        var serviceStarted = 0
+        var noInternetNotified = 0
+        vm.probeAndStartConnection(onNoInternet = { noInternetNotified++ }) { serviceStarted++ }
+        runCurrent()
+
+        assertEquals(0, serviceStarted)
+        assertEquals(1, noInternetNotified)
+        assertFalse(vm.uiState.value.isRunning)
+        assertEquals(0L, vm.uiState.value.connectedAtMillis)
+        assertEquals(MainStatus.NoInternet, vm.uiState.value.status)
+        assertEquals(
+            ConnectVisualState.NO_INTERNET,
+            resolveConnectVisualState(vm.uiState.value.isRunning, vm.uiState.value.status, vm.uiState.value.isInternetReachable),
+        )
+
+        // Tapping again after internet returns retries the probe and starts the service.
+        dataSource.preConnectInternet = true
+        vm.probeAndStartConnection(onNoInternet = { noInternetNotified++ }) { serviceStarted++ }
+        runCurrent()
+
+        assertEquals(1, serviceStarted)
+        assertEquals(1, noInternetNotified)
+        vm.cancelConnecting()
+    }
+
+    @Test
+    fun connectingStateNeverShowsNoInternetAndDoesNotStartTimer() = runTest(testDispatcher) {
+        val dataSource = FakeDataSource()
+        val vm = MainViewModel(mock<Application>(), SavedStateHandle(), dataSource) { }
+
+        dataSource.events.trySend(MainServiceEvent.StateConnecting("Connecting…"))
+        runCurrent()
+
+        assertFalse(vm.uiState.value.isRunning)
+        assertEquals(0L, vm.uiState.value.connectedAtMillis)
+        assertEquals(
+            ConnectVisualState.CONNECTING,
+            resolveConnectVisualState(vm.uiState.value.isRunning, vm.uiState.value.status, hasInternet = false),
+        )
+        vm.cancelConnecting()
+    }
+
+    @Test
     fun probeSuccessYieldsConnectedAndFailureYieldsNoInternetWithoutStoppingService() = runTest(testDispatcher) {
         val dataSource = FakeDataSource()
         val vm = MainViewModel(mock<Application>(), SavedStateHandle(), dataSource) { }
@@ -98,12 +149,12 @@ class MainViewModelConnectivityTest {
         dataSource.events.trySend(MainServiceEvent.StateStartSuccess)
         runCurrent()
 
-        // Before probe succeeds, running session shows CONNECTED_NO_INTERNET with timer active.
+        // Tunnel is up with timer active; before any probe fails, state is CONNECTED (not orange).
         assertTrue(vm.uiState.value.isRunning)
-        assertFalse(vm.uiState.value.isInternetReachable)
+        assertTrue(vm.uiState.value.isInternetReachable)
         assertTrue(vm.uiState.value.connectedAtMillis > 0L)
         assertEquals(
-            ConnectVisualState.CONNECTED_NO_INTERNET,
+            ConnectVisualState.CONNECTED,
             resolveConnectVisualState(vm.uiState.value.isRunning, vm.uiState.value.status, vm.uiState.value.isInternetReachable),
         )
 
