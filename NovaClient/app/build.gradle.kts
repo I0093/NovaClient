@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.patterniha.pattng"
+        applicationId = "com.novaclient.app"
         minSdk = 29
         targetSdk = 37
         versionCode = 1
