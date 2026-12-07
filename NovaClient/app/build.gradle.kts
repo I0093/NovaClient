@@ -73,9 +73,11 @@ android {
         versionName = (project.findProperty("novaVersion") as? String)?.takeIf { it.isNotBlank() } ?: "1.0"
 
         val abiFilterList = (properties["ABI_FILTERS"] as? String)?.split(';')
+        val isBundleTask = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
         splits {
             abi {
-                isEnable = true
+                // AGP resource shrinking for AABs fails when multiple ABI APK splits are enabled simultaneously.
+                isEnable = !isBundleTask
                 reset()
                 if (!abiFilterList.isNullOrEmpty()) {
                     include(*abiFilterList.toTypedArray())
