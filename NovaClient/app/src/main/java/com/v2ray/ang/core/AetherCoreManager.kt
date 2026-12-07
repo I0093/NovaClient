@@ -113,7 +113,9 @@ object AetherCoreManager {
      * SIGPIPE and the core has no parent-death handling, so a core whose owner was killed keeps
      * running until something else kills it; [reapStale] recognises such orphans by this value.
      */
-    internal const val OWNER_ENV = "PATTNG_AETHER_OWNER"
+    internal const val OWNER_ENV = "NOVA_AETHER_OWNER"
+    // legacy-compat: read cores started by pre-Nova versions during an in-place update.
+    private const val LEGACY_OWNER_ENV = "PATTNG_AETHER_OWNER"
 
     /**
      * Environment variable set on the daemon's session core and on no other. A profile and a custom
@@ -121,14 +123,18 @@ object AetherCoreManager {
      * from a scan or a test core; this does, for the processes that have to leave the session's key
      * alone.
      */
-    internal const val SESSION_ENV = "PATTNG_AETHER_SESSION"
+    internal const val SESSION_ENV = "NOVA_AETHER_SESSION"
+    // legacy-compat
+    private const val LEGACY_SESSION_ENV = "PATTNG_AETHER_SESSION"
 
     /**
      * Environment variable on the daemon's session core that tells its exit-node apart, see
      * [AetherExit.key]. The same tunnel can dial out through a plain exit-node or through a hop of a
      * proxy chain, so the arguments do not tell whether a latency test measures what the session runs.
      */
-    internal const val EXIT_ENV = "PATTNG_AETHER_EXIT"
+    internal const val EXIT_ENV = "NOVA_AETHER_EXIT"
+    // legacy-compat
+    private const val LEGACY_EXIT_ENV = "PATTNG_AETHER_EXIT"
 
     /** Environment variable that tells the core where the Psiphon client is; it looks for it under other names otherwise. */
     internal const val PSIPHON_BIN_ENV = "AETHER_PSIPHON_BIN"
@@ -1640,13 +1646,18 @@ object AetherCoreManager {
     internal fun valueAfter(argv: List<String>, flag: String): String? =
         argv.lastIndexOf(flag).takeIf { it >= 0 }?.let { argv.getOrNull(it + 1) }
 
-    internal fun ownerPid(environ: List<String>?): Int? =
-        environ?.firstOrNull { it.startsWith("$OWNER_ENV=") }?.substringAfter('=')?.toIntOrNull()
+    private fun envValue(environ: List<String>, name: String, legacyName: String): String? =
+        environ.firstOrNull { it.startsWith("$name=") }?.substringAfter('=')
+            ?: environ.firstOrNull { it.startsWith("$legacyName=") }?.substringAfter('=')
 
-    internal fun isSessionMarked(environ: List<String>): Boolean = environ.any { it.startsWith("$SESSION_ENV=") }
+    internal fun ownerPid(environ: List<String>?): Int? =
+        environ?.let { envValue(it, OWNER_ENV, LEGACY_OWNER_ENV) }?.toIntOrNull()
+
+    internal fun isSessionMarked(environ: List<String>): Boolean =
+        environ.any { it.startsWith("$SESSION_ENV=") || it.startsWith("$LEGACY_SESSION_ENV=") }
 
     internal fun exitKeyOf(environ: List<String>): String? =
-        environ.firstOrNull { it.startsWith("$EXIT_ENV=") }?.substringAfter('=')?.takeIf { it.isNotEmpty() }
+        envValue(environ, EXIT_ENV, LEGACY_EXIT_ENV)?.takeIf { it.isNotEmpty() }
 
     private fun readNulSeparated(file: File): List<String>? = try {
         nulSeparated(file.readBytes().toString(Charsets.UTF_8))

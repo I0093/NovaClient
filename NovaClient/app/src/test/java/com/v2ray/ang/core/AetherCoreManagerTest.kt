@@ -494,7 +494,9 @@ class AetherCoreManagerTest {
 
     @Test
     fun theSessionMarkIsReadFromTheEnvironmentTheAppGaveTheCore() {
-        assertTrue(AetherCoreManager.isSessionMarked(listOf("HOME=/x", "${AetherCoreManager.OWNER_ENV}=4242", "${AetherCoreManager.SESSION_ENV}=1")))
+        assertTrue(AetherCoreManager.isSessionMarked(listOf("HOME=/x", "NOVA_AETHER_OWNER=4242", "NOVA_AETHER_SESSION=1")))
+        // legacy-compat: session started by pre-Nova build
+        assertTrue(AetherCoreManager.isSessionMarked(listOf("HOME=/x", "PATTNG_AETHER_OWNER=4242", "PATTNG_AETHER_SESSION=1")))
         assertFalse(AetherCoreManager.isSessionMarked(listOf("HOME=/x", "${AetherCoreManager.OWNER_ENV}=4242")))
         assertFalse(AetherCoreManager.isSessionMarked(emptyList()))
     }
@@ -573,7 +575,7 @@ class AetherCoreManagerTest {
         assertEquals(listOf("/data/app/lib/libaether.so", "--gool", "--wiw-outer", "", "--bind", "127.0.0.1:10819"), AetherCoreManager.nulSeparated("/data/app/lib/libaether.so\u0000--gool\u0000--wiw-outer\u0000\u0000--bind\u0000127.0.0.1:10819\u0000"))
         // Read as the core runs: WireGuard over MASQUE, the blank hop setting nothing.
         assertEquals(AetherProtocol.WG_OVER_MASQUE, AetherCoreManager.protocolOf(AetherCoreManager.nulSeparated("aether\u0000--gool\u0000--wiw-outer\u0000\u0000--bind\u0000127.0.0.1:10819\u0000")))
-        assertEquals(listOf("HOME=/x", "PATTNG_AETHER_SESSION=1"), AetherCoreManager.nulSeparated("HOME=/x\u0000PATTNG_AETHER_SESSION=1\u0000"))
+        assertEquals(listOf("HOME=/x", "NOVA_AETHER_SESSION=1"), AetherCoreManager.nulSeparated("HOME=/x\u0000NOVA_AETHER_SESSION=1\u0000"))
         assertEquals(emptyList<String>(), AetherCoreManager.nulSeparated(""))
         // A last word without its NUL stays.
         assertEquals(listOf("aether", "--wg"), AetherCoreManager.nulSeparated("aether\u0000--wg"))
@@ -1399,10 +1401,13 @@ class AetherCoreManagerTest {
 
     @Test
     fun theOwnerIsReadFromTheEnvironmentTheAppGaveTheCore() {
-        val environ = listOf("HOME=/data/user/0/app/files/aether", "${AetherCoreManager.OWNER_ENV}=4242", "TMPDIR=/tmp")
+        val environ = listOf("HOME=/data/user/0/app/files/aether", "NOVA_AETHER_OWNER=4242", "TMPDIR=/tmp")
         assertEquals(4242, AetherCoreManager.ownerPid(environ))
+        // legacy-compat: owner started by pre-Nova build
+        assertEquals(4242, AetherCoreManager.ownerPid(listOf("HOME=/x", "PATTNG_AETHER_OWNER=4242")))
         assertNull(AetherCoreManager.ownerPid(listOf("HOME=/x", "${AetherCoreManager.OWNER_ENV}=")))
         assertNull(AetherCoreManager.ownerPid(listOf("HOME=/x")))
+        assertNull(AetherCoreManager.ownerPid(emptyList()))
         assertNull(AetherCoreManager.ownerPid(null))
     }
 
@@ -1495,9 +1500,12 @@ class AetherCoreManagerTest {
 
     @Test
     fun theKeyOfTheExitNodeIsReadFromTheEnvironmentOfACore() {
-        assertEquals("abc", AetherCoreManager.exitKeyOf(listOf("HOME=/x", "${AetherCoreManager.EXIT_ENV}=abc")))
+        assertEquals("abc", AetherCoreManager.exitKeyOf(listOf("HOME=/x", "NOVA_AETHER_EXIT=abc")))
+        // legacy-compat: exit key from pre-Nova build
+        assertEquals("abc", AetherCoreManager.exitKeyOf(listOf("HOME=/x", "PATTNG_AETHER_EXIT=abc")))
         assertNull(AetherCoreManager.exitKeyOf(listOf("HOME=/x", "${AetherCoreManager.SESSION_ENV}=1")))
         assertNull(AetherCoreManager.exitKeyOf(listOf("${AetherCoreManager.EXIT_ENV}=")))
+        assertNull(AetherCoreManager.exitKeyOf(emptyList()))
     }
 
     /** An exit that opens on [port], or not at all with null, and what was done with it, in order. */
