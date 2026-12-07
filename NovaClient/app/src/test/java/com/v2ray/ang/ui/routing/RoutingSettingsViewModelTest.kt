@@ -3,6 +3,9 @@ package com.v2ray.ang.ui.routing
 import android.app.Application
 import androidx.lifecycle.viewModelScope
 import com.v2ray.ang.dto.entities.RulesetItem
+import com.v2ray.ang.handler.SettingsManager
+import com.v2ray.ang.util.JsonUtil
+import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -202,5 +205,42 @@ class RoutingSettingsViewModelTest {
         assertEquals(listOf(a, b), read.await())
         assertEquals(listOf("update a"), source.done)
         assertEquals(2, source.loads)
+    }
+
+    @Test
+    fun loadsDecodedPresetRulesetsWithGeneratedIdsAndPreservedFields() {
+        val assetCandidates = listOf(
+            File("src/main/assets/custom_routing_white_iran"),
+            File("app/src/main/assets/custom_routing_white_iran"),
+            File("NovaClient/app/src/main/assets/custom_routing_white_iran"),
+        )
+        val presetJson = assetCandidates.first { it.isFile }.readText()
+        val parsed = requireNotNull(JsonUtil.fromJsonSafe(presetJson, Array<RulesetItem>::class.java)).toList()
+        assertTrue(parsed.isNotEmpty())
+
+        val normalized = SettingsManager.rulesetsWithOwnIds(parsed) ?: parsed
+        source.rules = normalized
+        val viewModel = viewModel()
+
+        viewModel.reload()
+
+        val loaded = viewModel.rulesetsFlow.value
+        assertEquals(parsed.size, loaded.size)
+        assertTrue(loaded.all { it.id.isNotBlank() && it.outboundTag.isNotBlank() })
+        assertEquals(loaded.size, loaded.map { it.id }.toSet().size)
+    }
+
+    @Test
+    fun proguardRulesKeepRulesetDtoRoutingTypeEnumAndReorderableLibrary() {
+        val candidates = listOf(
+            File("proguard-rules.pro"),
+            File("app/proguard-rules.pro"),
+            File("NovaClient/app/proguard-rules.pro"),
+        )
+        val rulesText = candidates.first { it.isFile }.readText()
+
+        assertTrue(rulesText.contains("-keep class com.v2ray.ang.dto.** { *; }"))
+        assertTrue(rulesText.contains("-keep enum com.v2ray.ang.enums.** { *; }"))
+        assertTrue(rulesText.contains("-keep class sh.calvin.reorderable.** { *; }"))
     }
 }
