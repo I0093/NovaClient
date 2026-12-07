@@ -1,6 +1,6 @@
 # Nova Client
 
-Nova Client is a free and open-source VPN/proxy client for Android, built on the Xray core. It supports VMess, VLESS, Shadowsocks, SOCKS, HTTP, Trojan, WireGuard, Hysteria2, MASQUE (Aether) and more, with subscriptions, proxy chains, per-app proxy, and a Persian-first, fully bilingual (Persian/English) interface.
+Nova Client is a free and open-source VPN/proxy client for Android, built on the Xray core. It supports VMess, VLESS, Shadowsocks, SOCKS, HTTP, Trojan, WireGuard, Hysteria2, MASQUE (Aether) and more, with subscriptions, proxy chains, per-app proxy, and a Persian-first, multilingual interface (Persian, English, Arabic, Azerbaijani, Bengali, Bakhtiari, Brazilian Portuguese, Russian, Vietnamese, and Chinese).
 
 Nova Client is a client only — it does not provide servers or subscriptions. You bring your own server configurations.
 
@@ -11,7 +11,7 @@ Nova Client is a client only — it does not provide servers or subscriptions. Y
 - Proxy chains and policy groups
 - Real-time speed graph, session timer and usage, exit IP/country/city display
 - Per-app proxy, routing rules, geofiles
-- Persian (RTL) and English interface; all numbers in Latin digits
+- Persian-first multilingual interface (RTL); all numbers in Latin digits
 
 ## Privacy
 
@@ -37,7 +37,7 @@ Nova Client uses the Xray-core engine. Third-party components and their licenses
 
 # Nova Client — فارسی
 
-Nova Client یک کلاینت رایگان و متن‌باز VPN/پروکسی برای اندروید بر پایه هسته Xray است: پشتیبانی از VMess و VLESS و Shadowsocks و SOCKS و HTTP و Trojan و WireGuard و Hysteria2 و MASQUE (Aether)، اشتراک با نمایش مصرف، زنجیره پروکسی، پروکسی به‌ازای برنامه و رابط کاربری فارسی‌محور و دوزبانه (فارسی/انگلیسی).
+Nova Client یک کلاینت رایگان و متن‌باز VPN/پروکسی برای اندروید بر پایه هسته Xray است: پشتیبانی از VMess و VLESS و Shadowsocks و SOCKS و HTTP و Trojan و WireGuard و Hysteria2 و MASQUE (Aether)، اشتراک با نمایش مصرف، زنجیره پروکسی، پروکسی به‌ازای برنامه و رابط کاربری فارسی‌محور و چندزبانه (فارسی، انگلیسی، عربی، آذربایجانی، بنگالی، بختیاری، پرتغالی برزیل، روسی، ویتنامی و چینی).
 
 Nova Client فقط یک کلاینت است و سرور یا اشتراک ارائه نمی‌دهد؛ کانفیگ سرور را خودتان وارد می‌کنید.
 
