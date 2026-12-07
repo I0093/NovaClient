@@ -1,21 +1,18 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Preserve generic signatures, inner-class metadata, and stack-trace line numbers.
+-keepattributes Signature,InnerClasses,EnclosingMethod,SourceFile,LineNumberTable
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Gson-serialized DTOs and entity models (profile, config, routing, subscription, etc.).
+-keep class com.v2ray.ang.dto.** { *; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Enums serialized by Gson or resolved by name / values() / valueOf().
+-keep enum com.v2ray.ang.enums.** { *; }
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# MMKV JNI classes and recovery/logging callbacks.
+-keep class com.tencent.mmkv.** { *; }
+
+# Reorderable list library used by profile and routing lists.
+-keep class sh.calvin.reorderable.** { *; }

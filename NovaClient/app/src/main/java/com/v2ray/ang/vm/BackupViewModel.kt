@@ -5,6 +5,7 @@ import android.net.Uri
 import com.tencent.mmkv.MMKV
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
+import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.dto.entities.WebDavConfig
 import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.handler.SettingsChangeManager
@@ -21,9 +22,63 @@ import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-class BackupViewModel(application: Application) : BaseViewModel(application) {
+internal interface BackupStorageGateway {
+    fun decodeWebDavConfig(): WebDavConfig?
+    fun encodeWebDavConfig(config: WebDavConfig)
+    fun removeOrphanedServerProfiles(): Int?
+    fun backupAllToDirectory(dir: String): Long
+    fun restoreAllFromDirectory(dir: String): Long
+    fun decodeAllServerList(): List<String>
+    fun decodeServerConfig(guid: String): ProfileItem?
+    fun notifyRestored()
+}
 
-    private val _webDavConfig = MutableStateFlow(MmkvManager.decodeWebDavConfig())
+internal object MmkvBackupStorageGateway : BackupStorageGateway {
+    override fun decodeWebDavConfig(): WebDavConfig? = MmkvManager.decodeWebDavConfig()
+
+    override fun encodeWebDavConfig(config: WebDavConfig) {
+        MmkvManager.encodeWebDavConfig(config)
+    }
+
+    override fun removeOrphanedServerProfiles(): Int? = MmkvManager.removeOrphanedServerProfiles()
+
+    override fun backupAllToDirectory(dir: String): Long = MMKV.backupAllToDirectory(dir)
+
+    override fun restoreAllFromDirectory(dir: String): Long = MMKV.restoreAllFromDirectory(dir)
+
+    override fun decodeAllServerList(): List<String> = MmkvManager.decodeAllServerList()
+
+    override fun decodeServerConfig(guid: String): ProfileItem? = MmkvManager.decodeServerConfig(guid)
+
+    override fun notifyRestored() {
+        SettingsChangeManager.makeSetupGroupTab()
+        SettingsChangeManager.makeRestartService()
+    }
+}
+
+internal fun countDecodedProfiles(
+    guids: List<String>,
+    decodeProfile: (String) -> ProfileItem?,
+): Int {
+    return guids.count { guid ->
+        val profile = decodeProfile(guid) ?: return@count false
+        // Guard against Gson UnsafeAllocator leaving a non-null enum field null if fields were stripped.
+        @Suppress("SENSELESS_COMPARISON")
+        profile.configType != null
+    }
+}
+
+class BackupViewModel internal constructor(
+    application: Application,
+    private val storageGateway: BackupStorageGateway,
+    private val onToastSuccess: ((Int) -> Unit)? = null,
+    private val onToastError: ((Int) -> Unit)? = null,
+    private val onLogError: ((String, Throwable?) -> Unit)? = null,
+) : BaseViewModel(application) {
+
+    constructor(application: Application) : this(application, MmkvBackupStorageGateway)
+
+    private val _webDavConfig = MutableStateFlow(storageGateway.decodeWebDavConfig())
     val webDavConfig: StateFlow<WebDavConfig?> = _webDavConfig.asStateFlow()
 
     sealed interface BackupViewModelEvent : ViewModelEvent {
@@ -31,26 +86,45 @@ class BackupViewModel(application: Application) : BaseViewModel(application) {
         object RestoreSuccess : BackupViewModelEvent
     }
 
+    private fun emitSuccessToast(resId: Int) {
+        onToastSuccess?.invoke(resId) ?: toastSuccess(resId)
+    }
+
+    private fun emitErrorToast(resId: Int) {
+        onToastError?.invoke(resId) ?: toastError(resId)
+    }
+
+    private fun emitLogError(message: String, error: Throwable? = null) {
+        val override = onLogError
+        if (override != null) {
+            override(message, error)
+        } else if (error != null) {
+            LogUtil.e(AppConfig.TAG, message, error)
+        } else {
+            LogUtil.e(AppConfig.TAG, message)
+        }
+    }
+
     fun saveWebDavConfig(config: WebDavConfig) {
-        MmkvManager.encodeWebDavConfig(config)
+        storageGateway.encodeWebDavConfig(config)
         _webDavConfig.value = config
-        toastSuccess(R.string.toast_success)
+        emitSuccessToast(R.string.toast_success)
     }
 
     fun cleanupProfileStorage() {
         launchLoading {
             try {
                 val removed = withContext(Dispatchers.IO) {
-                    MmkvManager.removeOrphanedServerProfiles()
+                    storageGateway.removeOrphanedServerProfiles()
                 }
                 if (removed == null) {
-                    toastError(R.string.toast_profile_storage_cleanup_skipped)
+                    emitErrorToast(R.string.toast_profile_storage_cleanup_skipped)
                 } else {
                     toastSuccess(getString(R.string.toast_profile_storage_cleanup, removed))
                 }
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "Failed to clean up profile storage", e)
-                toastError(R.string.toast_failure)
+                emitErrorToast(R.string.toast_failure)
             }
         }
     }
@@ -116,14 +190,14 @@ class BackupViewModel(application: Application) : BaseViewModel(application) {
 
                     val success = performRestore(cacheDir, tempFile)
                     if (success) {
-                        toastSuccess(R.string.toast_success)
+                        emitSuccessToast(R.string.toast_success)
                         _viewModelEvent.send(BackupViewModelEvent.RestoreSuccess)
                     } else {
-                        toastError(R.string.toast_failure)
+                        emitErrorToast(R.string.toast_failure)
                     }
                 } catch (e: Exception) {
-                    LogUtil.e(AppConfig.TAG, "Error during file restore from Uri", e)
-                    toastError(R.string.toast_failure)
+                    emitLogError("Error during file restore from Uri", e)
+                    emitErrorToast(R.string.toast_failure)
                 } finally {
                     tempFile?.delete()
                 }
@@ -190,14 +264,14 @@ class BackupViewModel(application: Application) : BaseViewModel(application) {
                 }
 
                 if (performRestore(cacheDir, target)) {
-                    toastSuccess(R.string.toast_success)
+                    emitSuccessToast(R.string.toast_success)
                     _viewModelEvent.send(BackupViewModelEvent.RestoreSuccess)
                 } else {
-                    toastError(R.string.toast_failure)
+                    emitErrorToast(R.string.toast_failure)
                 }
             } catch (e: Exception) {
                 LogUtil.e(AppConfig.TAG, "WebDAV download error", e)
-                toastError(R.string.toast_failure)
+                emitErrorToast(R.string.toast_failure)
             } finally {
                 target?.delete()
             }
@@ -213,7 +287,7 @@ class BackupViewModel(application: Application) : BaseViewModel(application) {
         val backupDir = cacheDir.absolutePath + "/$folderName"
         val outputZipFilePath = "${cacheDir.absolutePath}/$folderName.zip"
 
-        val count = MMKV.backupAllToDirectory(backupDir)
+        val count = storageGateway.backupAllToDirectory(backupDir)
         if (count <= 0) {
             return Pair(false, "")
         }
@@ -233,10 +307,24 @@ class BackupViewModel(application: Application) : BaseViewModel(application) {
                     return@withContext false
                 }
 
-                val count = MMKV.restoreAllFromDirectory(backupDir.absolutePath)
-                SettingsChangeManager.makeSetupGroupTab()
-                SettingsChangeManager.makeRestartService()
-                count > 0
+                val count = storageGateway.restoreAllFromDirectory(backupDir.absolutePath)
+                if (count <= 0) {
+                    return@withContext false
+                }
+
+                val decodedCount = countDecodedProfiles(
+                    guids = storageGateway.decodeAllServerList(),
+                    decodeProfile = storageGateway::decodeServerConfig,
+                )
+                if (decodedCount <= 0) {
+                    emitLogError(
+                        "Backup restore imported $count MMKV store(s) but decoded 0 profiles"
+                    )
+                    return@withContext false
+                }
+
+                storageGateway.notifyRestored()
+                true
             } finally {
                 backupDir.deleteRecursively()
             }
