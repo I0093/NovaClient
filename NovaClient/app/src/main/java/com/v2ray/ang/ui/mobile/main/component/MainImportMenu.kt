@@ -117,14 +117,21 @@ fun ShareMethodDialog(
     guid: String,
     profile: ProfileItem,
     more: Boolean,
+    isUnreadable: Boolean = false,
     onDismiss: () -> Unit,
     onAction: (MainAction) -> Unit,
     onRemove: (String, String) -> Unit,
 ) {
-    val menuActions = serverMenuActions(
-        isComplexProfile = profile.configType.isComplexType(),
-        includeManagementActions = more,
-    )
+    val menuActions = if (isUnreadable) {
+        emptyList()
+    } else {
+        serverMenuActions(
+            isComplexProfile = profile.configType.isComplexType(),
+            includeManagementActions = more,
+        )
+    }
+    val unreadableTitle = stringResource(R.string.unreadable_profile_title)
+    val dialogTitle = if (isUnreadable) unreadableTitle else profile.remarks
     val colors = NovaTheme.colors
     val panelShape = RoundedCornerShape(24.dp)
 
@@ -147,13 +154,13 @@ fun ShareMethodDialog(
                     .fillMaxWidth()
                     .padding(vertical = 8.dp),
             ) {
-                if (profile.remarks.isNotBlank()) {
+                if (dialogTitle.isNotBlank()) {
                     Text(
-                        text = profile.remarks,
+                        text = dialogTitle,
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontFamily = NovaTheme.fontFamilyFor(profile.remarks),
+                            fontFamily = NovaTheme.fontFamilyFor(dialogTitle),
                             fontWeight = FontWeight.SemiBold,
-                            color = colors.textPrimary,
+                            color = if (isUnreadable) colors.errorRed else colors.textPrimary,
                         ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -165,54 +172,89 @@ fun ShareMethodDialog(
                     )
                 }
 
-                menuActions.forEach { action ->
-                    val isDelete = action == ServerMenuAction.Delete
-                    val label = stringResource(action.labelRes)
-                    val tint = if (isDelete) colors.errorRed else colors.textPrimary
-                    val chipBg = if (isDelete) colors.errorRed.copy(alpha = 0.12f) else colors.accentChipBg
-                    val chipFg = if (isDelete) colors.errorRed else colors.accentChipFg
-
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
+                if (isUnreadable) {
+                    ShareMenuActionRow(
+                        label = stringResource(R.string.action_export_raw_payload),
+                        iconRes = R.drawable.ic_description_24dp,
+                        isDestructive = false,
+                        onClick = {
+                            onDismiss()
+                            onAction(MainAction.CopyRawPayload(guid))
+                        },
+                    )
+                    ShareMenuActionRow(
+                        label = stringResource(R.string.action_delete),
+                        iconRes = R.drawable.ic_delete_24dp,
+                        isDestructive = true,
+                        onClick = {
+                            onDismiss()
+                            onRemove(guid, profile.remarks.ifBlank { guid })
+                        },
+                    )
+                } else {
+                    menuActions.forEach { action ->
+                        ShareMenuActionRow(
+                            label = stringResource(action.labelRes),
+                            iconRes = action.iconRes(),
+                            isDestructive = action == ServerMenuAction.Delete,
+                            onClick = {
                                 onDismiss()
                                 action.dispatch(guid, profile, onAction, onRemove)
-                            }
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(34.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(chipBg),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                painter = painterResource(action.iconRes()),
-                                contentDescription = null,
-                                tint = chipFg,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontFamily = NovaTheme.fontFamilyFor(label),
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = tint,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
+                            },
                         )
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ShareMenuActionRow(
+    label: String,
+    @DrawableRes iconRes: Int,
+    isDestructive: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = NovaTheme.colors
+    val tint = if (isDestructive) colors.errorRed else colors.textPrimary
+    val chipBg = if (isDestructive) colors.errorRed.copy(alpha = 0.12f) else colors.accentChipBg
+    val chipFg = if (isDestructive) colors.errorRed else colors.accentChipFg
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(chipBg),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                tint = chipFg,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+        Spacer(modifier = Modifier.width(12.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontFamily = NovaTheme.fontFamilyFor(label),
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Medium,
+                color = tint,
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
@@ -222,6 +264,6 @@ internal fun ServerMenuAction.dispatch(guid: String, profile: ProfileItem, onAct
         ServerMenuAction.ShareClipboard -> onAction(MainAction.ShareClipboard(guid))
         ServerMenuAction.ShareFullContent -> onAction(MainAction.ShareFullContent(guid))
         ServerMenuAction.Edit -> onAction(MainAction.EditServer(guid, profile))
-        ServerMenuAction.Delete -> onRemove(guid, profile.remarks)
+        ServerMenuAction.Delete -> onRemove(guid, profile.remarks.ifBlank { guid })
     }
 }

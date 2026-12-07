@@ -165,6 +165,9 @@ class MainRepository(
     override fun decodeServerConfig(guid: String): ProfileItem? =
         MmkvManager.decodeServerConfig(guid)
 
+    override fun decodeRawStoredPayload(guid: String): String? =
+        MmkvManager.decodeRawStoredPayload(guid)
+
     override fun decodeAffiliationInfo(guid: String): ServerAffiliationInfo? =
         MmkvManager.decodeServerAffiliationInfo(guid)
 

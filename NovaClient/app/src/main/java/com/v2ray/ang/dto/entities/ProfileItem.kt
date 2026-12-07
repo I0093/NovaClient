@@ -182,9 +182,15 @@ data class ProfileItem(
 
     /** The command line of this profile's core, written by hand in place of the one built from the settings; null follows the settings. */
     var aetherCommand: String? = null,
+
+    /** Origin of this profile (e.g. [ORIGIN_MANUAL] or [ORIGIN_SUBSCRIPTION]); null for legacy/restored profiles. */
+    var profileOrigin: String? = null,
 ) {
 
     companion object {
+        const val ORIGIN_MANUAL = "manual"
+        const val ORIGIN_SUBSCRIPTION = "subscription"
+
         fun create(configType: EConfigType): ProfileItem =
             ProfileItem(configType = configType)
 
@@ -278,6 +284,7 @@ data class ProfileItem(
             subscriptionId = "",
             addedTime = 0L,
             remarks = "",
-            description = null
+            description = null,
+            profileOrigin = null
         )
 }

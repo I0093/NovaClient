@@ -91,7 +91,7 @@ fun NovaConfigsScreen(
     onOpenAddConfig: () -> Unit,
     onMoreMenuAction: (MainMoreMenuAction) -> Unit,
     onOpenSubscriptions: () -> Unit,
-    onShareOrMoreServer: (String, ProfileItem) -> Unit,
+    onShareOrMoreServer: (String, ProfileItem, Boolean) -> Unit,
     onAction: (MainAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -431,7 +431,7 @@ private fun NovaConfigsPage(
     doubleColumnDisplay: Boolean,
     searchQuery: String,
     onSelectServer: (String) -> Unit,
-    onMoreServer: (String, ProfileItem) -> Unit,
+    onMoreServer: (String, ProfileItem, Boolean) -> Unit,
     onLocateHandled: (LocateTarget) -> Unit,
     onMoveServer: (String, String) -> Unit,
 ) {
@@ -503,7 +503,7 @@ private fun NovaConfigsPage(
                             singleColumn = false,
                             dragModifier = with(this) { reorderableDragHandle() },
                             onSelect = { onSelectServer(row.guid) },
-                            onMore = { onMoreServer(row.guid, row.profile) },
+                            onMore = { onMoreServer(row.guid, row.profile, row.isUnreadable) },
                         )
                     }
                 } else {
@@ -513,7 +513,7 @@ private fun NovaConfigsPage(
                         isDragging = false,
                         singleColumn = false,
                         onSelect = { onSelectServer(row.guid) },
-                        onMore = { onMoreServer(row.guid, row.profile) },
+                        onMore = { onMoreServer(row.guid, row.profile, row.isUnreadable) },
                     )
                 }
             }
@@ -554,7 +554,7 @@ private fun NovaConfigsPage(
                             singleColumn = true,
                             dragModifier = with(this) { reorderableDragHandle() },
                             onSelect = { onSelectServer(row.guid) },
-                            onMore = { onMoreServer(row.guid, row.profile) },
+                            onMore = { onMoreServer(row.guid, row.profile, row.isUnreadable) },
                         )
                     }
                 } else {
@@ -564,7 +564,7 @@ private fun NovaConfigsPage(
                         isDragging = false,
                         singleColumn = true,
                         onSelect = { onSelectServer(row.guid) },
-                        onMore = { onMoreServer(row.guid, row.profile) },
+                        onMore = { onMoreServer(row.guid, row.profile, row.isUnreadable) },
                     )
                 }
             }
@@ -617,9 +617,14 @@ private fun NovaConfigCard(
     onMore: () -> Unit,
 ) {
     val colors = NovaTheme.colors
-    val flag = remember(row.profile.remarks) { extractReliableFlagEmoji(row.profile.remarks) }
+    val flag = remember(row.profile.remarks, row.isUnreadable) {
+        if (row.isUnreadable) null else extractReliableFlagEmoji(row.profile.remarks)
+    }
+    val displayRemarks = if (row.isUnreadable) stringResource(R.string.unreadable_profile_title) else row.remarks
+    val displayType = if (row.isUnreadable) stringResource(R.string.unreadable_profile_badge) else row.typeDescription
+    val displaySummary = if (row.isUnreadable) stringResource(R.string.unreadable_profile_summary) else row.statistics
     val selectedStateDescription = if (isSelected) stringResource(R.string.acc_selected_server) else null
-    val testResult = if (row.testDelayMillis == 0L) {
+    val testResult = if (row.isUnreadable || row.testDelayMillis == 0L) {
         ""
     } else {
         toLatinDigits(stringResource(R.string.server_test_delay_value, row.testDelayMillis))
@@ -638,7 +643,7 @@ private fun NovaConfigCard(
     // Single Surface owns shape, background tint, single border, and click ripple:
     // no wrapper Surface behind rounded corners and no double-frame artifact.
     Surface(
-        onClick = onSelect,
+        onClick = if (row.isUnreadable) onMore else onSelect,
         modifier = Modifier
             .fillMaxWidth()
             .then(dragModifier)
@@ -680,13 +685,13 @@ private fun NovaConfigCard(
                             Spacer(modifier = Modifier.width(6.dp))
                         }
                         Text(
-                            text = row.remarks,
+                            text = displayRemarks,
                             modifier = Modifier.weight(1f),
                             style = NovaTheme.displayedValueStyle(
-                                text = row.remarks,
+                                text = displayRemarks,
                                 isSelectedValue = true,
                                 baseStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.5.sp),
-                                color = colors.textPrimary,
+                                color = if (row.isUnreadable) colors.errorRed else colors.textPrimary,
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -698,15 +703,15 @@ private fun NovaConfigCard(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .background(colors.accentChipBg)
+                            .background(if (row.isUnreadable) colors.errorRed.copy(alpha = 0.14f) else colors.accentChipBg)
                             .padding(horizontal = 8.dp, vertical = 3.dp),
                     ) {
                         Text(
-                            text = row.typeDescription,
-                            fontFamily = NovaTheme.fontFamilyFor(row.typeDescription),
+                            text = displayType,
+                            fontFamily = NovaTheme.fontFamilyFor(displayType),
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = colors.accentChipFg,
+                            color = if (row.isUnreadable) colors.errorRed else colors.accentChipFg,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -724,12 +729,12 @@ private fun NovaConfigCard(
                 Column(
                     modifier = Modifier.weight(0.55f),
                 ) {
-                    val hasAddress = row.statistics.isNotBlank()
-                    val addressText = if (hasAddress) toLatinDigits(row.statistics) else "-"
+                    val hasAddress = displaySummary.isNotBlank()
+                    val addressText = if (row.isUnreadable) displaySummary else if (hasAddress) toLatinDigits(displaySummary) else "-"
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         Text(
                             text = addressText,
-                            fontFamily = if (hasAddress) NovaTheme.numericFontFamily else NovaTheme.uiFontFamily,
+                            fontFamily = if (!row.isUnreadable && hasAddress) NovaTheme.numericFontFamily else NovaTheme.uiFontFamily,
                             fontSize = 12.5.sp,
                             fontWeight = if (hasAddress) FontWeight.Medium else FontWeight.Normal,
                             color = if (hasAddress) colors.textPrimary else colors.textSecondary.copy(alpha = 0.7f),
@@ -785,13 +790,13 @@ private fun NovaConfigCard(
                         Spacer(modifier = Modifier.width(6.dp))
                     }
                     Text(
-                        text = row.remarks,
+                        text = displayRemarks,
                         modifier = Modifier.weight(1f),
                         style = NovaTheme.displayedValueStyle(
-                            text = row.remarks,
+                            text = displayRemarks,
                             isSelectedValue = true,
                             baseStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
-                            color = colors.textPrimary,
+                            color = if (row.isUnreadable) colors.errorRed else colors.textPrimary,
                         ),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -809,7 +814,7 @@ private fun NovaConfigCard(
                     }
                 }
 
-                if (row.subscriptionBadge.isNotBlank() || row.statistics.isNotBlank()) {
+                if (row.subscriptionBadge.isNotBlank() || displaySummary.isNotBlank()) {
                     Spacer(modifier = Modifier.height(5.dp))
 
                     Row(
@@ -835,12 +840,12 @@ private fun NovaConfigCard(
                             }
                             Spacer(modifier = Modifier.width(6.dp))
                         }
-                        if (row.statistics.isNotBlank()) {
+                        if (displaySummary.isNotBlank()) {
                             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                                 Text(
-                                    text = toLatinDigits(row.statistics),
+                                    text = if (row.isUnreadable) displaySummary else toLatinDigits(displaySummary),
                                     modifier = Modifier.weight(1f),
-                                    fontFamily = NovaTheme.numericFontFamily,
+                                    fontFamily = if (row.isUnreadable) NovaTheme.uiFontFamily else NovaTheme.numericFontFamily,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.textSecondary,
@@ -865,14 +870,14 @@ private fun NovaConfigCard(
                         modifier = Modifier
                             .weight(1f, fill = false)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(colors.chipSurface)
+                            .background(if (row.isUnreadable) colors.errorRed.copy(alpha = 0.14f) else colors.chipSurface)
                             .padding(horizontal = 7.dp, vertical = 3.dp),
                     ) {
                         Text(
-                            text = row.typeDescription,
+                            text = displayType,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = colors.textSecondary,
+                            color = if (row.isUnreadable) colors.errorRed else colors.textSecondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )

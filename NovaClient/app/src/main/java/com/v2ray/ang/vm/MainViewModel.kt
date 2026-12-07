@@ -591,6 +591,7 @@ class MainViewModel(
             }
 
             is MainAction.ShareFullContent -> shareFullContentAsync(action.guid)
+            is MainAction.CopyRawPayload -> copyRawPayloadAsync(action.guid)
             is MainAction.LocateHandled -> consumeLocateTarget(action.target)
             is MainAction.MoveRefusalShown -> _uiState.update {
                 if (it.moveRefusal == action.refusal) it.copy(moveRefusal = null) else it
@@ -645,15 +646,24 @@ class MainViewModel(
 
     // ---------- Group & server loading ----------
     private suspend fun buildServersCache(guids: List<String>): List<ServersCache> =
-        guids.mapNotNull { guid ->
+        guids.map { guid ->
             currentCoroutineContext().ensureActive()
-            val profile = decodeServerConfig(guid) ?: return@mapNotNull null
+            val profile = decodeServerConfig(guid)
             val affiliation = decodeAffiliationInfo(guid)
-            ServersCache(
-                guid = guid,
-                profile = profile.copy(),
-                testDelayMillis = affiliation?.testDelayMillis ?: 0L
-            )
+            if (profile == null) {
+                ServersCache(
+                    guid = guid,
+                    profile = ProfileItem.create(com.v2ray.ang.enums.EConfigType.CUSTOM),
+                    testDelayMillis = affiliation?.testDelayMillis ?: 0L,
+                    isUnreadable = true,
+                )
+            } else {
+                ServersCache(
+                    guid = guid,
+                    profile = profile.copy(),
+                    testDelayMillis = affiliation?.testDelayMillis ?: 0L,
+                )
+            }
         }
 
     /**
@@ -874,6 +884,20 @@ class MainViewModel(
             }
             if (result == 0) toastSuccess(R.string.toast_success)
             else toastError(R.string.toast_failure)
+        }
+    }
+
+    private fun copyRawPayloadAsync(guid: String) {
+        launchLoading {
+            val raw = withContext(ioDispatcher) {
+                dataSource.decodeRawStoredPayload(guid)
+            }
+            if (!raw.isNullOrBlank()) {
+                Utils.setClipboard(app, raw)
+                toastSuccess(R.string.toast_success)
+            } else {
+                toastError(R.string.unreadable_profile_no_raw_payload)
+            }
         }
     }
 

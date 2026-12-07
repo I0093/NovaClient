@@ -108,8 +108,15 @@ object MmkvManager {
         }
     }
 
-    private fun removeProfilePayloads(guids: Collection<String>) {
+    private fun removeProfilePayloads(guids: Collection<String>, reason: String) {
         if (guids.isEmpty()) return
+        guids.forEach { guid ->
+            val config = decodeServerConfig(guid)
+            LogUtil.i(
+                TAG,
+                "Removing profile payload: reason=$reason, guid=$guid, remarks=${config?.remarks}, configType=${config?.configType}, subscriptionId=${config?.subscriptionId}"
+            )
+        }
         val keys = guids.toTypedArray()
         profileFullStorage.removeValuesForKeys(keys)
         serverAffStorage.removeValuesForKeys(keys)
@@ -283,9 +290,14 @@ object MmkvManager {
         }
         val json = profileFullStorage.decodeString(guid)
         if (json.isNullOrBlank()) {
+            LogUtil.e(TAG, "Failed to decode server config: guid=$guid, reason=missing or blank payload")
             return null
         }
-        return JsonUtil.fromJsonSafe(json, ProfileItem::class.java)
+        return JsonUtil.fromJsonSafe(json, ProfileItem::class.java).also { parsed ->
+            if (parsed == null) {
+                LogUtil.e(TAG, "Failed to decode server config: guid=$guid, reason=invalid JSON payload")
+            }
+        }
     }
 
 
@@ -301,6 +313,9 @@ object MmkvManager {
         withProfileIndexLock {
             // Nova: the payload as it was, put back when a write after it is refused.
             val previousPayload = profileFullStorage.decodeString(key)
+            if (config.profileOrigin == null && previousPayload == null) {
+                config.profileOrigin = ProfileItem.ORIGIN_MANUAL
+            }
             requireStorageWrite(
                 profileFullStorage.encode(key, JsonUtil.toJson(config)),
                 "Failed to save profile payload",
@@ -381,6 +396,9 @@ object MmkvManager {
             )
 
             profiles.forEach { (guid, profile) ->
+                if (!append && profile.profileOrigin == null) {
+                    profile.profileOrigin = ProfileItem.ORIGIN_SUBSCRIPTION
+                }
                 requireStorageWrite(
                     profileFullStorage.encode(guid, JsonUtil.toJson(profile)),
                     "Failed to save profile payload",
@@ -396,7 +414,7 @@ object MmkvManager {
             val serverList = if (append) {
                 decodeServerList(subscriptionId)
             } else {
-                ProfileReplacement.findKeptGroups(
+                ProfileReplacement.findKeptProfiles(
                     replacedProfiles = replacedServers.associateWith(::decodeServerConfig),
                     profiles = profiles.values,
                 ).toMutableList()
@@ -427,7 +445,7 @@ object MmkvManager {
                 protectedServer = protectedServer,
                 serversReferencedByOtherGroups = referencedByOtherGroups,
             )
-            removeProfilePayloads(removablePayloads)
+            removeProfilePayloads(removablePayloads, "saveServerProfiles(subId=$subscriptionId)")
         }
     }
 
@@ -455,20 +473,29 @@ object MmkvManager {
         return withProfileIndexLock {
             // Get config to determine which subscription to update
             val config = decodeServerConfig(guid)
-            val subId = getSubscriptionId(config?.subscriptionId)
-
-            // Remove from appropriate server list
-            val serverList = decodeServerList(subId)
-            if (serverList.remove(guid) && !persistServerList(serverList, subId)) {
-                LogUtil.e(TAG, "MmkvManager: the storage refused the list without profile $guid")
-                return@withProfileIndexLock false
+            if (config != null) {
+                val subId = getSubscriptionId(config.subscriptionId)
+                val serverList = decodeServerList(subId)
+                if (serverList.remove(guid) && !persistServerList(serverList, subId)) {
+                    LogUtil.e(TAG, "MmkvManager: the storage refused the list without profile $guid")
+                    return@withProfileIndexLock false
+                }
+            } else {
+                val candidateSubIds = (decodeSubsList() + getSubscriptionId(null)).distinct()
+                for (subId in candidateSubIds) {
+                    val serverList = decodeServerList(subId)
+                    if (serverList.remove(guid) && !persistServerList(serverList, subId)) {
+                        LogUtil.e(TAG, "MmkvManager: the storage refused the list of group $subId without profile $guid")
+                        return@withProfileIndexLock false
+                    }
+                }
             }
 
             // Clean up storage
             if (getSelectServer() == guid) {
                 mainStorage.remove(KEY_SELECTED_SERVER)
             }
-            removeProfilePayloads(listOf(guid))
+            removeProfilePayloads(listOf(guid), "tryRemoveServer")
             true
         }
     }
@@ -498,7 +525,7 @@ object MmkvManager {
             if (selected != null && selected in removed) {
                 mainStorage.remove(KEY_SELECTED_SERVER)
             }
-            removeProfilePayloads(removed)
+            removeProfilePayloads(removed, "tryRemoveFailedServers(subId=$subId)")
             true
         }
     }
@@ -691,6 +718,16 @@ object MmkvManager {
     }
 
     /**
+     * Returns the raw stored payload for [guid] (preferring [serverRawStorage], falling back to
+     * [profileFullStorage]), or null if neither holds a non-blank value.
+     */
+    fun decodeRawStoredPayload(guid: String): String? {
+        if (guid.isBlank()) return null
+        return serverRawStorage.decodeString(guid)?.takeIf { it.isNotBlank() }
+            ?: profileFullStorage.decodeString(guid)?.takeIf { it.isNotBlank() }
+    }
+
+    /**
      * Removes profile payloads that are provably absent from their raw SUB_SERVERS_* index.
      *
      * SUB_IDS and SUB are intentionally ignored: either store can be missing after MMKV
@@ -847,7 +884,7 @@ object MmkvManager {
         if (selected != null && selected in serverList) {
             mainStorage.remove(KEY_SELECTED_SERVER)
         }
-        removeProfilePayloads(serverList)
+        removeProfilePayloads(serverList, "tryRemoveSubscription(subId=$subId)")
         subStorage.remove(subid)
         true
     }
@@ -926,7 +963,7 @@ object MmkvManager {
             LogUtil.e(TAG, "MmkvManager: the storage refused the profiles of removed subscription $subId out of their list")
             return@withProfileIndexLock false
         }
-        removeProfilePayloads(serverList)
+        removeProfilePayloads(serverList, "finishSubscriptionUpdate(subId=$subId)")
         false
     }
 

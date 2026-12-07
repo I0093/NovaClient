@@ -881,4 +881,9 @@
     <string name="nova_license_gpl3_title">GNU General Public License v3.0 (GPL-3.0)</string>
     <string name="nova_license_gpl3_summary">Nova Client application code is licensed under GNU GPLv3.</string>
     <string name="import_custom_invalid_outbound">Invalid custom config (%1$s)</string>
+    <string name="unreadable_profile_title">Unreadable profile</string>
+    <string name="unreadable_profile_badge">ERROR</string>
+    <string name="unreadable_profile_summary">Stored data could not be decoded</string>
+    <string name="action_export_raw_payload">Copy raw payload</string>
+    <string name="unreadable_profile_no_raw_payload">No raw payload available for this profile</string>
 </resources>

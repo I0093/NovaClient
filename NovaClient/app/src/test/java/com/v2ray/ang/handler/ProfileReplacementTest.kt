@@ -4,6 +4,7 @@ import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class ProfileReplacementTest {
@@ -164,6 +165,74 @@ class ProfileReplacementTest {
         )
 
         assertEquals(listOf("hand-made", "hand-made-chain"), result)
+    }
+
+    @Test
+    fun `findKeptProfiles preserves manual Aether and manual profiles while replacing subscription profiles`() {
+        val manualAether = ProfileItem.create(EConfigType.AETHER).apply {
+            remarks = "ManualAether"
+            profileOrigin = ProfileItem.ORIGIN_MANUAL
+        }
+        val restoredAether = ProfileItem.create(EConfigType.AETHER).apply {
+            remarks = "TestMas"
+            // Restored from backup before profileOrigin existed
+            profileOrigin = null
+        }
+        val manualVless = ProfileItem.create(EConfigType.VLESS).apply {
+            remarks = "ManualVless"
+            profileOrigin = ProfileItem.ORIGIN_MANUAL
+        }
+        val subVmess = profile(remarks = "SubNode", server = "1.2.3.4").apply {
+            profileOrigin = ProfileItem.ORIGIN_SUBSCRIPTION
+        }
+        val legacySubVless = ProfileItem.create(EConfigType.VLESS).apply {
+            remarks = "LegacySubNode"
+            profileOrigin = null
+        }
+
+        val replaced = linkedMapOf(
+            "manual-aether" to manualAether,
+            "restored-aether" to restoredAether,
+            "manual-vless" to manualVless,
+            "sub-vmess" to subVmess,
+            "legacy-sub-vless" to legacySubVless,
+        )
+        val incoming = listOf(
+            profile(remarks = "NewSubNode", server = "5.6.7.8").apply {
+                profileOrigin = ProfileItem.ORIGIN_SUBSCRIPTION
+            },
+        )
+
+        val kept = ProfileReplacement.findKeptProfiles(replacedProfiles = replaced, profiles = incoming)
+        assertEquals(listOf("manual-aether", "restored-aether", "manual-vless"), kept)
+
+        val removable = ProfileReplacement.findRemovablePayloads(
+            replacedServers = replaced.keys,
+            replacementServers = (kept + "new-sub-node").toSet(),
+            protectedServer = null,
+            serversReferencedByOtherGroups = emptySet(),
+        )
+        assertTrue("manual-aether" !in removable)
+        assertTrue("restored-aether" !in removable)
+        assertTrue("manual-vless" !in removable)
+        assertEquals(setOf("sub-vmess", "legacy-sub-vless"), removable)
+    }
+
+    @Test
+    fun `findKeptProfiles preserves group de-duplication behavior`() {
+        val replaced = linkedMapOf(
+            "imported-group" to group(EConfigType.POLICYGROUP, "Auto"),
+            "hand-made-group" to group(EConfigType.POLICYGROUP, "Mine"),
+            "hand-made-chain" to group(EConfigType.PROXYCHAIN, "Auto"),
+            "unreadable" to null,
+        )
+
+        val kept = ProfileReplacement.findKeptProfiles(
+            replacedProfiles = replaced,
+            profiles = listOf(profile(remarks = "node"), group(EConfigType.POLICYGROUP, "Auto")),
+        )
+
+        assertEquals(listOf("hand-made-group", "hand-made-chain"), kept)
     }
 
     private fun group(type: EConfigType, remarks: String) = ProfileItem.create(type).apply {

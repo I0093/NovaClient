@@ -123,7 +123,7 @@ fun MainScreen(
     }
     var showUpdateSubDialog by remember { mutableStateOf(false) }
 
-    var shareTarget by remember { mutableStateOf<Triple<String, ProfileItem, Boolean>?>(null) }
+    var shareTarget by remember { mutableStateOf<ShareDialogTarget?>(null) }
     val removeServer: (String, String) -> Unit = { guid, profileName ->
         if (confirmRemove) {
             showRemoveConfirm = ServerDeleteTarget(guid, profileName)
@@ -179,12 +179,12 @@ fun MainScreen(
         onConfirmRemove = { guid -> showRemoveConfirm = null; onAction(MainAction.RemoveServer(guid)) },
     )
 
-    if (shareTarget != null) {
-        val (guid, profile, more) = shareTarget!!
+    shareTarget?.let { target ->
         ShareMethodDialog(
-            guid = guid,
-            profile = profile,
-            more = more,
+            guid = target.guid,
+            profile = target.profile,
+            more = target.more,
+            isUnreadable = target.isUnreadable,
             onDismiss = { shareTarget = null },
             onAction = onAction,
             onRemove = removeServer,
@@ -286,8 +286,8 @@ fun MainScreen(
                                             onOpenAddConfig = { showAddConfig = true },
                                             onMoreMenuAction = handleMoreMenuAction,
                                             onOpenSubscriptions = { onNavigate(MainDestination.Subscriptions) },
-                                            onShareOrMoreServer = { guid, profile ->
-                                                shareTarget = Triple(guid, profile, true)
+                                            onShareOrMoreServer = { guid, profile, isUnreadable ->
+                                                shareTarget = ShareDialogTarget(guid, profile, more = true, isUnreadable = isUnreadable)
                                             },
                                             onAction = onAction,
                                         )
@@ -436,3 +436,10 @@ private fun NovaSettingsToolsCard(
         }
     }
 }
+
+private data class ShareDialogTarget(
+    val guid: String,
+    val profile: ProfileItem,
+    val more: Boolean,
+    val isUnreadable: Boolean,
+)

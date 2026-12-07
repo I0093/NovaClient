@@ -865,4 +865,9 @@
     <string name="nova_license_gpl3_title">مجوز عمومی همگانی گنو نسخه ۳ (GPL-3.0)</string>
     <string name="nova_license_gpl3_summary">کد برنامه Nova Client تحت مجوز GNU GPLv3 منتشر شده است.</string>
     <string name="import_custom_invalid_outbound">پیکربندی سفارشی نامعتبر است (%1$s)</string>
+    <string name="unreadable_profile_title">پروفایل ناخوانا</string>
+    <string name="unreadable_profile_badge">خطا</string>
+    <string name="unreadable_profile_summary">داده ذخیره‌شده قابل خواندن نیست</string>
+    <string name="action_export_raw_payload">کپی داده خام</string>
+    <string name="unreadable_profile_no_raw_payload">داده خامی برای این پروفایل موجود نیست</string>
 </resources>

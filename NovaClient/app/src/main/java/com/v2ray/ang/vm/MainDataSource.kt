@@ -35,6 +35,7 @@ interface MainDataSource : Closeable {
 
     fun getServerGuidList(groupId: String): List<String>
     fun decodeServerConfig(guid: String): ProfileItem?
+    fun decodeRawStoredPayload(guid: String): String? = null
     fun decodeAffiliationInfo(guid: String): ServerAffiliationInfo?
 
     /**

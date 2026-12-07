@@ -1,6 +1,7 @@
 package com.v2ray.ang.handler
 
 import com.v2ray.ang.dto.entities.ProfileItem
+import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.extension.isGroupType
 
 internal object ProfileReplacement {
@@ -89,6 +90,42 @@ internal object ProfileReplacement {
             profile != null &&
                     profile.configType.isGroupType() &&
                     (profile.configType to profile.remarks) !in importedGroups
+        }.keys.toList()
+    }
+
+    /**
+     * Finds all replaced profiles that should stay in the replaced group index across a
+     * subscription update:
+     * - Hand-made groups (de-duplicated against groups in the incoming batch via [findKeptGroups]).
+     * - Profiles explicitly marked [ProfileItem.ORIGIN_MANUAL].
+     * - Legacy/restored profiles without [ProfileItem.profileOrigin] whose type cannot have been
+     *   produced by the incoming batch (e.g. manual Aether, or MASQUE when the batch has no MASQUE).
+     *
+     * Subscription-owned profiles ([ProfileItem.ORIGIN_SUBSCRIPTION] or legacy subscription types)
+     * are replaced as before.
+     */
+    fun findKeptProfiles(
+        replacedProfiles: Map<String, ProfileItem?>,
+        profiles: Collection<ProfileItem>,
+    ): List<String> {
+        val importedGroups = profiles
+            .filter { it.configType.isGroupType() }
+            .mapTo(hashSetOf()) { it.configType to it.remarks }
+        val importedTypes = profiles.mapTo(hashSetOf()) { it.configType }
+
+        return replacedProfiles.filter { (_, profile) ->
+            if (profile == null) return@filter false
+            if (profile.configType.isGroupType()) {
+                (profile.configType to profile.remarks) !in importedGroups
+            } else {
+                when (profile.profileOrigin) {
+                    ProfileItem.ORIGIN_MANUAL -> true
+                    ProfileItem.ORIGIN_SUBSCRIPTION -> false
+                    else -> profile.configType == EConfigType.AETHER ||
+                        (profile.configType == EConfigType.MASQUE &&
+                            EConfigType.MASQUE !in importedTypes)
+                }
+            }
         }.keys.toList()
     }
 

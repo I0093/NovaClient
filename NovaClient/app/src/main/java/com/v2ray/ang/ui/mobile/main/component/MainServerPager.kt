@@ -81,6 +81,7 @@ internal data class ServerRowUiModel(
     val typeDescription: String,
     val testDelayMillis: Long,
     val subscriptionBadge: String,
+    val isUnreadable: Boolean = false,
 )
 
 internal data class ServerGroupUiState(
@@ -113,11 +114,20 @@ internal fun buildServerRowUiModel(
         guid = server.guid,
         profile = profile,
         remarks = profile.remarks,
-        statistics = profile.description.nullIfBlank()
-            ?: AngConfigManager.generateDescription(profile),
-        typeDescription = serverProtocolDescription(profile, aetherProtocolLabel),
+        statistics = if (server.isUnreadable) {
+            ""
+        } else {
+            profile.description.nullIfBlank()
+                ?: AngConfigManager.generateDescription(profile)
+        },
+        typeDescription = if (server.isUnreadable) {
+            ""
+        } else {
+            serverProtocolDescription(profile, aetherProtocolLabel)
+        },
         testDelayMillis = server.testDelayMillis,
         subscriptionBadge = subscriptionRemarks.firstOrNull()?.toString().orEmpty(),
+        isUnreadable = server.isUnreadable,
     )
 }
 

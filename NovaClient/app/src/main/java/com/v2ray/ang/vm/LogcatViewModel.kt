@@ -42,6 +42,10 @@ class LogcatViewModel(application: Application) : BaseViewModel(application) {
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    init {
+        loadLogcat()
+    }
+
     fun loadLogcat() {
         launchLoading {
             try {
