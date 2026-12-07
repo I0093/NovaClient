@@ -30,6 +30,7 @@ NovaClient/app/libs
 
 # Ignore signing properties
 signing.properties
+keystore.properties
 
 # Ignore shared object files
 *.so

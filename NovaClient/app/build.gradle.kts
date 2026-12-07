@@ -1,8 +1,60 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     id("com.jaredsburrows.license")
+}
+
+val keystorePropertiesLocations = listOf(
+    rootProject.projectDir.parentFile.resolve("keystore.properties"),
+    rootProject.file("keystore.properties")
+)
+val keystorePropertiesFile = keystorePropertiesLocations.firstOrNull { it.isFile }
+val keystoreProps = Properties().apply {
+    if (keystorePropertiesFile != null) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun resolveKeystoreFile(rawPath: String, baseDir: File): File {
+    val candidate = File(rawPath)
+    return if (candidate.isAbsolute) candidate else baseDir.resolve(rawPath)
+}
+
+val rawStoreFileFromLine = keystorePropertiesFile
+    ?.readLines()
+    ?.firstOrNull { line ->
+        val trimmed = line.trimStart()
+        !trimmed.startsWith("#") && !trimmed.startsWith("!") && trimmed.startsWith("storeFile=")
+    }
+    ?.substringAfter("=")
+    ?.trim()
+    .orEmpty()
+val propStoreFile = keystoreProps.getProperty("storeFile")?.trim().orEmpty()
+val resolvedStoreFile: File? = if (keystorePropertiesFile != null) {
+    val baseDir = keystorePropertiesFile.parentFile
+    val fromProp = propStoreFile.takeIf { it.isNotEmpty() }?.let { resolveKeystoreFile(it, baseDir) }
+    val fromRaw = rawStoreFileFromLine.takeIf { it.isNotEmpty() }?.let { resolveKeystoreFile(it, baseDir) }
+    when {
+        fromProp != null && fromProp.isFile -> fromProp
+        fromRaw != null && fromRaw.isFile -> fromRaw
+        fromProp != null -> fromProp
+        else -> fromRaw
+    }
+} else {
+    null
+}
+val releaseStorePassword = keystoreProps.getProperty("storePassword")?.trim().orEmpty()
+val releaseKeyAlias = keystoreProps.getProperty("keyAlias")?.trim().orEmpty()
+val releaseKeyPassword = keystoreProps.getProperty("keyPassword")?.trim().orEmpty()
+val missingKeystoreFields = buildList {
+    if (propStoreFile.isEmpty() && rawStoreFileFromLine.isEmpty()) add("storeFile")
+    if (releaseStorePassword.isEmpty()) add("storePassword")
+    if (releaseKeyAlias.isEmpty()) add("keyAlias")
+    if (releaseKeyPassword.isEmpty()) add("keyPassword")
 }
 
 android {
@@ -42,8 +94,24 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            if (keystorePropertiesFile != null &&
+                missingKeystoreFields.isEmpty() &&
+                resolvedStoreFile != null &&
+                resolvedStoreFile.isFile
+            ) {
+                storeFile = resolvedStoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -232,4 +300,38 @@ dependencies {
     testImplementation(libs.mockito.kotlin)
     testImplementation(libs.kotlinx.coroutines.test)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+}
+
+gradle.taskGraph.whenReady {
+    val needsReleaseSigning = allTasks.any { task ->
+        task.project == project &&
+            task.name.contains("Release") &&
+            (task.name.startsWith("assemble") ||
+                task.name.startsWith("bundle") ||
+                task.name.startsWith("package") ||
+                task.name.startsWith("sign") ||
+                task.name.startsWith("validateSigning"))
+    }
+    if (needsReleaseSigning) {
+        if (keystorePropertiesFile == null) {
+            throw GradleException(
+                "Release signing requires keystore.properties at " +
+                    "${keystorePropertiesLocations[0].absolutePath} (or ${keystorePropertiesLocations[1].absolutePath}). " +
+                    "Copy keystore.properties.example to keystore.properties and fill in " +
+                    "storeFile, storePassword, keyAlias, and keyPassword."
+            )
+        }
+        if (missingKeystoreFields.isNotEmpty()) {
+            throw GradleException(
+                "Missing required release signing properties in ${keystorePropertiesFile.absolutePath}: " +
+                    missingKeystoreFields.joinToString(", ")
+            )
+        }
+        if (resolvedStoreFile == null || !resolvedStoreFile.isFile) {
+            throw GradleException(
+                "Release keystore file not found: ${resolvedStoreFile?.absolutePath ?: "(unset)"} " +
+                    "(configured in ${keystorePropertiesFile.absolutePath})."
+            )
+        }
+    }
 }
