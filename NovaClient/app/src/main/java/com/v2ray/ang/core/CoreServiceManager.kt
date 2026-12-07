@@ -90,15 +90,7 @@ object CoreServiceManager {
     private val statsScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var uiStatsJob: Job? = null
     private val statsLock = Any()
-    private val notificationPendingStats = linkedMapOf<Pair<String, String>, Long>()
-    private var uiPendingDownlink = 0L
-    private var uiPendingUplink = 0L
-    private var sessionDownloadBytes = 0L
-    private var sessionUploadBytes = 0L
-    private var lastUiStatsSampleMs = 0L
-
-    @Volatile
-    private var sessionConnectedAtMs = 0L
+    private val trafficState = SessionTrafficState()
 
     /** Tun descriptor the core was started with, null in the proxy only and root run modes. */
     private var currentVpnInterface: ParcelFileDescriptor? = null
@@ -259,8 +251,11 @@ object CoreServiceManager {
             if (!goesOn()) return false
         }
 
+        if (isReload) {
+            resetUiTrafficStats()
+        }
         try {
-            launchNativeCore(service, guid, config, aether, result.content, vpnInterface, isReload)
+            launchNativeCore(service, guid, config, aether, result.content, result.wireOutboundTags, vpnInterface, isReload)
         } catch (e: Exception) {
             // Setup failed after this attempt spawned the Aether process; release it with the rest.
             AetherCoreManager.stop()
@@ -329,11 +324,15 @@ object CoreServiceManager {
         config: ProfileItem,
         aether: AetherCore?,
         content: String,
+        wireOutboundTags: Set<String>,
         vpnInterface: ParcelFileDescriptor?,
         isReload: Boolean,
     ) {
         currentConfig = config
         currentAether = aether
+        synchronized(statsLock) {
+            trafficState.wireOutboundTags = wireOutboundTags
+        }
         var tunFd = vpnInterface?.fd ?: 0
         val dialerMode = BrowserDialerMode.from(config.browserDialerMode)
         val dialerAddr = if (dialerMode != null) {
@@ -384,8 +383,8 @@ object CoreServiceManager {
         if (aether != null) {
             announceAetherWarmUp(service, guid, isReload)
         } else {
-            if (!isReload || sessionConnectedAtMs == 0L) {
-                sessionConnectedAtMs = System.currentTimeMillis()
+            if (!isReload || trafficState.sessionConnectedAtMs == 0L) {
+                trafficState.sessionConnectedAtMs = System.currentTimeMillis()
             }
             if (!isReload) {
                 MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_START_SUCCESS, "")
@@ -423,8 +422,8 @@ object CoreServiceManager {
                 AetherCoreManager.WarmUpOutcome.CORE_EXITED -> onAetherExit(guid)
                 AetherCoreManager.WarmUpOutcome.LISTENING -> {
                     NotificationManager.setStatusLine(null)
-                    if (!isReload || sessionConnectedAtMs == 0L) {
-                        sessionConnectedAtMs = System.currentTimeMillis()
+                    if (!isReload || trafficState.sessionConnectedAtMs == 0L) {
+                        trafficState.sessionConnectedAtMs = System.currentTimeMillis()
                     }
                     val ready = if (isReload) AppConfig.MSG_STATE_RUNNING else AppConfig.MSG_STATE_START_SUCCESS
                     MessageHelper.sendMsg2UI(service, ready, "")
@@ -669,64 +668,24 @@ object CoreServiceManager {
 
         return synchronized(statsLock) {
             pollCoreStatsLocked()
-            val result = notificationPendingStats.map { (key, value) ->
-                OutboundTrafficStat(
-                    tag = key.first,
-                    direction = key.second,
-                    value = value,
-                )
-            }
-            notificationPendingStats.clear()
-            result
+            trafficState.consumeNotificationStats()
         }
     }
 
     private fun pollCoreStatsLocked() {
         if (!isRunning()) return
-        val payload = coreController.queryAllOutboundTrafficStats()
-        payload.split(';').forEach { entry ->
-            if (entry.isBlank()) return@forEach
-
-            val parts = entry.split(',', limit = 3)
-            if (parts.size != 3) return@forEach
-
-            val value = parts[2].toLongOrNull() ?: return@forEach
-            val tag = parts[0]
-            val direction = parts[1]
-
-            val key = tag to direction
-            notificationPendingStats[key] = (notificationPendingStats[key] ?: 0L) + value
-
-            if (tag != AppConfig.TAG_EXIT_NODE && tag != AppConfig.TAG_BLOCKED) {
-                when (direction) {
-                    AppConfig.DOWNLINK -> uiPendingDownlink += value
-                    AppConfig.UPLINK -> uiPendingUplink += value
-                }
-            }
-        }
+        trafficState.pollPayload(coreController.queryAllOutboundTrafficStats())
     }
 
     private fun resetUiTrafficStats() {
         synchronized(statsLock) {
-            notificationPendingStats.clear()
-            uiPendingDownlink = 0L
-            uiPendingUplink = 0L
-            sessionDownloadBytes = 0L
-            sessionUploadBytes = 0L
-            lastUiStatsSampleMs = System.currentTimeMillis()
+            trafficState.reset()
         }
-        sessionConnectedAtMs = 0L
     }
 
     private fun emitCurrentStatsSnapshot(service: Service) {
         val snapshot = synchronized(statsLock) {
-            TrafficStatsSnapshot(
-                downloadSpeedBytesPerSec = 0L,
-                uploadSpeedBytesPerSec = 0L,
-                totalDownloadBytes = sessionDownloadBytes,
-                totalUploadBytes = sessionUploadBytes,
-                connectedAtMillis = sessionConnectedAtMs,
-            )
+            trafficState.currentSnapshot()
         }
         MessageHelper.sendMsg2UI(service, AppConfig.MSG_TRAFFIC_STATS, snapshot)
     }
@@ -734,8 +693,8 @@ object CoreServiceManager {
     private fun startUiTrafficStatsLoop(service: Service) {
         if (uiStatsJob?.isActive == true || !isServiceRunning() || isStopping) return
         synchronized(statsLock) {
-            if (lastUiStatsSampleMs == 0L) {
-                lastUiStatsSampleMs = System.currentTimeMillis()
+            if (trafficState.lastUiStatsSampleMs == 0L) {
+                trafficState.lastUiStatsSampleMs = System.currentTimeMillis()
             }
         }
         uiStatsJob = statsScope.launch {
@@ -744,22 +703,7 @@ object CoreServiceManager {
                 if (!isActive || !uiClientRegistered || !isRunning() || isStopping) break
                 val snapshot = synchronized(statsLock) {
                     pollCoreStatsLocked()
-                    val now = System.currentTimeMillis()
-                    val elapsedMs = (now - lastUiStatsSampleMs).coerceAtLeast(1L)
-                    val downBps = (uiPendingDownlink * 1000.0 / elapsedMs).toLong()
-                    val upBps = (uiPendingUplink * 1000.0 / elapsedMs).toLong()
-                    sessionDownloadBytes += uiPendingDownlink
-                    sessionUploadBytes += uiPendingUplink
-                    uiPendingDownlink = 0L
-                    uiPendingUplink = 0L
-                    lastUiStatsSampleMs = now
-                    TrafficStatsSnapshot(
-                        downloadSpeedBytesPerSec = downBps,
-                        uploadSpeedBytesPerSec = upBps,
-                        totalDownloadBytes = sessionDownloadBytes,
-                        totalUploadBytes = sessionUploadBytes,
-                        connectedAtMillis = sessionConnectedAtMs,
-                    )
+                    trafficState.sampleUiSnapshot()
                 }
                 MessageHelper.sendMsg2UI(service, AppConfig.MSG_TRAFFIC_STATS, snapshot)
             }
@@ -1033,5 +977,105 @@ object CoreServiceManager {
                 }
             }
         }
+    }
+}
+
+/**
+ * Returns true when [tag] should contribute to the UI traffic counters for a config whose
+ * wire-level outbound tags are [wireOutboundTags]. Excludes [AppConfig.TAG_EXIT_NODE] and
+ * [AppConfig.TAG_BLOCKED], and when [wireOutboundTags] is non-empty, requires [tag] to be in it.
+ */
+internal fun isCountedWireOutbound(tag: String, wireOutboundTags: Set<String>): Boolean {
+    if (tag == AppConfig.TAG_EXIT_NODE || tag == AppConfig.TAG_BLOCKED) return false
+    return wireOutboundTags.isEmpty() || tag in wireOutboundTags
+}
+
+/**
+ * Holds the per-session outbound traffic counters and wire-level outbound filter for
+ * [CoreServiceManager]. Callers must synchronize access under `statsLock`.
+ */
+internal class SessionTrafficState {
+    var wireOutboundTags: Set<String> = emptySet()
+    val notificationPendingStats = linkedMapOf<Pair<String, String>, Long>()
+    var uiPendingDownlink = 0L
+    var uiPendingUplink = 0L
+    var sessionDownloadBytes = 0L
+    var sessionUploadBytes = 0L
+    var lastUiStatsSampleMs = 0L
+
+    @Volatile
+    var sessionConnectedAtMs = 0L
+
+    fun pollPayload(payload: String) {
+        val wireTags = wireOutboundTags
+        payload.split(';').forEach { entry ->
+            if (entry.isBlank()) return@forEach
+
+            val parts = entry.split(',', limit = 3)
+            if (parts.size != 3) return@forEach
+
+            val value = parts[2].toLongOrNull() ?: return@forEach
+            val tag = parts[0]
+            val direction = parts[1]
+
+            val key = tag to direction
+            notificationPendingStats[key] = (notificationPendingStats[key] ?: 0L) + value
+
+            if (isCountedWireOutbound(tag, wireTags)) {
+                when (direction) {
+                    AppConfig.DOWNLINK -> uiPendingDownlink += value
+                    AppConfig.UPLINK -> uiPendingUplink += value
+                }
+            }
+        }
+    }
+
+    fun consumeNotificationStats(): List<OutboundTrafficStat> {
+        val result = notificationPendingStats.map { (key, value) ->
+            OutboundTrafficStat(
+                tag = key.first,
+                direction = key.second,
+                value = value,
+            )
+        }
+        notificationPendingStats.clear()
+        return result
+    }
+
+    fun reset(nowMs: Long = System.currentTimeMillis()) {
+        notificationPendingStats.clear()
+        uiPendingDownlink = 0L
+        uiPendingUplink = 0L
+        sessionDownloadBytes = 0L
+        sessionUploadBytes = 0L
+        lastUiStatsSampleMs = nowMs
+        wireOutboundTags = emptySet()
+        sessionConnectedAtMs = 0L
+    }
+
+    fun currentSnapshot(): TrafficStatsSnapshot = TrafficStatsSnapshot(
+        downloadSpeedBytesPerSec = 0L,
+        uploadSpeedBytesPerSec = 0L,
+        totalDownloadBytes = sessionDownloadBytes,
+        totalUploadBytes = sessionUploadBytes,
+        connectedAtMillis = sessionConnectedAtMs,
+    )
+
+    fun sampleUiSnapshot(nowMs: Long = System.currentTimeMillis()): TrafficStatsSnapshot {
+        val elapsedMs = (nowMs - lastUiStatsSampleMs).coerceAtLeast(1L)
+        val downBps = (uiPendingDownlink * 1000.0 / elapsedMs).toLong()
+        val upBps = (uiPendingUplink * 1000.0 / elapsedMs).toLong()
+        sessionDownloadBytes += uiPendingDownlink
+        sessionUploadBytes += uiPendingUplink
+        uiPendingDownlink = 0L
+        uiPendingUplink = 0L
+        lastUiStatsSampleMs = nowMs
+        return TrafficStatsSnapshot(
+            downloadSpeedBytesPerSec = downBps,
+            uploadSpeedBytesPerSec = upBps,
+            totalDownloadBytes = sessionDownloadBytes,
+            totalUploadBytes = sessionUploadBytes,
+            connectedAtMillis = sessionConnectedAtMs,
+        )
     }
 }

@@ -11,4 +11,6 @@ data class ConfigResult(
     var localizedError: Boolean = false,
     /** The Aether core the configuration runs on, when it has an Aether outbound; the daemon starts it. */
     var aetherCore: AetherCore? = null,
+    /** Outbound tags in this config that write directly to the wire (excludes intermediate chain hops, exit-node, block). */
+    var wireOutboundTags: Set<String> = emptySet(),
 )

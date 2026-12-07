@@ -485,6 +485,124 @@ class CoreConfigManagerTest {
         assertEquals(listOf("geosite:google", "geosite:private", AppConfig.GEOSITE_CN), CoreConfigManager.fakeDnsDomains(china))
     }
 
+    @Test
+    fun twoHopChainRecordsOnlyOutermostHopAsWireOutbound() {
+        val hop0 = ProfileItem.create(EConfigType.VLESS).apply {
+            remarks = "hop0"; server = "1.1.1.1"; serverPort = "443"; password = "11111111-1111-1111-1111-111111111111"
+        }
+        val hop1 = ProfileItem.create(EConfigType.VLESS).apply {
+            remarks = "hop1"; server = "2.2.2.2"; serverPort = "443"; password = "11111111-1111-1111-1111-111111111111"
+        }
+        val resolved = CoreConfigContext.ResolvedOutbound(
+            tag = AppConfig.TAG_PROXY,
+            entry = stored(hop0),
+            resolvedEntries = listOf(stored(hop0), stored(hop1)),
+            resolvedType = CoreResolvedType.PROXYCHAIN,
+        )
+        val v2rayConfig = V2rayConfig(
+            log = V2rayConfig.LogBean(),
+            inbounds = arrayListOf(V2rayConfig.InboundBean(tag = "socks", port = 10808, protocol = "socks")),
+            outbounds = arrayListOf(
+                V2rayConfig.OutboundBean(tag = AppConfig.TAG_DIRECT, protocol = "freedom"),
+                V2rayConfig.OutboundBean(tag = AppConfig.TAG_BLOCKED, protocol = "blackhole"),
+            ),
+            routing = V2rayConfig.RoutingBean(domainStrategy = "AsIs", rules = arrayListOf()),
+        )
+        val existingTags = v2rayConfig.outbounds.mapTo(mutableSetOf()) { it.tag }
+        val nonWireTags = mutableSetOf<String>()
+
+        CoreConfigManager.handleProxyChainResolvedOutbound(
+            resolvedOutbound = resolved,
+            prepend = true,
+            existingTags = existingTags,
+            v2rayConfig = v2rayConfig,
+            nonWireTags = nonWireTags,
+        )
+
+        val wireTags = CoreConfigManager.wireOutboundTagsOf(v2rayConfig.outbounds, nonWireTags)
+        assertEquals(setOf("proxy-proxy-1", AppConfig.TAG_DIRECT), wireTags)
+        assertEquals(setOf(AppConfig.TAG_PROXY), nonWireTags)
+    }
+
+    @Test
+    fun threeHopChainRecordsOnlyOutermostHopAsWireOutbound() {
+        val hop0 = ProfileItem.create(EConfigType.VLESS).apply {
+            remarks = "hop0"; server = "1.1.1.1"; serverPort = "443"; password = "11111111-1111-1111-1111-111111111111"
+        }
+        val hop1 = ProfileItem.create(EConfigType.VLESS).apply {
+            remarks = "hop1"; server = "2.2.2.2"; serverPort = "443"; password = "11111111-1111-1111-1111-111111111111"
+        }
+        val hop2 = ProfileItem.create(EConfigType.VLESS).apply {
+            remarks = "hop2"; server = "3.3.3.3"; serverPort = "443"; password = "11111111-1111-1111-1111-111111111111"
+        }
+        val resolved = CoreConfigContext.ResolvedOutbound(
+            tag = AppConfig.TAG_PROXY,
+            entry = stored(hop0),
+            resolvedEntries = listOf(stored(hop0), stored(hop1), stored(hop2)),
+            resolvedType = CoreResolvedType.PROXYCHAIN,
+        )
+        val v2rayConfig = V2rayConfig(
+            log = V2rayConfig.LogBean(),
+            inbounds = arrayListOf(V2rayConfig.InboundBean(tag = "socks", port = 10808, protocol = "socks")),
+            outbounds = arrayListOf(
+                V2rayConfig.OutboundBean(tag = AppConfig.TAG_DIRECT, protocol = "freedom"),
+                V2rayConfig.OutboundBean(tag = AppConfig.TAG_BLOCKED, protocol = "blackhole"),
+            ),
+            routing = V2rayConfig.RoutingBean(domainStrategy = "AsIs", rules = arrayListOf()),
+        )
+        val existingTags = v2rayConfig.outbounds.mapTo(mutableSetOf()) { it.tag }
+        val nonWireTags = mutableSetOf<String>()
+
+        CoreConfigManager.handleProxyChainResolvedOutbound(
+            resolvedOutbound = resolved,
+            prepend = true,
+            existingTags = existingTags,
+            v2rayConfig = v2rayConfig,
+            nonWireTags = nonWireTags,
+        )
+
+        val wireTags = CoreConfigManager.wireOutboundTagsOf(v2rayConfig.outbounds, nonWireTags)
+        assertEquals(setOf("proxy-proxy-2", AppConfig.TAG_DIRECT), wireTags)
+        assertEquals(setOf(AppConfig.TAG_PROXY, "proxy-proxy-1"), nonWireTags)
+    }
+
+    @Test
+    fun aetherChainKeepsAetherHopCountedOnceAndExcludesExitNode() {
+        val hop0 = ProfileItem.create(EConfigType.AETHER).apply { remarks = "aether"; aetherProtocol = "wg" }
+        val hop1 = ProfileItem.create(EConfigType.VLESS).apply {
+            remarks = "exit"; server = "2.2.2.2"; serverPort = "443"; password = "11111111-1111-1111-1111-111111111111"
+        }
+        val resolved = CoreConfigContext.ResolvedOutbound(
+            tag = AppConfig.TAG_PROXY,
+            entry = stored(hop0),
+            resolvedEntries = listOf(stored(hop0), stored(hop1)),
+            resolvedType = CoreResolvedType.PROXYCHAIN,
+        )
+        val v2rayConfig = V2rayConfig(
+            log = V2rayConfig.LogBean(),
+            inbounds = arrayListOf(V2rayConfig.InboundBean(tag = "socks", port = 10808, protocol = "socks")),
+            outbounds = arrayListOf(
+                V2rayConfig.OutboundBean(tag = AppConfig.TAG_DIRECT, protocol = "freedom"),
+                V2rayConfig.OutboundBean(tag = AppConfig.TAG_BLOCKED, protocol = "blackhole"),
+            ),
+            routing = V2rayConfig.RoutingBean(domainStrategy = "AsIs", rules = arrayListOf()),
+        )
+        val existingTags = v2rayConfig.outbounds.mapTo(mutableSetOf()) { it.tag }
+        val nonWireTags = mutableSetOf<String>()
+
+        CoreConfigManager.handleProxyChainResolvedOutbound(
+            resolvedOutbound = resolved,
+            prepend = true,
+            existingTags = existingTags,
+            v2rayConfig = v2rayConfig,
+            nonWireTags = nonWireTags,
+        )
+
+        val wireTags = CoreConfigManager.wireOutboundTagsOf(v2rayConfig.outbounds, nonWireTags)
+        assertEquals(setOf(AppConfig.TAG_PROXY, AppConfig.TAG_DIRECT), wireTags)
+        assertTrue(AppConfig.TAG_EXIT_NODE !in wireTags)
+    }
+
     companion object {
         /**
          * The settings storage as a subclass-mocked handle, as CoreOutboundBuilderTest makes one: MMKV's decode methods

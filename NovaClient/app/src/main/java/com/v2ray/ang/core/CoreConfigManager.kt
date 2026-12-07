@@ -51,7 +51,8 @@ object CoreConfigManager {
             val dependency = AetherDependency.of(configContext.resolvedOutbounds)
             aetherFailure(context, guid, dependency)?.let { return it }
             if (takesExitNodeName(dependency, configContext.resolvedOutbounds)) return exitNodeNameFailure(context, guid)
-            val v2rayConfig = buildUnifiedConfig(configContext)
+            val nonWireTags = mutableSetOf<String>()
+            val v2rayConfig = buildUnifiedConfig(configContext, nonWireTags)
             if (lacksMainOutbound(v2rayConfig)) return mainOutboundFailure(context, guid)
             unbuiltRoutingTarget(v2rayConfig)?.let { return routingTargetFailure(context, guid, it) }
             unbuiltGroupFallback(v2rayConfig)?.let { return groupFallbackFailure(context, guid, it) }
@@ -68,7 +69,7 @@ object CoreConfigManager {
                 // The key of the exit-node carries the content of that profile, so that a test tells it from a changed one.
                 withNodeContent(routed, node)
             }
-            return toConfigResult(context, configContext, v2rayConfig, core)
+            return toConfigResult(context, configContext, v2rayConfig, core, nonWireTags)
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to get V2ray config", e)
             return ConfigResult(
@@ -181,7 +182,9 @@ object CoreConfigManager {
                         return exitNodeSelectorFailure(context, configContext.guid, routing.selector)
                 }
             }
-            return JsonUtil.toJsonPretty(json)?.let { result.copy(content = it) } ?: result
+            val wireTags = wireOutboundTagsOfCustomJson(json)
+            return JsonUtil.toJsonPretty(json)?.let { result.copy(content = it, wireOutboundTags = wireTags) }
+                ?: result.copy(wireOutboundTags = wireTags)
         }
 
         if (!needTun()) {
@@ -253,7 +256,10 @@ object CoreConfigManager {
      * The analyzed outbound plan is consumed in order and converted to concrete
      * outbounds before routing, DNS, and runtime extras are assembled.
      */
-    private fun buildUnifiedConfig(configContext: CoreConfigContext): V2rayConfig {
+    private fun buildUnifiedConfig(
+        configContext: CoreConfigContext,
+        nonWireTags: MutableSet<String> = mutableSetOf(),
+    ): V2rayConfig {
         require(configContext.resolvedOutbounds.isNotEmpty()) { "resolvedOutbounds must not be empty for a non-CUSTOM context" }
         val primaryResolvedOutbound = configContext.resolvedOutbounds.first()
 
@@ -280,6 +286,7 @@ object CoreConfigManager {
                 v2rayConfig = v2rayConfig,
                 policyGroupBalancerTags = policyGroupBalancerTags,
                 balancerStrategies = balancerStrategies,
+                nonWireTags = nonWireTags,
             )
         }
 
@@ -327,6 +334,7 @@ object CoreConfigManager {
         v2rayConfig: V2rayConfig,
         policyGroupBalancerTags: MutableMap<String, String>,
         balancerStrategies: MutableList<BalancerStrategy>,
+        nonWireTags: MutableSet<String> = mutableSetOf(),
     ) {
         if (resolvedOutbound.tag in existingTags) {
             LogUtil.w(AppConfig.TAG, "Resolved outbound tag '${resolvedOutbound.tag}' already exists, skipping duplicated entry")
@@ -346,6 +354,7 @@ object CoreConfigManager {
                 prepend = prepend,
                 existingTags = existingTags,
                 v2rayConfig = v2rayConfig,
+                nonWireTags = nonWireTags,
             )
 
             CoreResolvedType.POLICYGROUP -> handlePolicyGroupResolvedOutbound(
@@ -406,11 +415,12 @@ object CoreConfigManager {
      * here, becomes the core's exit-node by its tag alone, see [routeAetherThroughXray]. A second chain
      * whose Aether hop dials out through the same hops leaves its own copy of that hop under its tag.
      */
-    private fun handleProxyChainResolvedOutbound(
+    internal fun handleProxyChainResolvedOutbound(
         resolvedOutbound: CoreConfigContext.ResolvedOutbound,
         prepend: Boolean,
         existingTags: MutableSet<String>,
         v2rayConfig: V2rayConfig,
+        nonWireTags: MutableSet<String> = mutableSetOf(),
     ) {
         val chain = chainHops(resolvedOutbound.resolvedEntries, ::convertProfile2Outbound)
             ?.map { (entry, outbound) -> entry.profile to outbound } ?: run {
@@ -456,6 +466,19 @@ object CoreConfigManager {
         for (i in 0 until chainOutbounds.size - 1) {
             if (i == aetherHop) continue
             chainOutbounds[i].ensureSockopt().dialerProxy = chainOutbounds[i + 1].tag
+        }
+        // Only the outermost hop writes to the wire; for an Aether chain, keep the Aether hop itself
+        // counted once and exclude upstream dialerProxy hops as well as downstream exit-node hops.
+        if (aetherHop < 0) {
+            for (i in 0 until chainOutbounds.size - 1) {
+                nonWireTags.add(chainOutbounds[i].tag)
+            }
+        } else {
+            for (i in chainOutbounds.indices) {
+                if (i != aetherHop) {
+                    nonWireTags.add(chainOutbounds[i].tag)
+                }
+            }
         }
 
         if (prepend) {
@@ -598,11 +621,53 @@ object CoreConfigManager {
      * The ECH outbounds of its profiles are linked and appended as it is serialized; one that cannot be
      * used fails it with a message from [context] meant for the screen.
      */
+    /**
+     * Returns outbound tags in [outbounds] that write directly to the wire, excluding
+     * [AppConfig.TAG_EXIT_NODE], [AppConfig.TAG_BLOCKED], and any [nonWireTags] recorded while
+     * building proxy chains.
+     */
+    internal fun wireOutboundTagsOf(
+        outbounds: List<V2rayConfig.OutboundBean>,
+        nonWireTags: Set<String> = emptySet(),
+    ): Set<String> = outbounds
+        .asSequence()
+        .map { it.tag }
+        .filter { tag ->
+            tag.isNotBlank() &&
+                tag != AppConfig.TAG_EXIT_NODE &&
+                tag != AppConfig.TAG_BLOCKED &&
+                tag !in nonWireTags
+        }
+        .toSet()
+
+    private fun wireOutboundTagsOfCustomJson(json: JsonObject): Set<String> {
+        val outbounds = json.getAsJsonArray("outbounds") ?: return emptySet()
+        return outbounds
+            .asSequence()
+            .mapNotNull { element -> element.takeIf { it.isJsonObject }?.asJsonObject }
+            .mapNotNull { outbound ->
+                val tag = outbound.get("tag")?.takeIf { it.isJsonPrimitive }?.asString.orEmpty()
+                if (tag.isBlank() || tag == AppConfig.TAG_EXIT_NODE || tag == AppConfig.TAG_BLOCKED) {
+                    return@mapNotNull null
+                }
+                val dialerProxy = outbound
+                    .getAsJsonObject("streamSettings")
+                    ?.getAsJsonObject("sockopt")
+                    ?.get("dialerProxy")
+                    ?.takeIf { it.isJsonPrimitive }
+                    ?.asString
+                if (!dialerProxy.isNullOrBlank()) return@mapNotNull null
+                tag
+            }
+            .toSet()
+    }
+
     private fun toConfigResult(
         context: Context,
         configContext: CoreConfigContext,
         v2rayConfig: V2rayConfig,
         core: AetherCore?,
+        nonWireTags: Set<String> = emptySet(),
     ): ConfigResult {
         v2rayConfig.aetherCommand = core?.command
         // Nova: the ECH outbounds of the profiles get their tags and go after every other outbound, as written
@@ -625,6 +690,7 @@ object CoreConfigManager {
             guid = configContext.guid,
             content = content,
             aetherCore = core,
+            wireOutboundTags = wireOutboundTagsOf(v2rayConfig.outbounds, nonWireTags),
         )
     }
 
